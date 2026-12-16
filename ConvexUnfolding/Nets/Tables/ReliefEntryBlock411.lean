@@ -1,0 +1,51 @@
+module
+public import ConvexUnfolding.Util.FastTable
+public import ConvexUnfolding.Nets.Tables.ReliefEntryShared
+
+/-! Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
+
+# Exact contact checks for representatives 26304 through 26367
+-/
+@[expose] public section
+namespace ConvexUnfolding.SectionK.ReliefPackets.Winding.EntryBlocks
+open ConvexUnfolding.SectionK.WindingGap EntryTable EntryShared
+
+private def g0 : List (RowSpec × Method) := [
+  (⟨1130,8,7,2,2,2⟩,.modular [(3,1186668466834388594555766)]),
+  (⟨1130,9,7,2,2,2⟩,.modular [(3,1186668466834388594555766)]),
+  (⟨1130,8,7,2,6,6⟩,.distance 4 62331168388906652467274122546551944635464874679102411460069779767),
+  (⟨1130,9,7,2,6,6⟩,.distance 4 62331168388906652467274122546551944635464874679102411460069779767),
+  (⟨1131,8,7,2,1,1⟩,.modular [(3,202650624711280526027211)]),
+  (⟨1131,9,7,2,1,1⟩,.modular [(3,202650624711280526027211)]),
+  (⟨1131,8,7,2,6,6⟩,.distance 4 982537866189435822158109563164828792796677462949223708660269446257),
+  (⟨1131,9,7,2,6,6⟩,.distance 4 982537866189435822158109563164828792796677462949223708660269446257),
+  (⟨1132,8,7,2,1,1⟩,.modular [(3,1393287556888069882825303)]),
+  (⟨1132,9,7,2,1,1⟩,.modular [(3,1393287556888069882825303)]),
+  (⟨1132,8,7,2,2,2⟩,.modular [(3,1243294834849929673496428)]),
+  (⟨1132,9,7,2,2,2⟩,.modular [(3,1243294834849929673496428)]),
+  (⟨1132,8,7,2,6,6⟩,.distance 4 363806821270282900180481775193583807685083858001276012760982632034),
+  (⟨1132,9,7,2,6,6⟩,.distance 4 363806821270282900180481775193583807685083858001276012760982632034),
+  (⟨1133,8,7,2,1,1⟩,.modular [(3,927680691795053655666558)]),
+  (⟨1133,9,7,2,1,1⟩,.modular [(3,927680691795053655666558)])]
+private def g1 : List (RowSpec × Method) := [
+  (⟨1133,8,7,2,6,6⟩,.distance 4 951281725202699649396999976925286942227199800830640772525007343114),
+  (⟨1133,9,7,2,6,6⟩,.distance 4 951281725202699649396999976925286942227199800830640772525007343114),
+  (⟨1134,8,7,2,1,1⟩,.modular [(8,2896733552977780102705975)]),
+  (⟨1134,9,7,2,1,1⟩,.modular [(4,50)]),
+  (⟨1134,8,7,2,2,2⟩,.modular [(8,335322928848863298980128)]),
+  (⟨1134,9,7,2,2,2⟩,.modular [(8,335322928848863298980128)])]
+private def rows : List (RowSpec × Method) := g0++(g1)
+
+set_option maxRecDepth 16000 in
+private theorem keys : keysOK 26304 64 11873828056879162416392062253900294446882979730558570951683648338539368769612371296152937165698629720059485797228608 rows=true := by decide +kernel
+set_option maxRecDepth 16000 in
+private theorem p0 : rowsOK g0=true := by decide +kernel
+set_option maxRecDepth 16000 in
+private theorem p1 : rowsOK g1=true := by decide +kernel
+private theorem paid : rowsOK rows=true :=
+  (rowsOK_append _ _ p0 p1)
+
+theorem part411 (i : Nat) (lo : 26304≤i) (hi : i<26368) : CachedGap i :=
+  block_sound 26304 64 11873828056879162416392062253900294446882979730558570951683648338539368769612371296152937165698629720059485797228608 rows keys paid i lo hi
+
+end ConvexUnfolding.SectionK.ReliefPackets.Winding.EntryBlocks

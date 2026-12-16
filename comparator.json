@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ConvexUnfolding.SectionJ.Assembly.weak_classification",
+    "ConvexUnfolding.SectionJ.Assembly.strong_classification",
+    "PalomarUnfolding.face_power",
+    "PalomarUnfolding.bit_power",
+    "PalomarUnfolding.bit_upper",
+    "PalomarUnfolding.sat_profile"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

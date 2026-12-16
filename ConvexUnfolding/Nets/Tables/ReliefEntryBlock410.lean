@@ -1,0 +1,42 @@
+module
+public import ConvexUnfolding.Util.FastTable
+public import ConvexUnfolding.Nets.Tables.ReliefEntryShared
+
+/-! Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
+
+# Exact contact checks for representatives 26240 through 26303
+-/
+@[expose] public section
+namespace ConvexUnfolding.SectionK.ReliefPackets.Winding.EntryBlocks
+open ConvexUnfolding.SectionK.WindingGap EntryTable EntryShared
+
+private def g0 : List (RowSpec × Method) := [
+  (⟨1127,8,7,2,6,6⟩,.distance 4 109129267502664208505763094523242400838480473581505607434551914311),
+  (⟨1127,9,7,2,6,6⟩,.distance 4 109129267502664208505763094523242400838480473581505607434551914311),
+  (⟨1128,8,7,2,1,1⟩,.modular [(3,2346500009699885337093342)]),
+  (⟨1128,9,7,2,1,1⟩,.modular [(3,2346500009699885337093342)]),
+  (⟨1128,8,7,2,2,2⟩,.modular [(3,467984122613843741539981)]),
+  (⟨1128,9,7,2,2,2⟩,.modular [(3,467984122613843741539981)]),
+  (⟨1128,8,7,2,6,6⟩,.distance 4 440162203883873997153051418027519244296815805720558866258595142105),
+  (⟨1128,9,7,2,6,6⟩,.distance 4 440162203883873997153051418027519244296815805720558866258595142105),
+  (⟨1129,8,7,2,2,2⟩,.modular [(3,598204034592193850651289)]),
+  (⟨1129,9,7,2,2,2⟩,.modular [(3,598204034592193850651289)]),
+  (⟨1129,8,7,2,6,6⟩,.distance 4 994477936377633860932653516693317561364816683058455505516095467718),
+  (⟨1129,9,7,2,6,6⟩,.distance 4 994477936377633860932653516693317561364816683058455505516095467718),
+  (⟨1130,8,7,2,1,1⟩,.modular [(3,1101046867298047318970558)]),
+  (⟨1130,9,7,2,1,1⟩,.modular [(3,1101046867298047318970558)]),
+  (⟨1130,8,7,2,2,2⟩,.modular [(3,1186668466834388594555766)]),
+  (⟨1130,9,7,2,2,2⟩,.modular [(3,1186668466834388594555766)])]
+private def rows : List (RowSpec × Method) := g0
+
+set_option maxRecDepth 16000 in
+private theorem keys : keysOK 26240 64 9371502682150985602593265565692034980268573938496914383829374232408615108404320507388184014763035555906710782869568 rows=true := by decide +kernel
+set_option maxRecDepth 16000 in
+private theorem p0 : rowsOK g0=true := by decide +kernel
+private theorem paid : rowsOK rows=true :=
+  p0
+
+theorem part410 (i : Nat) (lo : 26240≤i) (hi : i<26304) : CachedGap i :=
+  block_sound 26240 64 9371502682150985602593265565692034980268573938496914383829374232408615108404320507388184014763035555906710782869568 rows keys paid i lo hi
+
+end ConvexUnfolding.SectionK.ReliefPackets.Winding.EntryBlocks

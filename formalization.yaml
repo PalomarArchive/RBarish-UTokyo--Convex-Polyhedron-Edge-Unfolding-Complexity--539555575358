@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Existence and counting for weak and strong convex edge unfolding"
+  description: >-
+    Given a full-dimensional rational convex polyhedron encoded by triangular
+    facets and rational doubled-area certificates, can its surface be cut along
+    edges and unfolded in one piece without overlap? A net requires the
+    interiors of the developed triangles to be pairwise disjoint (the weak
+    test). A strict net also excludes unintended boundary contacts, so that the
+    net is a simple polygon (the strong test). For each test, existence is
+    NP-complete and counting accepted labeled edge masks is #P-complete under
+    weakly parsimonious many-one counting reductions: one polynomial-time
+    query and a positive polynomial-time computable factor, with the target
+    count equal to the factor times the source count. The project also gives
+    exact query-size bounds and transfers running times from either unfolding
+    problem to 3-SAT. It proves subexponential decision and exact
+    counting in the length of the binary input. Its fixed-power lower bounds
+    state their 3-SAT hardness hypothesis explicitly.
+  authors: ["Robert D. Barish"]
+  responsible_maintainers: ["Robert D. Barish"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["cs.CG", "cs.CC"]
+  msc2020: ["68Q17", "52B10", "68U05"]
+
+sources:
+  - title: "Existence, exact counting, and running-time bounds for the weak and strong convex edge-unfolding languages"
+    type: "original-proof"
+    relationship: "other"
+    authors: ["Robert D. Barish"]
+    note: >-
+      These statements and their proofs are presented in this formalization.
+      Historical priority remains undetermined.
+  - title: "Edge-Unfolding Orthogonal Polyhedra is Strongly NP-Complete"
+    authors: ["Zachary Abel", "Erik D. Demaine"]
+    type: "paper"
+    location: "https://erikdemaine.org/papers/UnfoldingComplexity_CCCG2011/"
+    relationship: "background"
+    note: "CCCG 2011. The orthogonal model includes nonconvex realizations even in its topologically convex subclass."
+  - title: "Examples, Counterexamples, and Enumeration Results for Foldings and Unfoldings between Polygons and Polytopes"
+    authors: ["Erik D. Demaine", "Martin L. Demaine", "Anna Lubiw", "Joseph O'Rourke"]
+    id: "arXiv:cs/0007019"
+    type: "paper"
+    relationship: "background"
+    note: "Counts and distinguishes geometric foldings and cuttings. Here each accepted literal genuine-edge mask contributes one."
+  - title: "ETH is Dead, Long Live SH"
+    authors: ["MIT Hardness Group", "Josh Brunner", "Erik D. Demaine", "Fabian Frei", "Timothy Gomez", "Markus Hecher", "Jeffery Li", "Jayson Lynch"]
+    id: "arXiv:2611.02650v2"
+    type: "paper"
+    relationship: "background"
+    note: "Explains the fixed-power SAT transfer framework. This project uses a concrete width-three source and physical machine clocks."
+  - title: "The Exponential Time Hypothesis is False"
+    authors: ["OpenAI"]
+    type: "paper"
+    location: "https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026"
+    relationship: "background"
+    note: "Motivation for separating a fixed power saving from a sublinear exponent."
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-27-000021, version 4"
+    relationship: "other"
+    note: >-
+      Robert D. Barish's Counterexamples to Dürer's conjecture and its flat
+      variants supplies earlier examples with no net. This project also uses
+      a 71-vertex cap template and a rim-forest argument. Its complexity
+      theorems quantify over binary instances and reduction machines.
+  - id: "PALOMAR-2026-10-02-000013, version 1"
+    relationship: "builds-on"
+    note: >-
+      Robert D. Barish's NP-completeness of SAT, 3-SAT and their variants
+      (the Cook–Levin theorem) in Lean 4 supplies the Turing-machine model,
+      the class NP, the reductions and the Cook–Levin theorem. The directory
+      Complexity/ of this project holds the 73 files of its source,
+      https://github.com/RBarish-UTokyo/NPCompleteness-Lean4, at commit
+      3e603e7, that the proofs here use: 71 are unchanged, and two have three
+      added declarations that name existing equations.
+
+status:
+  scope: >-
+    Existence and exact counting concern the two registered languages on finite
+    binary words. The parser reconstructs genuine edges from a validated,
+    full-dimensional, rational triangular convex hull. Each successful mask
+    also requires a correct rational doubled-area certificate for every face.
+    Malformed inputs reject and have count zero. Distinct accepted labeled
+    masks are counted even if their planar nets are congruent. On every source
+    word, the target count at the query equals the source count times a
+    strictly positive, polynomial-time computable factor. The counts, query,
+    factor and time bounds are quantified in the project's concrete machine
+    models. The fine-grained lower bounds assume the stated fixed-power SAT
+    premise on covered width-at-most-three formulas, measured in variables
+    plus clauses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ConvexUnfolding.SectionJ.Assembly.weak_classification"
+      comparator_config: "comparator.json"
+    - declaration: "ConvexUnfolding.SectionJ.Assembly.strong_classification"
+      comparator_config: "comparator.json"
+    - declaration: "PalomarUnfolding.face_power"
+      comparator_config: "comparator.json"
+    - declaration: "PalomarUnfolding.bit_power"
+      comparator_config: "comparator.json"
+    - declaration: "PalomarUnfolding.bit_upper"
+      comparator_config: "comparator.json"
+    - declaration: "PalomarUnfolding.sat_profile"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Anthropic Claude Opus 5.5"
+        - "Anthropic Claude Fable 5.2"
+        - "OpenAI GPT-6 Astra"
+        - "OpenAI GPT-6.2 Astra"
+  notes: >-
+    Robert D. Barish designed the reduction and the methodology of the proof
+    and directed the project. The gadgets of the reduction were found by an
+    AI-assisted search that used GPT-6 Astra and GPT-6.2 Astra (OpenAI)
+    together with Claude Opus 5.5 and Claude Fable 5.2 (Anthropic). Claude Opus 5.5,
+    Claude Fable 5.2, GPT-6 Astra, and GPT-6.2 Astra assisted in the Lean 4
+    formalization. The documentation was prepared with
+    the assistance of Claude Fable 5.2. Claude Opus 5.5 later restructured the
+    kernel-checked certificates so that the proof replays faster, without
+    changing any statement.
+
+fidelity:
+  divergences: >-
+    The binary input contract requires rational coordinates, rational
+    doubled-area certificates, and the registered triangular hull and edge
+    encoding. A net is an edge unfolding without overlap; connected
+    developments that do not come from a cut tree are not considered. The
+    count distinguishes edge labels. The counting hardness theorem uses the
+    stated weakly parsimonious reduction, in which the target count is a
+    positive polynomial-time computable multiple of the source count. Its
+    marginal cases include malformed words. Fractional powers in the running-time statements use an
+    integer numerator and denominator, and their SAT hypotheses and
+    computational models are explicit.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The completed results were checked against independently written endpoint
+    types, and the axioms of the six main results were checked.

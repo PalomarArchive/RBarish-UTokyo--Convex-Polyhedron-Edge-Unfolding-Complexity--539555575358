@@ -1,0 +1,17 @@
+name = "convex_edge_unfolding"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "ConvexUnfolding"
+globs = ["ConvexUnfolding.+"]
+
+[[lean_lib]]
+name = "Complexity"
+globs = ["Complexity.+"]

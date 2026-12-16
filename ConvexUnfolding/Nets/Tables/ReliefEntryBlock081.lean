@@ -1,0 +1,36 @@
+module
+public import ConvexUnfolding.Util.FastTable
+public import ConvexUnfolding.Nets.Tables.ReliefEntryShared
+
+/-! Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
+
+# Exact contact checks for representatives 5184 through 5247
+-/
+@[expose] public section
+namespace ConvexUnfolding.SectionK.ReliefPackets.Winding.EntryBlocks
+open ConvexUnfolding.SectionK.WindingGap EntryTable EntryShared
+
+private def g0 : List (RowSpec × Method) := [
+  (⟨265,5,4,1,5,5⟩,.modular [(3,686186687763115957026970)]),
+  (⟨265,6,4,1,5,5⟩,.modular [(3,686186687763115957026970)]),
+  (⟨266,5,4,1,0,5⟩,.distance 10 4704964707214020079811678757345332594419279653370135879864331421531057757019492451299948494754326482630885705112148592580),
+  (⟨266,6,4,1,0,5⟩,.distance 10 4704964707214020079811678757345332594419279653370135879864331421531057757019492451299948494754326482630885705112148592580),
+  (⟨266,5,4,1,5,5⟩,.modular [(3,2281721162817814606986645)]),
+  (⟨266,6,4,1,5,5⟩,.modular [(3,2281721162817814606986645)]),
+  (⟨267,5,4,1,0,5⟩,.distance 10 5531693903660079343829528514196662579562437587390265351093872783333873743272342047615925026677951),
+  (⟨267,6,4,1,0,5⟩,.distance 10 5531693903660079343829528514196662579562437587390265351093872783333873743272342047615925026677951),
+  (⟨267,5,4,1,5,5⟩,.modular [(3,415787012321379776885728)]),
+  (⟨267,6,4,1,5,5⟩,.modular [(3,415787012321379776885728)])]
+private def rows : List (RowSpec × Method) := g0
+
+set_option maxRecDepth 16000 in
+private theorem keys : keysOK 5184 64 5619236048521210662282033998491980385615256992801997101835334782762944592013608822336173687892072372542137329516608 rows=true := by decide +kernel
+set_option maxRecDepth 16000 in
+private theorem p0 : rowsOK g0=true := by decide +kernel
+private theorem paid : rowsOK rows=true :=
+  p0
+
+theorem part081 (i : Nat) (lo : 5184≤i) (hi : i<5248) : CachedGap i :=
+  block_sound 5184 64 5619236048521210662282033998491980385615256992801997101835334782762944592013608822336173687892072372542137329516608 rows keys paid i lo hi
+
+end ConvexUnfolding.SectionK.ReliefPackets.Winding.EntryBlocks
