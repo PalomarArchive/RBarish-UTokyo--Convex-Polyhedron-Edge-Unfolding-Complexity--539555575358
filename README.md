@@ -32,7 +32,7 @@ The picture links to a silent animation of the reduction, [`video/RBarish_UTokyo
 
 **Strict net.** A net in which two tiles meet only where their faces are joined: along a hinge, or at a vertex around which hinges still connect them. Equivalently, an edge unfolding onto a simple polygon.
 
-**Weak and strong.** The Lean sources, and the title of the project in the registry, say *weak* for net and *strong* for strict net.
+**Weak and strong.** The Lean sources say *weak* for net and *strong* for strict net.
 
 **Mask.** A word with one bit per edge that says whether the edge is a hinge. The mask is the witness that is checked, and masks are what is counted: two different masks count as two nets, even when the flat shapes are congruent.
 
