@@ -10,7 +10,7 @@ Released under Apache-2.0.
 
 # The six edge lines are complete for two triangles (`TriSAT` proved)
 
-COMPLETE_PROOF Remark 2.13a: for two counterclockwise triangles, if none of the six
+Completeness of the six edge lines: for two counterclockwise triangles, if none of the six
 edge lines separates them weakly (`¬ EdgeSeparated s t`), their open interiors meet. Here this is
 proved over `Rat` by Helly's theorem for strict half-planes in the plane, proved from Radon's
 lemma for four points (explicit affine dependences: the four cofactor orientations, and for
@@ -22,8 +22,7 @@ collinear points the coordinate differences):
 * by Helly (induction on the number of constraints, Radon step on the first four) all six are
   satisfiable; a common solution is a common interior point.
 
-No Fourier–Motzkin certificate is needed (the route of the design notes FIB4c.6 (1) was
-replaced by this shorter one).
+No Fourier–Motzkin certificate is needed.
 
 Proved (only `propext`, `Classical.choice`, `Quot.sound`):
 * `radon4`: Radon's lemma for four points of `ℚ²` (two convex combinations with disjoint supports

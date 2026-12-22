@@ -12,8 +12,8 @@ For an oriented literal facet `f` (the invariant the inherited history
 preserves), the inherited support functional
 `SourceFanReferenceSupport.signedSide (f.value 0) p` has the sign of
 `-rowValue (refFacet f) p`, where
-`rowValue F p = -det3(F.p1 - F.p0, F.p2 - F.p0, p - F.p0)` is the support row of
-the addendum (`λ_a h_a + λ_b h_b + λ_c h_c - area h_p`). The normal is not
+`rowValue F p = -det3(F.p1 - F.p0, F.p2 - F.p0, p - F.p0)` is the support
+row (`λ_a h_a + λ_b h_b + λ_c h_c - area h_p`). The normal is not
 needed: the two incidence equations, `n_z^2 = 1` and the positive area
 `det/n_z > 0` give `signedSide · (det · n_z) = det3` with `det · n_z > 0`.
 
@@ -34,7 +34,7 @@ open ConvexUnfolding.RationalArea
 open ConvexUnfolding.SectionB.RationalCircuitIdentities
 open ConvexUnfolding.SectionB.StellarBirthJet (incidence difference projectedArea)
 
-/-- The support row of a reference facet at a point (addendum convention). -/
+/-- The support row of a reference facet at a point. -/
 def rowValue (F : RFacet Rat) (px py pz : Rat) : Rat :=
   let ux := F.p1.x-F.p0.x
   let uy := F.p1.y-F.p0.y

@@ -9,7 +9,7 @@ Released under Apache-2.0.
 # Small root and B-component checks for the canonical exterior
 
 These checks traverse the certified label table. They do not evaluate union-find
-or repeatedly search its component lists. Their results will be used with a
+or repeatedly search its component lists. Their results are used with a
 symbolic proof of the component-index formula in `ConvexUnfolding.Nets.Canonical.Parts`.
 -/
 
@@ -30,7 +30,7 @@ theorem all_root_filter :
       [0, 1, 141] := by
   decide +kernel
 
-/-- The recorded 49-face component B is exactly the label-1 fibre. -/
+/-- The recorded 49-face component B is exactly the label-1 fiber. -/
 theorem all_b_filter :
     (List.range 1797).filter (fun q => lk 64 DecodeData.L_all 0 q == 1) = bList := by
   decide +kernel

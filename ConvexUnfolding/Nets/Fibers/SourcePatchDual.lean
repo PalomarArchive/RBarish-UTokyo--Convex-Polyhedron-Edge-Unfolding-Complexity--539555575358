@@ -8,8 +8,8 @@ Released under Apache-2.0.
 
 # The source-patch dual graph for every number of sources
 
-Combinatorial model of the source patch of the design notes Section 1.3
- for an arbitrary number `N` of sources. Faces are
+Combinatorial model of the source patch (Section 1.3 of the design notes)
+for an arbitrary number `N` of sources. Faces are
 numbered `2i` (`(A_{i-1},X0,A_i)`, the wide face `(X2,X0,A_0)` for `i=0`),
 `2i+1` (`(X1,A_{i-1},A_i)`, the wide face `(X1,X2,A_0)` for `i=0`) and `2N` (the
 terminal face `(X0,X1,A_{N-1})`); the source-internal label `3i+k` is the rung

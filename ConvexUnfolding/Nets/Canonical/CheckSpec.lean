@@ -16,14 +16,14 @@ Released under Apache-2.0.
 
 Proved here (no hypothesis beyond those displayed):
 
-* `checkRoute_iff_fullTree`: for a valid mesh (`MeshValid`) whose labelled dual graph
-  realises a `Layout` up to a renumbering of faces (`RealisesLayout`, defined below), the
+* `checkRoute_iff_fullTree`: for a valid mesh (`MeshValid`) whose labeled dual graph
+  realizes a `Layout` up to a renumbering of faces (`RealizesLayout`, defined below), the
   route half `checkRoute m mask (traversal m mask)` of `MaskAdapter.check` holds iff
   `FullTree` holds for the exterior and source parts of the mask;
 * `check_spec_of`: `Interface.CheckSpec mesh (geoOf mesh)` for every mesh family that
-  passes `checkMesh` and realises `layoutOf x` on every valid word;
+  passes `checkMesh` and realizes `layoutOf x` on every valid word;
 * `check_spec_body`: the same for `mesh = meshOf ∘ bodyData`, from `Interface.TheoremVSpec`
-  (which gives `checkMesh` through the unchanged `meshFromData_valid`) and `RealisesLayout`.
+  (which gives `checkMesh` through the unchanged `meshFromData_valid`) and `RealizesLayout`.
 
 It is a hypothesis of
 `check_spec_of` and `check_spec_body`, nothing else is.
@@ -116,13 +116,13 @@ theorem count_split (hL : LabelPartition nE nX nS extPos srcPos posLabel) (m : L
 
 end CountSplit
 
-/-! ### 2. Realisation of a layout by a labelled mesh -/
+/-! ### 2. Realization of a layout by a labeled mesh -/
 
-/-- The labelled dual graph of the mesh `msh` realises the layout `L` with `N` sources, up to a
+/-- The labeled dual graph of the mesh `msh` realizes the layout `L` with `N` sources, up to a
 renumbering `π` of the faces with inverse `ρ`: the mesh has `2N+1+nQ` faces and `nE` labels;
 the label at the position of exterior label `x` joins the faces `extEnds x`, and the label at
 the position of source label `3i+k` joins the faces `patchEnds N i k` of the source patch. -/
-def RealisesLayout (msh : MaskAdapter.Mesh) (N : Nat) (L : Layout) : Prop :=
+def RealizesLayout (msh : MaskAdapter.Mesh) (N : Nat) (L : Layout) : Prop :=
   msh.faces.length=2*N+1+L.nQ ∧ msh.edges.length=L.nE ∧
   ∃π ρ : Nat → Nat,
     (∀f, f<msh.faces.length → π f<msh.faces.length ∧ ρ (π f)=f) ∧
@@ -154,7 +154,7 @@ theorem adjacent_symm (msh : MaskAdapter.Mesh) (m : List Bool) :
   · exact ⟨ei, he, hb, Or.inr ⟨h.2, h.1⟩⟩
   · exact ⟨ei, he, hb, Or.inl ⟨h.2, h.1⟩⟩
 
-section Realise
+section Realize
 variable {msh : MaskAdapter.Mesh} {N : Nat} {L : Layout} {π ρ : Nat → Nat}
 
 /-- A retained mesh edge maps to a retained hinge of the layout. -/
@@ -218,15 +218,15 @@ theorem full_to_adj (hv : MaskAdapter.MeshValid msh)
     rw [srcPart, bit_ofFn _ _ hjl] at hb
     exact step (L.srcPos (3*i+k)) _ (by rw [hE]; exact hp) hb (hs i k hi hk) hj
 
-end Realise
+end Realize
 
-/-- **Route half = `FullTree`.** For a valid mesh realising the layout `L` (with `N` sources and
+/-- **Route half = `FullTree`.** For a valid mesh realizing the layout `L` (with `N` sources and
 a label partition of its `nE` labels), and a mask of the right length, the route half of
 `MaskAdapter.check` holds iff the exterior and source parts form a dual spanning tree. -/
 theorem checkRoute_iff_fullTree (msh : MaskAdapter.Mesh) (N : Nat) (L : Layout)
     (hv : MaskAdapter.MeshValid msh)
     (hL : LabelPartition L.nE L.nX (3*N) L.extPos L.srcPos L.posLabel)
-    (hR : RealisesLayout msh N L) (m : List Bool) (hm : m.length=msh.edges.length) :
+    (hR : RealizesLayout msh N L) (m : List Bool) (hm : m.length=msh.edges.length) :
     MaskAdapter.checkRoute msh m (MaskAdapter.traversal msh m)=true ↔
       FullTree N L.nQ L.nX L.extEnds (extPart L.nX L.extPos m) (srcPart (3*N) L.srcPos m) := by
   obtain ⟨hF, hE, π, ρ, hπ, hρ, hx, hs⟩ := hR
@@ -254,11 +254,11 @@ theorem checkRoute_iff_fullTree (msh : MaskAdapter.Mesh) (N : Nat) (L : Layout)
 
 /-! ### 3. `Interface.CheckSpec` -/
 
-/-- **`hCheck` for any mesh family** that passes `checkMesh` and realises `layoutOf x` on every
+/-- **`hCheck` for any mesh family** that passes `checkMesh` and realizes `layoutOf x` on every
 valid word, with `geo := geoOf mesh`. -/
 theorem check_spec_of (mesh : W → MaskAdapter.Mesh)
     (hv : ∀x src, BinarySource.parse x=some src → MaskAdapter.checkMesh (mesh x)=true)
-    (hR : ∀x src, BinarySource.parse x=some src → RealisesLayout (mesh x) (srcN x) (layoutOf x)) :
+    (hR : ∀x src, BinarySource.parse x=some src → RealizesLayout (mesh x) (srcN x) (layoutOf x)) :
     CheckSpec mesh (geoOf mesh) := by
   intro x src hp m hm
   have hvm := hv x src hp
@@ -271,10 +271,10 @@ theorem check_spec_of (mesh : W → MaskAdapter.Mesh)
   rw [en]
   rfl
 
-/-- **`hCheck` for the body mesh** `meshOf ∘ bodyData`, from Theorem V and the layout realisation. -/
+/-- **`hCheck` for the body mesh** `meshOf ∘ bodyData`, from Theorem V and the layout realization. -/
 theorem check_spec_body (bodyData : W → BinaryTarget.Data) (hV : TheoremVSpec bodyData)
     (hR : ∀x src, BinarySource.parse x=some src →
-      RealisesLayout (meshOf (bodyData x)) (srcN x) (layoutOf x)) :
+      RealizesLayout (meshOf (bodyData x)) (srcN x) (layoutOf x)) :
     CheckSpec (fun x => meshOf (bodyData x)) (geoData bodyData) := by
   refine check_spec_of (fun x => meshOf (bodyData x)) ?_ hR
   intro x src hp

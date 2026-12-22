@@ -22,14 +22,14 @@ Proved:
   `Con.refPoint o (sourceShift N j) = vtab[j].pt glob (1/T) t0 t1 t2 ε d` with `0 ≤ d·dD ≤ dm_j`, where
   `(t0,t1,t2,ε) = Con.boxPoint N T`: footprint `(X_j, Y_j)/dx` and height
   `(h0_j + g_j/T + t0 b0_j + t1 b1_j + t2 b2_j)/dh + (1/(2^768 T))·ε·d`, every table entry
-  input-independent. This is the design notes Lemma 3 (`hb0 + Σ r_i[..] + ρ_U gU + ρ_L gL + ρ_U ε D`)
+  input-independent. This is Lemma 3 of the design notes (`hb0 + Σ r_i[..] + ρ_U gU + ρ_L gL + ρ_U ε D`)
   in the variables of the certified table;
 * `refPoint_fixed_reference`, `refPoint_fixed_preliminary`: the instances `Con.reference H x`, `Con.preliminary x`;
 * `vtab_dm_le` (kernel): every profile bound satisfies `dm_j ≤ 7·dD`, so `0 ≤ d ≤ 7`.
 
-The chain: CON's `reference_decomposition` (history cells, labels, `Frame`), the inherited
-`actual_fixed_face_preserved` (the source overlay keeps fixed faces), CON's `vertexE3_of_store`, and
-the `actual_facet_table` (table binding of every history facet, for every box relief) with S's
+The chain: `reference_decomposition` (history cells, labels, `Frame`), the inherited
+`actual_fixed_face_preserved` (the source overlay keeps fixed faces), `vertexE3_of_store`, and
+the `actual_facet_table` (table binding of every history facet, for every box relief) with
 `relief_box`.
 
 -/

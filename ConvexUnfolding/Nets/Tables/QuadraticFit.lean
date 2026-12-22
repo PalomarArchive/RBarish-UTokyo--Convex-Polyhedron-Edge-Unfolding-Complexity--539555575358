@@ -9,7 +9,7 @@ Released under Apache-2.0.
 
 # Quadratic annotation bounds imply registered evaluation fit
 
-This is an additive variant of `Reg.evalFitA_of`, using CON3's proved quadratic
+This is a variant of `Reg.evalFitA_of`, using the proved quadratic
 annotation-majorant bound. The unchanged register-coverage proposition remains
 an explicit hypothesis. No constant annotation bound is assumed or redefined.
 -/
@@ -26,8 +26,8 @@ open ConvexUnfolding.SectionC.CircuitProgram (Node)
 open ConvexUnfolding.SectionC.AnalyticCircuit (annotate)
 open ConvexUnfolding.RationalHeight
 
-/-- Coverage and CON3's quadratic annotation bounds suffice for both zero-value
-evaluation fit and the annotation fit used by REG2's certificate program. -/
+/-- Coverage and the quadratic annotation bounds suffice for both zero-value
+evaluation fit and the annotation fit used by the certificate program. -/
 theorem evalFitA_of_quad (constructW budE : W → W) (H : W → Nat)
     (UM cM cU dU cJ dJ : Nat)
     (hM : MacroRegFactsC UM cM) (hJ : Con.AnnFitAt cU dU cJ dJ)

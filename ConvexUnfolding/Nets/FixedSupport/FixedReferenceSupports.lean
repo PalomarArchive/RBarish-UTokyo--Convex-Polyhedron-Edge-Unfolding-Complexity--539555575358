@@ -92,7 +92,7 @@ theorem isCorner_zero (f : EFacet) (hf : Oriented f) (p : Q3) (h : IsCorner f p)
   · exact hc.2.1
   · exact hc.2.2
 
-/-- Every fixed point is a labelled corner of some output facet, and is the point
+/-- Every fixed point is a labeled corner of some output facet, and is the point
 of its label's table record at an admissible profile value. -/
 theorem fixed_point_data (env : List Node) (hrun : run [] MacroCircuitData.program=some env)
     (T t0 t1 t2 eps xi : Rat) (hxi0 : 0≤xi) (hxi1 : xi≤1) (out : List EFacet)
@@ -311,7 +311,7 @@ theorem corner_point_iff_label (env : List Node) (hrun : run [] MacroCircuitData
       h1lo h1hi h2lo h2hi heps0 heps1 hxi0 hxi1 out hh
     obtain ⟨_,d01,d12,d02⟩ := hsupp i f hf
     by_cases hin : j'=t.1 ∨ j'=t.2.1 ∨ j'=t.2.2
-    · -- `q` is the corner of `f` labelled `j'`, a different position from `p`'s
+    · -- `q` is the corner of `f` labeled `j'`, a different position from `p`'s
       have hq' : ECornerAt f t j' q := by
         rcases hin with h|h|h
         · exact Or.inl ⟨h.symm,corner_label_point env hrun _ out hh i k f g hf hg t u ht hu j' _ q
@@ -378,7 +378,7 @@ def FixedSupports (out : List EFacet) : Prop :=
       ∀ (j j' : Nat) (p q : Q3), ECornerAt f t j p → ECornerAt g u j' q → (p=q ↔ j=j'))
 
 /-- `fixed_reference_supports` for any relief in the `InReliefBox`
-(the form in which box membership of the selected relief is to be supplied). -/
+(the form in which box membership of the selected relief is supplied). -/
 theorem fixed_supports_of_box (env : List Node) (hrun : run [] MacroCircuitData.program=some env)
     (relief : Nat → Rat) (T t0 t1 t2 eps xi : Rat)
     (hbox : InReliefBox ((glob.f0n:Rat)/glob.f0d) ((glob.f1n:Rat)/glob.f1d) ((glob.f2n:Rat)/glob.f2d)

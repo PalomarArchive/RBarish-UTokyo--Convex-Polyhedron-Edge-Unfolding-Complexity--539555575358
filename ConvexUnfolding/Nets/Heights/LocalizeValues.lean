@@ -1,33 +1,33 @@
 module
 
-public import ConvexUnfolding.Nets.Heights.Localise
+public import ConvexUnfolding.Nets.Heights.Localize
 public import ConvexUnfolding.Nets.Fibers.CurvHelperTable
 
 /-!
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The localised curvature coefficients `a_{z,j} = κ_z(r_j)` on the upper stars, and the adapter to FIB
+# The localized curvature coefficients `a_{z,j} = κ_z(r_j)` on the upper stars, and the adapter to the fiber modules
 
-Module `ConvexUnfolding.Nets.Heights.LocaliseValues`,
+Module `ConvexUnfolding.Nets.Heights.LocalizeValues`,
 namespace `ConvexUnfolding.SectionI.Ext`.
 
 Proved (no hypotheses beyond those displayed; `P` any points with `P v = fpPt v` for `v < 285`):
 
 * **`starCurv_resp_value`**: for every upper star vertex `z ∈ starVerts` and birth `j < 136`,
-  `starCurv P (ustar z) (reliefResponse j) = Fib.CHT.aTab z j`, i.e. AMB Lemma 6.2(1):
+  `starCurv P (ustar z) (reliefResponse j) = Fib.CHT.aTab z j`, i.e. Lemma 6.2(1):
   `invC_j = dx²/(2|ldet_j| β0β1β2)` at `z = z_j`, `−β_{j,k} invC_j` at the `k`-th parent, `0` elsewhere.
   Off `{z_j} ∪ parents(j)` this is `starCurv_resp_local`; on it, a kernel check (`vals_ok0 … 6`)
   evaluates the curvature from the three sub-region gradients of the hat function (computed from the
   footprint table only, never from `reliefResponse`), after `face_grad` identifies the gradient of
   `r_j` on every star face with the gradient of its sub-region (or `0` off the support).
-* **Adapter for FIB5a:** `localised_ustar`: `Fib.CHT.Localised P (ustar z) z j` for every active helper
-  `z` of guards 0, 1 and `j < 136`; and **`curv_helper_pos_ustar`**: FIB5a's `curv_helper_pos` on the
-  star `ustar z` **without** its premises (i) (flatness) and (iii) (localisation). Premise (i) of
+* **Adapter:** `localized_ustar`: `Fib.CHT.Localized P (ustar z) z j` for every active helper
+  `z` of guards 0, 1 and `j < 136`; and **`curv_helper_pos_ustar`**: `curv_helper_pos` on the
+  star `ustar z` **without** its premises (i) (flatness) and (iii) (localization). Premise (i) of
   `curv_helper_pos` (`hB`: one of `r_i`, `r_j` flat) is false at a helper that is a parent of two
   births; `curv_helper_pos_ustar` uses `starCurv_ustar` (no cross terms by the pair test) instead.
 
-Not covered: guard 2 (`Fib.CG2.Localised2`, plan births 136–203, not in `activeBirths`), and the
+Not covered: guard 2 (`Fib.CG2.Localized2`, plan births 136–203, not in `activeBirths`), and the
 boundary vertices `0,1,2,3,4,5,6,8` (none is a helper of guards 0, 1).
 -/
 
@@ -234,7 +234,7 @@ theorem bTab_labels (j : Nat) (hj : j<136) :
   rw [List.getD_eq_getElem?_getD,List.getElem?_eq_getElem hl,Option.getD_some,bsk_eq j hj',←e]
   exact ⟨rfl,rfl,rfl,rfl⟩
 
-/-- **`κ_z(r_j) = a_{z,j}` on every upper star** (AMB Lemma 6.2(1) and localisation). -/
+/-- **`κ_z(r_j) = a_{z,j}` on every upper star** (Lemma 6.2(1) and localization). -/
 theorem starCurv_resp_value (P : Nat → Q2) (hP : ∀ v, v<285 → P v=fpPt v) (z : Nat) (hz : z∈starVerts)
     (j : Nat) (hj : j<136) : starCurv P (ustar z) (reliefResponse j)=Fib.CHT.aTab z j := by
   have hv := val_at j hj
@@ -269,12 +269,12 @@ theorem helper_mem (z : Nat) (hz : Fib.CHT.IsActiveHelper z) : z∈starVerts := 
     rw [List.mem_append,List.mem_range'_1,List.mem_range'_1]; unfold Fib.CHT.IsActiveHelper at hz; omega)
   simpa using h
 
-/-- **Adapter for FIB5a:** localisation holds on `ustar z` for every active helper of guards 0, 1. -/
-theorem localised_ustar (P : Nat → Q2) (hP : ∀ v, v<285 → P v=fpPt v) (z : Nat) (hz : Fib.CHT.IsActiveHelper z)
-    (j : Nat) (hj : j<136) : Fib.CHT.Localised P (ustar z) z j :=
+/-- **Adapter:** localization holds on `ustar z` for every active helper of guards 0, 1. -/
+theorem localized_ustar (P : Nat → Q2) (hP : ∀ v, v<285 → P v=fpPt v) (z : Nat) (hz : Fib.CHT.IsActiveHelper z)
+    (j : Nat) (hj : j<136) : Fib.CHT.Localized P (ustar z) z j :=
   starCurv_resp_value P hP z (helper_mem z hz) j hj
 
-/-- **FIB5a's helper inequality on `ustar z`, without the flatness and localisation premises.** -/
+/-- **The helper inequality on `ustar z`, without the flatness and localization premises.** -/
 theorem curv_helper_pos_ustar (z : Nat) (hz : Fib.CHT.IsActiveHelper z) (P : Nat → Q2)
     (hP : ∀ v, v<285 → P v=fpPt v) (Hh R : Nat → Rat)
     (hc0 : 0≤starCurv P (ustar z) (heightsAt Hh reliefZero))

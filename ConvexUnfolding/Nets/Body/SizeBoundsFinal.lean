@@ -15,7 +15,7 @@ Module `ConvexUnfolding.Nets.Body.SizeBoundsFinal`, namespace
 **Proved:** `size_bounds_quad : SizeBoundsQuadStatement`, i.e.
 `∃ c d, ∀ x src o H, parse x = some src → reference H x = some o →
   o.certificate.error + o.certificate.domain + Cv o ≤ c·(|x| + H x)^2 + d`,
-from CON's `fixed_part_bound` (`ConvexUnfolding.Nets.Body.FixedInitial`) and SB's `source_part_bound`, `ref_bits_bound`
+from `fixed_part_bound` (`ConvexUnfolding.Nets.Body.FixedInitial`) and `source_part_bound`, `ref_bits_bound`
 (`ConvexUnfolding.Nets.Heights.SourceFacets`, `ConvexUnfolding.Nets.Heights.RefBits`) through `size_bounds_quad_of_split`.
 -/
 

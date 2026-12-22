@@ -1,6 +1,6 @@
 module
 
-public import ConvexUnfolding.Nets.Heights.Localise
+public import ConvexUnfolding.Nets.Heights.Localize
 public import ConvexUnfolding.Nets.Tables.FieldPhase
 
 /-!

@@ -34,8 +34,8 @@ private theorem h1_filter_lsum (l : List Nat) (P : Nat → Prop) [DecidablePred 
 
 theorem h1_edge_score_q (p : Nat → Point Rat) (u : Nat → Nat → Point Rat) (par : Nat → Nat)
     (eps : Rat) (x y : Nat) :
-    let k := fun z => eps*Hol.kap p u h1LeftFace z (h1Neighbours z)
-    eps*Hol.qS p u h1LeftFace h1Neighbours (h1Subtree par x) (sub (p y) (p x)) (p x) =
+    let k := fun z => eps*Hol.kap p u h1LeftFace z (h1Neighbors z)
+    eps*Hol.qS p u h1LeftFace h1Neighbors (h1Subtree par x) (sub (p y) (p x)) (p x) =
       h1PhysicalScore p k x y 1 (Anc par x) := by
   classical
   intro k
@@ -49,8 +49,8 @@ theorem h1_edge_score_q (p : Nat → Point Rat) (u : Nat → Nat → Point Rat) 
 
 theorem h1_hub_score_q (p : Nat → Point Rat) (u : Nat → Nat → Point Rat) (par : Nat → Nat)
     (eps : Rat) (s y : Nat) (sgn : Int) :
-    let k := fun z => eps*Hol.kap p u h1LeftFace z (h1Neighbours z)
-    ((sgn : Rat)*eps)*Hol.qS p u h1LeftFace h1Neighbours (h1Sector par s) (sub (p y) (p 3)) (p 3) =
+    let k := fun z => eps*Hol.kap p u h1LeftFace z (h1Neighbors z)
+    ((sgn : Rat)*eps)*Hol.qS p u h1LeftFace h1Neighbors (h1Sector par s) (sub (p y) (p 3)) (p 3) =
       h1PhysicalScore p k 3 y sgn (Sec par s) := by
   classical
   intro k
@@ -63,13 +63,13 @@ theorem h1_hub_jump_score (N : Nat) (m : List Bool) (j : Nat) (hj : j<13)
     (par : Nat → Nat) (hf : IsRimForest par) (hc : GuardCut N m j par) (s : Nat)
     (hpar : arcB (par 3) = !(s==1))
     (p : Nat → Point Rat) (u : Nat → Nat → Point Rat)
-    (hglue : ∀ z, IsHelper z → ∀ w ∈ h1Neighbours z, KeptM N m (guardLabel N j z) (guardLabel N j w) →
+    (hglue : ∀ z, IsHelper z → ∀ w ∈ h1Neighbors z, KeptM N m (guardLabel N j z) (guardLabel N j w) →
       u (h1LeftFace z w) z = u (h1LeftFace w z) z ∧ u (h1LeftFace z w) w = u (h1LeftFace w z) w)
-    (hcomp : ∀ z, IsHelper z → ∀ w ∈ h1Neighbours z, IsHelper w → Hol.EdgeCompat p u h1LeftFace z w)
+    (hcomp : ∀ z, IsHelper z → ∀ w ∈ h1Neighbors z, IsHelper w → Hol.EdgeCompat p u h1LeftFace z w)
     (eps : Rat) (y : Nat) :
     let sgn : Int := if s==1 then -1 else 1
     eps*det (sub (p y) (p 3)) (sub (u 38 3) (u 2 3)) =
-      h1PhysicalScore p (fun z => eps*Hol.kap p u h1LeftFace z (h1Neighbours z)) 3 y sgn (Sec par s) := by
+      h1PhysicalScore p (fun z => eps*Hol.kap p u h1LeftFace z (h1Neighbors z)) 3 y sgn (Sec par s) := by
   intro sgn
   let e := sub (p y) (p 3)
   have h := h1_sector_holonomy N m j hj par hf hc s hpar p u hglue hcomp e
@@ -80,9 +80,9 @@ theorem h1_hub_jump_score (N : Nat) (m : List Bool) (j : Nat) (hj : j<13)
 theorem h1_shift_q (p : Nat → Point Rat) (u : Nat → Nat → Point Rat) (S : List Nat)
     (x y : Nat) (lam eps : Rat) :
     let e := sub (p y) (p x)
-    let mass := Hol.lsum S (fun z => eps*Hol.kap p u h1LeftFace z (h1Neighbours z))
-    eps*Hol.qS p u h1LeftFace h1Neighbours S e (Hol.ept (p x) (p y) lam) =
-      eps*Hol.qS p u h1LeftFace h1Neighbours S e (p x)+lam*sq e*mass := by
+    let mass := Hol.lsum S (fun z => eps*Hol.kap p u h1LeftFace z (h1Neighbors z))
+    eps*Hol.qS p u h1LeftFace h1Neighbors S e (Hol.ept (p x) (p y) lam) =
+      eps*Hol.qS p u h1LeftFace h1Neighbors S e (p x)+lam*sq e*mass := by
   intro e mass
   dsimp only [mass]
   unfold Hol.qS

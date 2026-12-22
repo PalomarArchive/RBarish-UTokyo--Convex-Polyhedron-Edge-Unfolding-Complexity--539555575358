@@ -9,8 +9,8 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 # Every successful assembly view has a valid tree route
 
-The forest component count is supplied by UnionForest, so validity no longer
-requires a separate per-part counting certificate or a canonical exterior.
+The forest component count is supplied by UnionForest, so validity does not
+require a separate per-part counting certificate or a canonical exterior.
 -/
 
 @[expose] public section

@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.Heights.Propagation
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# M3c(a): X's `propagate` reaches the whole component of its root
+# M3c(a): `propagate` reaches the whole component of its root
 
 Module `ConvexUnfolding.Nets.Heights.Reach`,
 namespace `ConvexUnfolding.SectionI.Ext`.
@@ -17,7 +17,7 @@ Proved (no hypotheses beyond those displayed):
 * `iterN_stack_nil`: hence the stack is empty after `#unset + stack length` pops, and the
   remaining iterations are idle (`propStep_nil`);
 * `propStep_closed`: the invariant "every set face that is not on the stack has every
-  `adjOf sel` neighbour set" is preserved;
+  `adjOf sel` neighbor set" is preserved;
 * **`propagate_closed`**: in `propagate P Hh N L sel root` (1798 pops, so the stack is empty)
   the root is set and the set faces are closed under `adjOf sel`;
 * **`propagate_reach`**: every face `SelReach sel root`-reachable from the root (along hinges
@@ -198,7 +198,7 @@ theorem iterN_stack_nil (hsel : ∀ h, h∈sel → h.1<1797 ∧ h.2.1<1797) :
       have := propStep_measure P Hh N L sel hsel st hl f rest hs
       exact iterN_stack_nil hsel n _ (propStep_length P Hh N L sel hsel st hl) (by omega)
 
-/-- Closure invariant: a set face off the stack has all its neighbours set. -/
+/-- Closure invariant: a set face off the stack has all its neighbors set. -/
 def Closed (st : List (Option (Rat × Q2)) × List Nat) : Prop :=
   ∀ f, (st.1.getD f none).isSome → f∉st.2 → ∀ gab, gab∈adjOf sel f → (st.1.getD gab.1 none).isSome
 

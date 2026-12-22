@@ -12,11 +12,11 @@ public import ConvexUnfolding.Nets.Guards.CnfGenPieces6
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Frozen CNF = generator output
+# The fixed CNF equals the generator output
 
 Generated.
-Proves `renamed_eq_gen : (List.range' 0 53094).map renClause = genAll`: the frozen CNF
-(as the Lean data `guardCnf`), with variables renamed by the frozen table, is exactly the list
+Proves `renamed_eq_gen : (List.range' 0 53094).map renClause = genAll`: the fixed CNF
+(as the Lean data `guardCnf`), with variables renamed by the fixed table, is exactly the list
 produced by the generator `genAll` of `ConvexUnfolding.Nets.Guards.GuardFormula`, clause by clause and literal by
 literal. Assembled from the piece theorems; no new kernel evaluation except `zStart` values.
 -/

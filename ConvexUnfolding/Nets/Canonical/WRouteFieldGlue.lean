@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.Canonical.ViewFieldStep
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
-# Labelled positions, fields and hinge sides between two actual view records
+# Labeled positions, fields and hinge sides between two actual view records
 -/
 
 @[expose] public section

@@ -16,8 +16,8 @@ Module `ConvexUnfolding.Nets.TheoremT.RBits`, namespace `ConvexUnfolding.Section
 * `pos_int_gap`: a positive rational `q` with `q·M` an integer, `0 < M ≤ 2^m`, satisfies `2^-m ≤ q`.
 * `det2_gap`, `sq2_gap` (planar (R-bits)): for three points whose `x`, `y` coordinates have at most `C` bits
   (`Con.ratBits`), a positive footprint determinant `det(p1−p0, p2−p0)` is `≥ 2^-(6C)` and a positive squared
-  edge length `|p1−p0|²` is `≥ 2^-(8C)`. This is the 2D analogue of VAL's `orient_gap` and uses only the
-  projected bits, as FHT's (R-bits) `det ≥ 2^-6Cp` does.
+  edge length `|p1−p0|²` is `≥ 2^-(8C)`. This is the 2D analog of `orient_gap` and uses only the
+  projected bits, as the condition (R-bits) `det ≥ 2^-6Cp` does.
 * `refPoint_xy_bits`: every reference vertex has projected coordinates of at most `Con.Cp o` bits.
 * `facet_corners_ref`: the reference corners `f.value 0` of every facet `f ∈ o.facets` of `Con.reference H x`
   are reference points `Con.refPoint o v` of labels `v < Con.vertexCount o`.
@@ -215,7 +215,7 @@ theorem facet_corners_ref (H : Interface.W → Nat) (x : Interface.W) (src : Bin
   obtain ⟨c0, c1⟩ := inr _ _ h2
   exact ⟨_, _, _, a0, b0, c0, a1.symm, b1.symm, c1.symm⟩
 
-/-- **(R-bits) for the facets of CON's reference**, from the projected bits `Cp` only. -/
+/-- **(R-bits) for the facets of the reference**, from the projected bits `Cp` only. -/
 theorem facet_rbits (H : Interface.W → Nat) (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o)
     (f : LiteralStellarBirth.EFacet) (hf : f∈o.facets) (hpos : 0<det (faceU (f.value 0)) (faceV (f.value 0))) :

@@ -14,10 +14,10 @@ Module `ConvexUnfolding.Nets.Registered.KBound`.
 the core program never cuts the true value on valid words. Here it is derived, with explicit
 constants, from three linear bounds:
 
-* REG2's `SqueezeBound c d`: `squeezePower ≤ c*(N + bitLength T + H + A + A0 + Cv + Cp) + d`;
+* `SqueezeBound c d`: `squeezePower ≤ c*(N + bitLength T + H + A + A0 + Cv + Cp) + d`;
 * `SizeFit cS dS H`: `A + A0 + Cv ≤ cS*(|x| + H x) + dS` on valid words. This is
   `Con.SizeBoundsStatement` with its constants fixed (`sizeFit_of_statement`);
-* `TBitBound cT dT`: `bitLength (srcT x) ≤ cT*|x| + dT` on valid words (REG3 / compiler).
+* `TBitBound cT dT`: `bitLength (srcT x) ≤ cT*|x| + dT` on valid words.
 
 Together with `srcN x ≤ 12|x|` (`srcN_le`) and `Cp ≤ Cv` (`Con.Cp_le_Cv`).
 
@@ -26,7 +26,11 @@ Proved:
    KBound (c*(13+cT+2*cS)) (c*(dT+2*dS)+d) H`;
 * `kBound_exists : SqueezeBound c d → Con.SizeBoundsStatement → TBitBound cT dT → ∃ cB dB, KBound cB dB H`.
 
-Open: `SqueezeBound` (REG2), `Con.SizeBoundsStatement` (CON), `TBitBound` (REG3).
+The three bounds are hypotheses here. `SqueezeBound 8000 200000` is proved in
+`ConvexUnfolding.Nets.Registered.Squeeze` and `TBitBound 24 0` in
+`ConvexUnfolding.Nets.Registered.BodyFinal`. The final program uses the quadratic size bound
+instead of `Con.SizeBoundsStatement` (`kBoundQ_of` in
+`ConvexUnfolding.Nets.Registered.CoreAssembly3`).
 -/
 
 @[expose] public section

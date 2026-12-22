@@ -8,7 +8,7 @@ public import ConvexUnfolding.Polyhedron.Source.SourceReferenceSplice
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The fixed history is input-independent: relabelling and relief independence
+# The fixed history is input-independent: relabeling and relief independence
 
 Module `ConvexUnfolding.Nets.Registered.Relabel`.
 

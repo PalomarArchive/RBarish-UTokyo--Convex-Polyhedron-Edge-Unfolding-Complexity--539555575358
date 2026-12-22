@@ -6,7 +6,7 @@ public import ConvexUnfolding.Polyhedron.Source.SourceComparisonPyramid
 Reciprocal reference-support transfer for the actual source fan. The variable
 source vertices/facets are quantified here; the remaining exterior checks
 are precisely the fixed comparison pyramid and parent-plane inequalities.
-These theorems do not assert that those fixed checks have been formalized. -/
+The theorems take those fixed checks as hypotheses. -/
 
 set_option maxRecDepth 2000
 

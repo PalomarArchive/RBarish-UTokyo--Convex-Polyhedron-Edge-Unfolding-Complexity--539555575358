@@ -26,7 +26,7 @@ def sectorIncidence (x : Nat) : Bool :=
 set_option maxRecDepth 9000 in
 theorem sector_boundary_checked : (List.range 2697).all sectorIncidence=true := by decide +kernel
 
-theorem sector_neighbour (P : Nat → Q2) (N : Nat) (e : W) (f g : Nat) (hf : f<561)
+theorem sector_neighbor (P : Nat → Q2) (N : Nat) (e : W) (f g : Nat) (hf : f<561)
     (hgl : 141≤g) (hgu : g≤280) (h : ModelAdj P N e f g) : 140≤f ∧ f≤281 := by
   obtain ⟨w,hw,hj⟩ := h
   obtain ⟨x,hx,_,_,rfl⟩ := mem_selectedHinges N e _ w hw
@@ -70,7 +70,7 @@ theorem sector_visited {P : Nat → Q2} {N : Nat} {e : W} {s : Nat → Fin 7}
       unfold InSector upperId at hv
       unfold upperId at gn
       omega
-    have fb := sector_neighbour P N e f g fu bounds.1 bounds.2 adj
+    have fb := sector_neighbor P N e f g fu bounds.1 bounds.2 adj
     have flag : inBOf N e f=true := by
       change inBOf N e ((faceId s f)%1797)=inBOf N e ((upperId 140)%1797) at eqflag
       rwa [faceId_mod s f hf,show upperId 140%1797=140 by decide,flags.1] at eqflag

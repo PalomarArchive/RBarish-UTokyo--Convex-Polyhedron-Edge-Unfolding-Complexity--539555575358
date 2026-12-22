@@ -37,13 +37,12 @@ the 49 faces of assembly B) has 1748 · 49 = 85,652 cross pairs (A face first, a
 Proved here (kernel checks plus short proofs; no hypotheses):
 
 * `cand_ok` (kernel checks in `X1FlatCand0..21`): every one of the 1,853 candidate pairs (A face
-  whose bounding box is not strictly separated from the B face's) is classified by EXT's
+  whose bounding box is not strictly separated from the B face's) is classified by
   `classifyPair` exactly as listed;
 * `SepCore` (**separation core**, a closed Boolean fact taken as a hypothesis): every other cross
   pair (83,799) has a strict bounding-box gap, so `classifyPair = .disjoint` by `sepB_disjoint`.
-  It evaluates to `true` by compiled `#eval` and in the exact Python generator; its kernel check
-  needs more than 3.7 GB even for one B face (snapshots `failed/scratch_mem_flatsep*`), beyond the
-  shared machine;
+  A direct kernel evaluation needs too much memory; it is proved from certificates as
+  `separation_core` in `ConvexUnfolding.Nets.Canonical.Separation`;
 * `contact_counts`: the listed candidates are 778 disjoint pairs, 1,065 shared points and 10
   shared edges, with 3,094 rows in total;
 * **`flat_classify`** (given `SepCore`): for every A face `f` and every B face `g`, `classifyPair (triL f) (triL g)`
@@ -85,9 +84,8 @@ theorem cover_ok : candG.flatMap (fun gf => gf.2.map (fun f => (gf.1, f)))=candF
 def sepCheck (g : Nat) (cs : List Nat) : Bool :=
   (List.range 1797).all (fun f => bList.contains f || cs.contains f || sepB (triL f) (triL g))
 
-/-- **Separation core, as a closed Boolean fact**: every non-candidate cross pair has a strict
-bounding-box gap (85,652 pairs). Verified by compiled evaluation and by the exact Python generator;
-its kernel check exceeds the shared machine's memory (see the module docstring). -/
+/-- **Separation core, as a closed Boolean fact**: every non-candidate cross pair (83,799
+pairs) has a strict bounding-box gap. Proved in `ConvexUnfolding.Nets.Canonical.Separation`. -/
 def SepCore : Prop := candG.all (fun gf => sepCheck gf.1 gf.2)=true
 
 

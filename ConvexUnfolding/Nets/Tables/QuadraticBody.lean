@@ -13,17 +13,14 @@ Released under Apache-2.0.
 
 # Concrete registered programs with a quadratic annotation budget
 
-constructor/{MacroRegFacts,RegFactsAll}.lean, x1_program/Instance.lean,
-asm_program/AsmProgram.lean.
-
-The macro and annotation bounds are proved CON3 bounds. The annotation constants
-are fixed by an unconditional choice from the proved quadratic statement;
-REG's already justified squeeze-size choice is also retained. All program
-running-time statements are unconditional. Body and X1
+The macro and annotation bounds are those proved in `ConvexUnfolding.Nets.Body.MacroRegFacts` and
+`ConvexUnfolding.Nets.Body.RegFactsAll`. The annotation constants are fixed by an unconditional
+choice from the proved quadratic statement; the squeeze-size choice of the core program is retained.
+All program running-time statements are unconditional. Body and X1
 meaning depend only on the original `RegCoverAll` syntax proposition; that
-proposition is not assumed as a structure field or asserted here. The old
-`Reg.bodyW` and `Reg.budEF` remain unchanged and are not identified with these
-new programs.
+proposition is not assumed as a structure field or asserted here. The
+programs `Reg.bodyW` and `Reg.budEF` are different and are not identified with
+these.
 -/
 
 @[expose] public section
@@ -63,7 +60,7 @@ theorem evalFitCQ (hcov : Reg.RegCoverAll Reg.constructW Ext.coeffHeight) :
     Reg.EvalFitC Reg.constructW budEQ Ext.coeffHeight :=
   Reg.evalFitC_of_A (evalFitAQ hcov)
 
-/-- An additive body program using the proved quadratic annotation bound. -/
+/-- A body program using the proved quadratic annotation bound. -/
 noncomputable def bodyWQ : W → W := Reg.bodyW4 Reg.piecesFinal Reg.budKF budEQ
 
 theorem bodyWQ_polyTime : PolyTime bodyWQ :=

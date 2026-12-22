@@ -22,7 +22,7 @@ public import ConvexUnfolding.Nets.FixedSupport.IntraAll11
 public import ConvexUnfolding.Nets.FixedSupport.ApexRows
 
 /-! Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
-Generated dispatch part by an inline script; see the design notes.
+The dispatch part is generated.
 
 # Strict support of every inherited fixed facet, with no remaining row hypothesis
 
@@ -436,7 +436,7 @@ theorem allGap (C : Nat) (hC : C<24) : gapCell glob vtab cellLabels cellInfo C=t
   · exact gap_cell23
   omega
 
-/-- Strict support of every inherited fixed facet against every corner not labelled on it,
+/-- Strict support of every inherited fixed facet against every corner not labeled on it,
 for every point of the Theorem A box (no row hypothesis remains). -/
 theorem fixed_facets_strict (env : List Node) (hrun : run [] MacroCircuitData.program=some env)
     (T t0 t1 t2 eps xi : Rat) (hT : 1≤T)

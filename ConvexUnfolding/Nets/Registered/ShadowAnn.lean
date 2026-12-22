@@ -19,8 +19,9 @@ Proved:
 * `histAnn_of_good`: `HistAnn` along the keyed history from `KeyedGood` (every parent facet read
   along the actual trajectory is `Good`, every birth `Valid`).
 
-Open: `KeyedGood` for the actual fixed history. Also open: `Ann3` for the
-source rows (`SourcePlaneLiteral.normal`, `sourcePoint`).
+`KeyedGood` for the actual fixed history and `Ann3` for the source rows
+(`SourcePlaneLiteral.normal`, `sourcePoint`) are proved in
+`ConvexUnfolding.Nets.Registered.AnnProof` (`fixed_keyedGood`, `constructAnn_holds`).
 -/
 
 @[expose] public section

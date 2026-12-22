@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.Fibers.RootMask
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The score at a root, split over the descendant set (AMB Lemma 4.4, helper part)
+# The score at a root, split over the descendant set (Lemma 4.4, helper part)
 
 Proved:
 * `lsum_filter_le`, `lsum_split` (generic): dropping nonpositive terms, with one exceptional term

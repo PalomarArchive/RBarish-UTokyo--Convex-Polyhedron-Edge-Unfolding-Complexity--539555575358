@@ -13,7 +13,7 @@ carries the value of `d` at `ξ = 1` (a computable upper bound for `d`).
 `formRun ξ` replays the 887 fixed births symbolically over the macro reference
 data, with the unit height increments of `ReliefBox`.
 
-`height_decomposition` (Lemma 1 of the addendum, in Lean): for the actual
+`height_decomposition` (Lemma 1): for the actual
 macro execution and EVERY box relief `boxRelief (1/T) t0 t1 t2 ε ξ` with
 `0 ≤ ξ ≤ 1`, the inherited history output `out` has reference corners equal
 to the evaluated forms of `formRun ξ`; the forms of `formRun ξ` agree with the
@@ -124,7 +124,7 @@ theorem dbound_formAp (c0 c1 c2 : Rat) (z0 z1 z2 r : HForm)
   dsimp only
   constructor <;> grind
 
-/-- Lemma 1 of the addendum for the inherited Lean fixed geometry. -/
+/-- Lemma 1 for the inherited Lean fixed geometry. -/
 theorem height_decomposition (env : List Node) (hrun : run [] MacroCircuitData.program=some env)
     (t3 t0 t1 t2 eps xi : Rat) (hxi0 : 0≤xi) (hxi1 : xi≤1) (out : List EFacet)
     (hh : history (MacroCircuitLift.facets env)

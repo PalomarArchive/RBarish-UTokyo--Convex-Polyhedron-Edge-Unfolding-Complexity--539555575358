@@ -6,12 +6,12 @@ public import ConvexUnfolding.Nets.Fibers.MaskDecodeFacts
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# AMB Lemma 4.3 for the cut relation of a decoded mask
+# Lemma 4.3 for the cut relation of a decoded mask
 
 `desc_mask`: `L43R.lemma43_mesh_rev` instantiated with `K = MC.Kmask N m`, `Src = MC.Src N`,
-`own = MC.ownM o`, `SrcEdge = MC.SrcEdge N`. Every neighbour/data hypothesis is discharged
-(`MC.hXsrc_of`, `MC.hS_of`, `BC.hKC_of`, `MD.hKX_of`, `MD.hKH_of`, `MD.hreq_of`). What remains as
-hypotheses: the three-root cut and owner word of the source word (Lemma 3.5/3.7 and the `ownerWord_exists`, available from `ua_of_parts`' chain), D1 via `decode`, `huniq` (D4 at `C_c`),
+`own = MC.ownM o`, `SrcEdge = MC.SrcEdge N`. Every neighbor/data hypothesis is discharged
+(`MC.hXsrc_of`, `MC.hS_of`, `BC.hKC_of`, `MD.hKX_of`, `MD.hKH_of`, `MD.hreq_of`). The
+hypotheses are the three-root cut and owner word of the source word (Lemma 3.5/3.7 and the `ownerWord_exists`, available from `ua_of_parts`' chain), D1 via `decode`, `huniq` (D4 at `C_c`),
 and the H1 consequences `hfree`, `hreach`.
 -/
 

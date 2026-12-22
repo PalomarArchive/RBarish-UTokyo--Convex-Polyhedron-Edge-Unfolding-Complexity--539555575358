@@ -9,7 +9,8 @@ Released under Apache-2.0.
 
 Exact binary Euclid semantics. Every remainder is canonically trimmed, so
 its representation is no longer than the preceding divisor representation.
-The separate actual program will use the proved logarithmic Euclid clock.
+The program in `ConvexUnfolding.Machines.Arithmetic.BinaryGCDLoop` uses the
+proved logarithmic Euclid clock.
 -/
 
 @[expose] public section

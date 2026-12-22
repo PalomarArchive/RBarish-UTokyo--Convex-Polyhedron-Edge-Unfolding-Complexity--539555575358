@@ -50,10 +50,10 @@ theorem h1_local_directed_order (t : Nat × Nat × Nat) (a b : Nat) (h : DF.dirI
   · exact ⟨.bca,Or.inr (Or.inl rfl),h.1,h.2⟩
   · exact ⟨.cab,Or.inr (Or.inr rfl),h.1,h.2⟩
 
-theorem h1_local_faces_distinct (z : Nat) (hz : IsHelper z) (w : Nat) (hw : w∈h1Neighbours z) :
+theorem h1_local_faces_distinct (z : Nat) (hz : IsHelper z) (w : Nat) (hw : w∈h1Neighbors z) :
     h1LeftFace z w≠h1LeftFace w z := by
-  have hh := List.all_eq_true.mp h1NeighbourChecks z (List.mem_range'_1.mpr ⟨hz.1,hz.2⟩)
-  simp only [h1NeighbourCheck,Bool.and_eq_true,List.all_eq_true] at hh
+  have hh := List.all_eq_true.mp h1NeighborChecks z (List.mem_range'_1.mpr ⟨hz.1,hz.2⟩)
+  simp only [h1NeighborCheck,Bool.and_eq_true,List.all_eq_true] at hh
   have hi := (hh.2 w hw).2
   simp only [h1IncidenceCheck,Bool.and_eq_true,decide_eq_true_eq] at hi
   intro he

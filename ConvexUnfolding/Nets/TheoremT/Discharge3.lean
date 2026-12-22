@@ -7,14 +7,14 @@ public import ConvexUnfolding.Nets.TheoremT.SharpBits
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Corollary T for CON's body with a sharp hinge-length bound: `corT_con_body_gen`, `corT_con_body3`
+# Corollary T for the constructed body with a sharp hinge-length bound: `corT_con_body_gen`, `corT_con_body3`
 
 Module `ConvexUnfolding.Nets.TheoremT.Discharge3`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
 **What is proved.**
-* `corT_con_body_gen`: `ConvexUnfolding.Nets.TheoremT.Discharge.corT_con_body2` (unchanged, kept) with the hinge-length lower bound
+* `corT_con_body_gen`: `ConvexUnfolding.Nets.TheoremT.Discharge.corT_con_body2` with the hinge-length lower bound
   `Smin` made a parameter: hypotheses `hS0 : 0 < Smin`, `hS : Smin ≤ |u_i|²` for every face of the tree, and
-  `hS8 : 2^-(8 Cp) ≤ Smin` (only to reuse W3's smallness condition from the schedule). The constants are the
+  `hS8 : 2^-(8 Cp) ≤ Smin` (only to reuse the smallness condition from the schedule). The constants are the
   generic `K1G, K2G, XCG` (in `P, Bw, Rr, D, Smin, Dmin`); `corT_con_body2` is the instance
   `Smin = 2^-(8 Cp)` (`K1O = K1G … (SminC o) (DminC o)` by `rfl`).
 * **`corT_con_body3`**: the instance `Smin := SminC4 o = 2^-(4 Cp)`, discharged by `ConvexUnfolding.Nets.TheoremT.SharpBits.facet_rbits4`
@@ -69,7 +69,7 @@ theorem SminC4_ge (o : SectionD.BinarySourceAssembly.Output) : 1/power (8*Con.Cp
 
 /-! ## The generic theorem -/
 
-/-- **Corollary T (FIB's `CorT` form) for CON's body, every `H`, generic hinge-length bound `Smin`.** -/
+/-- **Corollary T (`CorT` form) for the constructed body, every `H`, generic hinge-length bound `Smin`.** -/
 theorem corT_con_body_gen (H : Interface.W → Nat) (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o)
     (F : Nat) (parent : Nat → Nat) (left right : Nat → Fin 3) (Lay Bod : Nat → Triangle Rat) (c0 : Point Rat)
@@ -80,7 +80,7 @@ theorem corT_con_body_gen (H : Interface.W → Nat) (x : Interface.W) (src : Bin
     (hc0 : cmul c0 (hingeVec Bod 0)=hingeVec Lay 0) (hc0pos : 0<sq c0) (hh0 : 0<n1 (hingeVec Lay 0))
     (hHg : ∀ i, 0<i → i<F → Hgt i 0=Hgt (parent i) (left i) ∧ Hgt i 1=Hgt (parent i) (right i))
     (hU : FirstOrderField F parent left right Lay Hgt U)
-    -- identification of the tree's faces with CON's facets (labels and orientation)
+    -- identification of the tree's faces with the constructed facets (labels and orientation)
     (hfac : ∀ i, i<F → fac i ∈ o.facets)
     (hzL : ∀ i, i<F → HasRatio (Lay i) (refZ fac i))
     (hzB : ∀ i, i<F → HasRatio (Bod i) (bodZ (tSched H x) fac i))
@@ -113,11 +113,11 @@ theorem corT_con_body_gen (H : Interface.W → Nat) (x : Interface.W) (src : Bin
   have hDm : ∀ i, i<F → DminC o ≤ det (PropW.faceU ((fac i).value 0)) (PropW.faceV ((fac i).value 0)) :=
     fun i hi => (facet_rbits H x src hx o hr (fac i) (hfac i hi) (hpos i hi)).1
   have hg3 : 0 ≤ PropW.g3Const P Smin (DminC o) := g3Const_nonneg P _ _ hP0 hS0 hD0
-  -- W3's smallness conditions from the schedule
+  -- The smallness conditions from the schedule
   have hsf := Val.schedule_facts H x o hr
   have hsm := small_sched o.certificate.error (Con.schedule H x).k (Con.Cp o) P hsf.1
     (Nat.le_trans (Nat.mul_le_mul_left 296 (Con.Cp_le_Cv o)) hsf.2) hP0 hP100 (tSched H x) (PropW.squeeze_sq _)
-  -- the G3 remainder (W3)
+  -- the G3 remainder
   have hσ : ∀ i, i<F → n1 (bodSigma (tSched H x) fac i) ≤
       s2C P Smin (DminC o) o.certificate.error*(tSched H x*tSched H x) := by
     intro i hi
@@ -340,7 +340,7 @@ theorem corT_con_body_gen (H : Interface.W → Nat) (x : Interface.W) (src : Bin
   rw [hXC]
   grind
 
-/-- **Corollary T for CON's body with `Smin = 2^-(4 Cp)`** (instance of `corT_con_body_gen`). -/
+/-- **Corollary T for the constructed body with `Smin = 2^-(4 Cp)`** (instance of `corT_con_body_gen`). -/
 theorem corT_con_body3 (H : Interface.W → Nat) (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o)
     (F : Nat) (parent : Nat → Nat) (left right : Nat → Fin 3) (Lay Bod : Nat → Triangle Rat) (c0 : Point Rat)

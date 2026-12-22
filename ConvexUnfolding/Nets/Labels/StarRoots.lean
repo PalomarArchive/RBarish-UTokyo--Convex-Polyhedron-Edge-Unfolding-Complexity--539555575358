@@ -10,7 +10,7 @@ Released under Apache-2.0.
 
 The three root rows are assembled from the source ports, the corrected small
 root table, and symmetry with the existing source and fixed stars. The final
-theorem covers every directed neighbour pair on the inherited disk domain,
+theorem covers every directed neighbor pair on the inherited disk domain,
 for every positive source count. No mesh or mask enumeration is involved.
 -/
 
@@ -25,7 +25,7 @@ theorem fixedPart_lt217 (c w : Nat) (hc : c < 3) (hw : w ∈ ST.fixedPart c) :
   rcases (show c = 0 ∨ c = 1 ∨ c = 2 by omega) with rfl | rfl | rfl <;>
     simp [ST.fixedPart, ST.E0, ST.E1, ST.E2] at hw <;> omega
 
-/-- Root neighbours below ten are the source ports and the corrected rim pairs. -/
+/-- Root neighbors below ten are the source ports and the corrected rim pairs. -/
 theorem star_pair_root_small (N c w : Nat) (hN : 1 ≤ N) (hc : c < 3)
     (hw : w ∈ ST.nbR N c) (hw10 : w < 10) : StarPair N (ST.lfR N) c w := by
   rcases (show c = 0 ∨ c = 1 ∨ c = 2 by omega) with rfl | rfl | rfl
@@ -58,7 +58,7 @@ theorem star_pair_root_small (N c w : Nat) (hN : 1 ≤ N) (hc : c < 3)
     · exact root_tab_pair N 2 8 295 282 (by decide) (by decide) (by decide)
     · exact root_tab_pair N 2 9 286 288 (by decide) (by decide) (by decide)
 
-/-- Every neighbour of every root has the corrected two incident full faces. -/
+/-- Every neighbor of every root has the corrected two incident full faces. -/
 theorem star_pair_root (N c : Nat) (hN : 1 ≤ N) (hc : c < 3)
     (w : Nat) (hw : w ∈ ST.nbR N c) : StarPair N (ST.lfR N) c w := by
   by_cases hw10 : w < 10

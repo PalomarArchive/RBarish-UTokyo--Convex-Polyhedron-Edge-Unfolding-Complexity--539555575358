@@ -10,11 +10,11 @@ Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.PropW.Expansion`, namespace `ConvexUnfolding.SectionI.PropW`.
 
-Rational, `sqrt`-free replacements for the analytic estimates of the design notes §§7–8
-(Lemma 9 = FHT T1, Lemma 10, Lemma 11 = FHT T3). Points of `ℚ²` are read as complex numbers:
+Rational, `sqrt`-free replacements for the analytic estimates of the design notes
+(Lemmas 9, 10, 11). Points of `ℚ²` are read as complex numbers:
 `cmul w u = PlaneRigidity.hinge u w.1 w.2` is the product `w·u`, and the norm is the `ℓ¹` norm
 `n1 u = |u.1| + |u.2|`, which is submultiplicative for complex multiplication (`n1_cmul_le`).
-This replaces the rotation-angle bookkeeping of the prose: in a development each hinge edge is the
+This replaces rotation-angle bookkeeping: in a development each hinge edge is the
 parent's hinge edge times a *shape ratio* (`ConvexUnfolding.Nets.PropW.Development`), so developed edges are products of
 ratios, and the relative error of a product of `F` ratios is controlled additively by
 `prod_expansion` (no `exp`, no `arctan`, no square roots).

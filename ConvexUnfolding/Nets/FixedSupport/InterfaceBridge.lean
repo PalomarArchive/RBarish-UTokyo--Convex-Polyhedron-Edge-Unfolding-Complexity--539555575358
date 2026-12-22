@@ -8,13 +8,12 @@ public import ConvexUnfolding.Nets.Body.Interface
 # Theorem A in the vocabulary of the constructor interface
 
 `fixed_supports_of_theoremABox`: if a relief satisfies the interface predicate
-`Interface.InTheoremABox T relief ξ` (CON's `ReliefSpec` provides exactly this
+`Interface.InTheoremABox T relief ξ` (`ReliefSpec` provides exactly this
 on valid words), then the actual inherited fixed output for that relief satisfies
 the full Theorem A conclusion `FixedSupports`. `fixed_supports_of_reliefSpec`
-specialises to a relief rule with `Interface.ReliefSpec`.
+specializes to a relief rule with `Interface.ReliefSpec`.
 
-Nothing new is proved about geometry here; this is a restatement for the consumers
-. -/
+Nothing is proved about geometry here; this is a restatement. -/
 
 @[expose] public section
 namespace ConvexUnfolding.SectionI.FixedSupportCompletion

@@ -7,7 +7,7 @@ public import ConvexUnfolding.Nets.Fibers.ScoreSrcPos
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# W4's source parameter is the height of the same reference output
+# The source parameter is the height of the same reference output
 
 For a supplied successful reference output, its label285 is exactly the
 first literal source sample. Its positive height squared divided by the

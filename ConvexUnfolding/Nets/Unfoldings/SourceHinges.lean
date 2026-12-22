@@ -57,7 +57,7 @@ theorem source_order_hinges (x : W) (src : BinarySource.Source)
       Opposite (corner (P f) a) (corner (P f) b)
         (corner (P f) (remaining a b)) (corner (P g) (remaining c d)) := by
   obtain ⟨_,hf,hg,_⟩ := label_incidence (srcN x) i k hi hk
-  obtain ⟨a,b,c,d,hab,hcd,ha,hb',hc,hd,ho⟩ := SourceFlat.hinge_labelled (srcN x) (Ext.refP o)
+  obtain ⟨a,b,c,d,hab,hcd,ha,hb',hc,hd,ho⟩ := SourceFlat.hinge_labeled (srcN x) (Ext.refP o)
     (SourceFlat.reference_roots Ext.coeffHeight x src hx o href).1
     (SourceFlat.reference_roots Ext.coeffHeight x src hx o href).2.1
     (SourceFlat.reference_descends Ext.coeffHeight x src hx o href) i k hi hk

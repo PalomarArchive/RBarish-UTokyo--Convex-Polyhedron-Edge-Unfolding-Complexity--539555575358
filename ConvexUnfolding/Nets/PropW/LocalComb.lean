@@ -10,7 +10,7 @@ Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.PropW.LocalComb`, namespace `ConvexUnfolding.SectionI.PropW.LocalComb`.
 
-From `uf_local` (module `ConvexUnfolding.Nets.PropW.LocalCert`) and EXT's relabelling (`fixedL_eq`, `retainedPairs_local`,
+From `uf_local` (module `ConvexUnfolding.Nets.PropW.LocalCert`) and the relabeling (`fixedL_eq`, `retainedPairs_local`,
 `ufTreeParts_relabel`, `partIdx_relabel`):
 
 * `partIdx_loc`, `loc_checks`: the boundary-face/port conditions on the local side;
@@ -101,7 +101,7 @@ theorem wcomb (N : Nat) (hN : 1≤N) : ConvexUnfolding.SectionI.PropW.WComb N e0
 theorem srcN_pos (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x=some src) : 1≤srcN x := by
   rw [srcN_of_parse hx]; exact ConvexUnfolding.SectionH.CountingExterior.ExteriorCount.nSrc_pos x src hx
 
-/-- **Goal (1): `WComb` for every valid input.** -/
+/-- **`WComb` for every valid input.** -/
 theorem wcomb_valid (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x=some src) :
     ConvexUnfolding.SectionI.PropW.WComb (srcN x) e0 (partsN (srcN x)) :=
   wcomb (srcN x) (srcN_pos x src hx)

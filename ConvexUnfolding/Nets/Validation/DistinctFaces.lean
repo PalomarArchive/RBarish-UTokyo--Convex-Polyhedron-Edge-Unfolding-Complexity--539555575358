@@ -137,7 +137,7 @@ theorem sourceShift_mono (n v w : Nat) (h : v≤w) :
     SectionC.FixedGuardConstruction.sourceShift n v≤SectionC.FixedGuardConstruction.sourceShift n w := by
   unfold SectionC.FixedGuardConstruction.sourceShift; split <;> split <;> omega
 
-/-! ## 3. The fixed part: a kernel check on the frozen reference array -/
+/-! ## 3. The fixed part: a kernel check on the fixed reference array -/
 
 /-- Injective key of a triple with components below `1000`. -/
 def tkey (t : FacetLabel) : Nat := t.a*1000000+t.b*1000+t.c

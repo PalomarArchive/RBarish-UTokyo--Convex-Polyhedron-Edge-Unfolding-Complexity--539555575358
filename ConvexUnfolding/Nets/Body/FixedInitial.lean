@@ -17,7 +17,7 @@ Module `ConvexUnfolding.Nets.Body.FixedInitial`, namespace
 Constants: `U0C = 104,561,105`, `Xd0C = XbC = 2^144`.
 
 Small kernel checks (`decide +kernel`):
-* `macro_table_ub`: every entry of CON's certified macro table (`AbsBench.macroLook`, 1,619 registers)
+* `macro_table_ub`: every entry of the certified macro table (`AbsBench.macroLook`, 1,619 registers)
   has majorant exponents and domain `≤ U0C`;
 * `macro_area_checked`: the 24 macro facets have reference area `≥ 2^-144`;
 * `coef_checked`: the 71 extracted barycentric coefficient triples and the fallback `thirds` have entries
@@ -27,7 +27,7 @@ Small kernel checks (`decide +kernel`):
 Proved:
 * `macro_initial`: every macro facet satisfies `BInv U0C Xd0C`;
 * `relief_rabs`: on every valid word and `0 ≤ xi ≤ 1`, every fixed relief has `|relief k| ≤ 2`
-  (from S's `relief_spec`, i.e. the Theorem A box);
+  (from `relief_spec`, i.e. the Theorem A box);
 * `fixed_actions_ok`: every fixed action is `ActOK U0C XbC`;
 * **`fixed_part_bound`**: `FixedPartBound (Dof U X) U` with `U = Useq U0C (fixedR Xd0C XbC) 887`,
   `X = Xd0C·XbC^887` (closed forms, never evaluated), and `fixed_part_bound_exists : ∃ D E, FixedPartBound D E`.

@@ -8,7 +8,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 # The actual source field has the constructor's scanned curvatures
 
-All four formerly separate inputs of `KP.kap_scan` are discharged. The only
+All four inputs of `KP.kap_scan` are discharged. The only
 field premise is the zero-normalized strain of the same literal source fan.
 The positive curvature margin is then inherited from the actual dictionary
 scan of the same fixed reference output.
@@ -115,7 +115,7 @@ theorem reference_source_kap_scan (H : W → Nat) (x : W) (src : BinarySource.So
       (Ext.refP o) (Ext.refH o) V hnd hs rest i hi
   · exact source_gradients_compatible (srcN x) (Ext.refP o) (Ext.refH o) hnd rest i hi
 
-/-- The `hκ` margin needed by H2(b), now attached to the actual source strain. -/
+/-- The `hκ` margin needed by H2(b), attached to the actual source strain. -/
 theorem reference_source_hkappa (H : W → Nat) (x : W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : BinarySourceAssembly.Output)
     (href : Con.reference H x=some o) (V : Nat → Fin 3 → Point Rat)

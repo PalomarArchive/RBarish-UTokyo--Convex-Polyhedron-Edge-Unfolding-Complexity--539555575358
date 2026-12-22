@@ -9,7 +9,7 @@ Released under Apache-2.0.
 
 Explicit counting-reduction conventions for an input-dependent positive
 multiplicative factor. The registered quotient postprocessor is proved;
-this module does not assert the missing geometric constructor, factor
+this module does not assert a geometric constructor, factor
 program, global fiber identity or target counting membership.
 -/
 

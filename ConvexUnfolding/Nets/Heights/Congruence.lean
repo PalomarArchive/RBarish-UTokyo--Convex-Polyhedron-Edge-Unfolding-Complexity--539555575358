@@ -6,11 +6,11 @@ public import ConvexUnfolding.Nets.Heights.FirstOrder
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Source-blindness of X's first-order pipeline; Lemma 6.7 from two CON facts
+# Source-independence of the first-order pipeline; Lemma 6.7 from two constructor facts
 
 Module `ConvexUnfolding.Nets.Heights.Congruence`, namespace `ConvexUnfolding.SectionI.Ext`.
 
-Track X's flat layout, nominal field and contact classification (`ConvexUnfolding.Nets.Exterior.CrossAssembly`),
+The flat layout, nominal field and contact classification of `ConvexUnfolding.Nets.Exterior.CrossAssembly`,
 and the row compiler built on them (`ConvexUnfolding.Nets.Heights.RowCompiler`), read the reference points `P` and
 heights `H` only at labels that are **not sources**: `NotSrc N v := v < 285 ∨ 285 + N ≤ v` (the
 `N` source labels are `285, …, 284+N`; every source-free face and exterior edge carries labels
@@ -23,7 +23,7 @@ Proved (no hypotheses beyond those displayed):
   `≥ 901+N`; every appended point has a non-source origin; every vertex map has such values;
 * `rowValue_congr`, `stateContacts_congr`: the row values and the contacts agree for
   `(P, H)` and `(P', H')` agreeing off the sources;
-* **`twoPasses_of_con`**: Lemma 6.7 (`TwoPasses H x`) follows from the two CON facts
+* **`twoPasses_of_con`**: Lemma 6.7 (`TwoPasses H x`) follows from the two constructor facts
   `PointsStable H x` (the final and the preliminary reference points agree off the sources) and
   `HeightsSelected H x` (the final reference heights equal `heightsAt` of the preliminary heights
   at the selected reliefs, off the sources).
@@ -357,7 +357,7 @@ theorem fieldAt_congr : fieldAt P H N (layoutOf P N e)=fieldAt P' H' N (layoutOf
   unfold fieldAt
   rw [capS_congr P P' H H' N e hP hH]
 
-/-- The step of X's `propStep` with its ingredients as parameters. -/
+/-- The step of `propStep` with its ingredients as parameters. -/
 def stepWith (uf : Q2 → Q2) (cs : Nat → Q2 → Q2) (lp : Nat → Q2)
     (acc : List (Option (Rat × Q2)) × List Nat) (gab : Nat × Nat × Nat) :
     List (Option (Rat × Q2)) × List Nat :=
@@ -504,22 +504,22 @@ theorem stateContacts_congr : stateContacts P N e=stateContacts P' N e := by
 
 end Row
 
-/-! ## 8. Lemma 6.7 from two CON facts -/
+/-! ## 8. Lemma 6.7 from two constructor facts -/
 
-/-- **CON fact 1**: the final reference `Con.reference H x` and the preliminary reference have the
+/-- **Constructor fact 1**: the final reference `Con.reference H x` and the preliminary reference have the
 same points at every non-source label. -/
 def PointsStable (H : W → Nat) (x : W) : Prop :=
   ∀ o o', Con.preliminary x=some o → Con.reference H x=some o' →
     ∀ v, NotSrc (srcN x) v → refP o' v=refP o v
 
-/-- **CON fact 2**: at every non-source label the final reference height is the preliminary
+/-- **Constructor fact 2**: at every non-source label the final reference height is the preliminary
 height with the 136 birth heights recomputed at the selected reliefs (Python `heights_at`). -/
 def HeightsSelected (H : W → Nat) (x : W) : Prop :=
   ∀ o o', Con.preliminary x=some o → Con.reference H x=some o' →
     ∀ v, NotSrc (srcN x) v →
       refH o' v=heightsAt (refH o) (Con.relief (srcN x) (srcT x) (reliefParameter (H x))) v
 
-/-- **Lemma 6.7 from the two CON facts.** -/
+/-- **Lemma 6.7 from the two constructor facts.** -/
 theorem twoPasses_of_con (H : W → Nat) (x : W) (h1 : PointsStable H x) (h2 : HeightsSelected H x) :
     TwoPasses H x := by
   intro o o' ho ho' e _ _

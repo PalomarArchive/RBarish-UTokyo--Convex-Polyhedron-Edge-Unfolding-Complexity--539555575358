@@ -9,7 +9,7 @@ Released under Apache-2.0.
 # Register facts for every facet of `reference H x`: explicit `RegBitsStatement` and `AnnFitStatement`
 
 Module `ConvexUnfolding.Nets.Body.RegFactsAll`, namespace
-`ConvexUnfolding.SectionI.Con`. Requested by REG (the design notes §4, "To CON2 / SBR").
+`ConvexUnfolding.SectionI.Con`.
 Here `n = |x| + H x`, and "register" means every subexpression (`Expr.AllSub`) of every circuit of
 `facetExprs g` (12 coordinates and `physicalArea g`) of every facet `g ∈ o.facets`, `reference H x = some o`.
 
@@ -18,26 +18,25 @@ Here `n = |x| + H x`, and "register" means every subexpression (`Expr.AllSub`) o
   `regBits_at : RegBitsAt cR dR` with
   `cR = 45·pB 887·(2·(7541324813229314871+1)+432) + 2159394272`,
   `dR = (45·(pB 887·(3251660959858021359002+109706) + qB 887)+54) + 30950745`
-  (this is SBR's `SizeBounds.regBits_statement_explicit`, which combines CON2's `regBits_fixed_explicit` and SBR's
+  (this is `SizeBounds.regBits_statement_explicit`, which combines `regBits_fixed_explicit` and
   `source_reg_bits : RegBitsSource 2159394272 30950745`); `regBitsStatement_of_at`, `regBits_statement_con`.
 * `annotate_allSub`: a successful `annotate` succeeds on every subexpression.
 * `facet_annotate`: `checkBody fs = some cert`, `g ∈ fs` ⇒ every circuit of `facetExprs g` has an annotation.
 * `source_reg_facts`: for every facet of the source fan, every register `e'` has `annotate e' = some a` with
   `UB a K`, `ratBits` of the jet value and slope `≤ K+1`, and `ratBits (value 0 e') ≤ K+1`,
-  `K = 17040000000·n² + 244300000` (from SB's `source_register_bound` and `checkBody`).
+  `K = 17040000000·n² + 244300000` (from `source_register_bound` and `checkBody`).
 * `AnnFitAt cU dU cJ dJ`: the `FixedRegFacts` form for **all** of `o.facets`, with the annotation bound
   `cU·n² + dU` in place of a constant; **`ann_fit_at : AnnFitAt 17040000000 (UfinC + 244300000) cJ dJ`** with
-  `UfinC = linVal tPhys.lin (Useq2 U0C (fixedR Xd0C XbC) 887) 0 + Useq2 U0C (fixedR Xd0C XbC) 887` (CON2's fixed bound,
+  `UfinC = linVal tPhys.lin (Useq2 U0C (fixedR Xd0C XbC) 887) 0 + Useq2 U0C (fixedR Xd0C XbC) 887` (the fixed bound,
   written unfolded), `cJ = 45·pB 887·432 + 17040000000`,
   `dJ = (45·(pB 887·(3251660959858021359002+109706) + qB 887)+54) + 244300000 + 1`; `ann_fit : AnnFitStatement`.
 
-**Difference to the request.** the design notes asks for "the `fixed_reg_facts` form for the source fan as
-well", whose annotation bound `U` is a constant. For the source fan no input-independent `U` is available:
-the annotation domains and majorant exponents of source circuits are bounded only by SB's quadratic
-`17040000000·n² + 244300000` (and the source certificate domains genuinely grow with `L` and the gradients,
-ANALYTIC_AND_AREA §4.3: `2hd + hA + 48 ≤ L + 3LT + LN + 680`), so the constant form is not provable from the
-available results and is expected to be false. `AnnFitAt` therefore bounds `UB` by `cU·n² + dU`, which is all a
-polynomial `annSize` budget needs. The jet and value-at-0 bounds have exactly the requested `cJ·n² + dJ` form.
+**Form of the bound for the source fan.** The annotation bound `U` of the `fixed_reg_facts` form is a
+constant. For the source fan no input-independent `U` is available:
+the annotation domains and majorant exponents of source circuits are bounded only by the quadratic
+`17040000000·n² + 244300000` (the source certificate domains grow with `L` and the gradients), so the
+constant form does not follow from these results. `AnnFitAt` therefore bounds `UB` by `cU·n² + dU`,
+which is all a polynomial `annSize` budget needs. The jet and value-at-0 bounds have the form `cJ·n² + dJ`.
 
 The big constants `pB 887`, `qB 887`, `Useq2 … 887` are never evaluated; arithmetic is done in lemmas over
 variables (`arith_*`) that are only instantiated.
@@ -71,7 +70,7 @@ def RegBitsAt (c d : Nat) : Prop :=
 
 theorem regBitsStatement_of_at {c d : Nat} (h : RegBitsAt c d) : RegBitsStatement := ⟨c,d,h⟩
 
-/-- **`RegBitsStatement`, explicit numerals** (SBR's `regBits_statement_explicit`, restated). -/
+/-- **`RegBitsStatement`, explicit numerals** (`regBits_statement_explicit`, restated). -/
 theorem regBits_at : RegBitsAt (45*pB 887*(2*(7541324813229314871+1)+432)+2159394272)
     ((45*(pB 887*(3251660959858021359002+109706)+qB 887)+54)+30950745) :=
   SizeBounds.regBits_statement_explicit

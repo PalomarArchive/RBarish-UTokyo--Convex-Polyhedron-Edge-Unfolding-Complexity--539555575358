@@ -21,7 +21,7 @@ Module `ConvexUnfolding.Nets.Validation.BitsSchedule`.
   `every_requirement` (determinant and guard rows) and `Con.schedule_k`, the scheduled `k`
   satisfies `A + 100 ≤ 2k` and `296·C_v ≤ k`.
 * `schedule_gap` **(K)**: these give `e ≤ 2^{C_v}` and `336·e·(2^{C_v})² < s·2^-(12 C_v)`, with
-  `e = 2^A s⁴` and `s = 2^-k`. Note that (B) uses `B = 2^{C_v}`, not the prose box `B = 4`,
+  `e = 2^A s⁴` and `s = 2^-k`. Note that (B) uses `B = 2^{C_v}`, not the box `B = 4`,
   so no coordinate box (R-box) is needed. The margin comes from the guard row
   (`k ≥ 296 C_v`) together with the determinant row, rather than from (K-sup) alone.
 * `box_ref` **(B)**; `gap_of_strict`: strict support at the reference gives `GapTri` with

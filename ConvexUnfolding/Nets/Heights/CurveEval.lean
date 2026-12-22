@@ -18,20 +18,20 @@ Proved, with no hypothesis:
   `evalPoly (expandRow r base d) t = c + Σ_{j<m} a_j (R0_j + d t^(j+1))^2`
   (Python `expand_row` is the exact coefficient list of the row on the curve
   `R_j = R0_j + d t^j`, `j = 1..m`).
-* `relief_curve`: the frozen relief rule at parameter `ξ` lies on that curve:
+* `relief_curve`: the fixed relief rule at parameter `ξ` lies on that curve:
   `Con.relief N T ξ j = baseReliefs[j] + scale N T · ξ^(j+1)` for `j < 136`.
 * `diagValue_selected`: hence the diagonal row value at the selected reliefs
   `Con.relief N T (1/2^(2H+12))` equals the expanded polynomial at `t = 2^-(2H+12)`.
 * `row_gap_at`: if every expanded coefficient has `Height H` and the expansion is not
   identically zero, then at the selected reliefs for any `H' ≥ H` the diagonal value is
-  `≥ 2^-J(H')` or `≤ -2^-J(H')`, `J = rowGapExponent` (ALL_MASK_BIJECTION Lemma 6.8, Python
+  `≥ 2^-J(H')` or `≤ -2^-J(H')`, `J = rowGapExponent` (Lemma 6.8, Python
   `select_reliefs`), with the sign of the first nonzero coefficient.
 * `row_gap_coeffHeight`: the instance `H' = coeffHeight x` for the rows of any stream satisfying
-  `RowLibraryBound` (the interface `Ext.coeffHeight`, as CON's `reference` uses it).
+  `RowLibraryBound` (the interface `Ext.coeffHeight`, as `reference` uses it).
 
-What is **not** proved here: that the production contact rows are diagonal
-(`P(R) = c + Σ a_j R_j^2`, ALL_MASK_BIJECTION Lemma 6.5) — `diagValue` is the diagonal form
-of a `DiagRow`, not X's `rowValue`.
+What is **not** proved here: that the contact rows are diagonal
+(`P(R) = c + Σ a_j R_j^2`, Lemma 6.5) — `diagValue` is the diagonal form
+of a `DiagRow`, not `rowValue`.
 -/
 
 @[expose] public section
@@ -214,7 +214,7 @@ theorem baseReliefs_getD (N T j : Nat) (hj : j<136) :
 theorem baseReliefs_length (N T : Nat) : (baseReliefs N T).length=136 := by
   unfold baseReliefs; simp
 
-/-- The frozen relief rule at parameter `ξ` is the curve point `R0_j + scale·ξ^(j+1)`. -/
+/-- The fixed relief rule at parameter `ξ` is the curve point `R0_j + scale·ξ^(j+1)`. -/
 theorem relief_curve (N T j : Nat) (hj : j<136) (xi : Rat) :
     Con.relief N T xi j=baseAt (baseReliefs N T) j+scale N T*xi^(j+1) := by
   rw [baseReliefs_getD N T j hj]
@@ -255,7 +255,7 @@ theorem exists_lead (p : List Rat) (h : ∃ q, q∈p ∧ q≠0) :
       exact ⟨d+1,c,l,by simp [List.replicate_succ],hc⟩
     · exact ⟨0,a,p,by simp,ha⟩
 
-/-- **The row gap** (ALL_MASK_BIJECTION Lemma 6.8 with `H'` in place of the Python `H`). -/
+/-- **The row gap** (Lemma 6.8 with `H'` in place of the Python `H`). -/
 theorem row_gap_at (r : DiagRow) (N T H H' : Nat) (hHH : H≤H')
     (hH : ∀ q, q∈expandRow r (baseReliefs N T) (scale N T) → Height H q)
     (hnz : ∃ q, q∈expandRow r (baseReliefs N T) (scale N T) ∧ q≠0) :
@@ -280,7 +280,7 @@ theorem row_gap_at (r : DiagRow) (N T H H' : Nat) (hHH : H≤H')
     grind
 
 /-- **The row gap at `coeffHeight`** for every row of a stream satisfying `RowLibraryBound`:
-the instance consumed by Theorem B / FIB (selected reliefs of `Con.reference coeffHeight`). -/
+the instance used by Theorem B and the fiber modules (selected reliefs of `Con.reference coeffHeight`). -/
 theorem row_gap_coeffHeight (rows : W → List DiagRow)
     (hrows : ∀ x src, BinarySource.parse x=some src → RowLibraryBound (srcT x) (rows x)) :
     ∀ x src, BinarySource.parse x=some src → ∀ r, r∈rows x →

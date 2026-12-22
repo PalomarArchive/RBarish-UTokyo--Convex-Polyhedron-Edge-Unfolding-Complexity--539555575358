@@ -14,7 +14,7 @@ Module `ConvexUnfolding.Nets.Validation.RefBridge`.
 **What is proved** (all unconditional, generic lemmas used by `ConvexUnfolding.Nets.Validation.RefRows`):
 * `totalJet_value_zero`: `(totalJet e).value = PointwiseEvaluation.value 0 e` for **every**
   expression (no safety hypothesis: both sides use total arithmetic). Hence `refPoint_value`:
-  `Con.refPoint o v = (Con.vertexE3 o v).value 0`, linking CON's reference points to F's `f.value 0`.
+  `Con.refPoint o v = (Con.vertexE3 o v).value 0`, linking the reference points to `f.value 0`.
 * `yorder_lt`, `yorder_getD_inj`: the source samples of a `YOrder` list have strictly decreasing
   `y`, all below the previous sample.
 * `srcPt`, `fan_corners`: the corners at `u = 0` of the source fan
@@ -22,8 +22,8 @@ Module `ConvexUnfolding.Nets.Validation.RefBridge`.
   (`0 ↦ origin`, `1 ↦ port`, `p ↦ samplePoint a`, `q+k ↦ samplePoint bs[k]`);
   `srcLabels_range`: those labels lie in `{0,1,p} ∪ [q, q+n)`.
 * `rot_support`, `ecorner_of_rot`: a rotated fixed facet has the same support functional and the
-  same corner set; its label/corner pairs are F's `ECornerAt` pairs of the unrotated facet.
-* `fixed_cell_support`: a rotated non-parent fixed facet (F's `FixedSupports` and the strict cross
+  same corner set; its label/corner pairs are `ECornerAt` pairs of the unrotated facet.
+* `fixed_cell_support`: a rotated non-parent fixed facet (`FixedSupports` and the strict cross
   support) supports every fixed point and every source sample, with equality exactly at its corners.
 * `row_of_cell`: from a facet whose corners are the points of the labels `t`, with nonzero edge
   cross product and vertex support over all labels `< n`, the row demanded by
@@ -65,7 +65,7 @@ theorem totalJet_value_zero (e : DividedDifference.Expr) :
     show 1/(ExprSafety.totalJet e).value=1/PointwiseEvaluation.value 0 e
     rw [ih]
 
-/-- CON's reference point is F's value at `u = 0` of the vertex expression. -/
+/-- The reference point is the value at `u = 0` of the vertex expression. -/
 theorem refPoint_value (o : SectionD.BinarySourceAssembly.Output) (v : Nat) :
     Con.refPoint o v=(Con.vertexE3 o v).value 0 := by
   show (⟨(ExprSafety.totalJet (Con.vertexE3 o v).x).value,(ExprSafety.totalJet (Con.vertexE3 o v).y).value,

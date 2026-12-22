@@ -8,7 +8,7 @@ Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
 One long-division comparison/subtraction phase. The divisor and old
-remainder are copied bitwise, the frozen borrow machine is register-renamed,
+remainder are copied bitwise, the borrow machine is register-renamed,
 and its actual decision selects whether to replace the remainder. All
 scratch storage and every emitted quotient bit have counted semantics.
 -/

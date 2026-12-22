@@ -12,9 +12,9 @@ Released under Apache-2.0.
 Proved, for every height function `H`, every valid word `x` and `o` with `Con.reference H x = some o`
 (`N = Con.nOf o`, `T = o.compiled.target`, `L = compressionBits (H x)`):
 
-* `reference_cells_hts`: VAL's `Val.reference_cells` (`ConvexUnfolding.Nets.Validation.RefRows`) with the source heights
+* `reference_cells_hts`: `Val.reference_cells` (`ConvexUnfolding.Nets.Validation.RefRows`) with the source heights
   explicit, `hts = srcHts H x o = SourceConstructor.sourceHeights T L weights (initialBits T N L)`
-  (a trimmed copy of VAL's proof: only the conjuncts used below; VAL's statement is unchanged);
+  (only the conjuncts used below);
 * `refPoint_source`: `Con.refPoint o (285+i) = samplePoint ((srcHts H x o).getD i (0,0))` for `i < N`
   (via `Val.vertex_class`);
 * `refP_source`: `Ext.refP o (285+i) = (1/2, literalSourceY N T L i)` for `i < N` (with
@@ -22,7 +22,7 @@ Proved, for every height function `H`, every valid word `x` and `o` with `Con.re
 * `hposS_ref`: the hypothesis `hposS` of `SRoot.hqx_root01`/`hqx_root2` for `pos = Ext.refP o`,
   `weights = o.compiled.weights`, `T = o.compiled.target`, `L = compressionBits (H x)`.
 
-Nothing else is assumed; this is the source analogue of `RefSem.footprint_reference` (REF covers only
+Nothing else is assumed; this is the source analog of `RefSem.footprint_reference` (which covers only
 the non-source labels).
 -/
 
@@ -47,8 +47,8 @@ def srcHts (H : W → Nat) (x : W) (o : SectionD.BinarySourceAssembly.Output) : 
     o.compiled.weights (SourceFinitePrecision.initialBits o.compiled.target o.compiled.weights.length
       (SectionB.FiniteSchedule.compressionBits (H x)))
 
-/-- `Val.reference_cells` with the source heights explicit (a trimmed copy of VAL's proof; the
-conjuncts not needed for the source points are dropped). -/
+/-- `Val.reference_cells` with the source heights explicit (the conjuncts not needed
+for the source points are dropped). -/
 theorem reference_cells_hts (H : W → Nat) (x : W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output)
     (hr : Con.reference H x=some o) :

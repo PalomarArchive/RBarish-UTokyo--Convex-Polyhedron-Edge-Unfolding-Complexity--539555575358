@@ -9,8 +9,8 @@ Released under Apache-2.0.
 
 # Lemma H2.1 on the 13 guard disks of the mesh, and the combinatorial core of H1 per guard
 
-The labelled exterior mesh with `N` sources is the `ExteriorMesh.extFaces N`
-(= `extFaces0` relabelled by `sh N`). Guard `j < 13` occupies the
+The labeled exterior mesh with `N` sources is the `ExteriorMesh.extFaces N`
+(= `extFaces0` relabeled by `sh N`). Guard `j < 13` occupies the
 137 consecutive faces `guardFaces N j` starting at position `guardOff j`
 (`0, 144, 287, 424, 562, 700, 837, 974, 1111, 1248, 1385, 1523, 1660`).
 
@@ -18,14 +18,14 @@ Proved here (axioms `propext`, `Classical.choice`, `Quot.sound` only):
 * `guard_check` (one `decide +kernel` over the 13 guards): the block of guard `j` in `extFaces0` is,
   face by face, the image of `templateFaces` under `guardVertex (guards[j])` (second and third corner
   swapped when the guard is negative), and `guardVertex (guards[j])` is injective on `0 … 70`;
-* `guardFaces_eq`, `guard_relabel`: for every `N`, the guard faces are the template faces relabelled
-  by `guardLabel N j = sh N ∘ guardVertex (guards[j])`, an injective relabelling (`Dual.Relabel`);
+* `guardFaces_eq`, `guard_relabel`: for every `N`, the guard faces are the template faces relabeled
+  by `guardLabel N j = sh N ∘ guardVertex (guards[j])`, an injective relabeling (`Dual.Relabel`);
 * **`guard_rimForest`** (Lemma H2.1 on a guard disk): if a symmetric kept-hinge relation `Kp` on mesh
   labels connects the 137 faces of guard `j` through hinges inside the guard (`Conn`) without a cycle
   (`Forest`), then there is a rim forest `par` of the template such that, for template vertices
   `x, y < 71`, `{guardLabel x, guardLabel y}` is an interior cut edge of the guard iff `{x,y}` is a
-  parent edge `{z, par z}`; and **`par` fires a frozen edge or hub tag** (`rimForest_tag`);
-* `guard_ie_label`: every interior edge of a guard joins two relabelled template vertices.
+  parent edge `{z, par z}`; and **`par` fires a fixed edge or hub tag** (`rimForest_tag`);
+* `guard_ie_label`: every interior edge of a guard joins two relabeled template vertices.
 
 -/
 
@@ -69,7 +69,7 @@ theorem teqL_eq : ∀ l l' : List (Nat × Nat × Nat), teqL l l' = true → l = 
   | [], _ :: _, h => by simp [teqL] at h
   | _ :: _, [], h => by simp [teqL] at h
 
-/-- **The guard blocks of the mesh are relabelled templates** (13 guards, one kernel check). -/
+/-- **The guard blocks of the mesh are relabeled templates** (13 guards, one kernel check). -/
 theorem guard_check : (List.range 13).all (fun j =>
     teqL ((ExteriorMesh.extFaces0.drop (guardOff j)).take 137) (templateFaces.map (guardImg (guardSpec j))) &&
     (List.range 71).all (fun u => (List.range 71).all (fun v =>
@@ -134,7 +134,7 @@ theorem guardLabel_inj (N j : Nat) (hj : j < 13) {u v : Nat} (hu : u < 71) (hv :
     (h : guardLabel N j u = guardLabel N j v) : u = v :=
   guardVertex_inj j hj hu hv (ExteriorMesh.sh_eq.1 h)
 
-/-- The guard faces are the template faces relabelled injectively by `guardLabel N j`. -/
+/-- The guard faces are the template faces relabeled injectively by `guardLabel N j`. -/
 theorem guard_relabel (N j : Nat) (hj : j < 13) :
     Relabel mem3 mem3 71 (guardLabel N j) (· ∈ templateFaces) (· ∈ guardFaces N j) := by
   refine ⟨fun u v hu hv h => guardLabel_inj N j hj hu hv h, fun t ht => ?_, fun s hs => ?_,
@@ -163,7 +163,7 @@ theorem guard_relabel (N j : Nat) (hj : j < 13) :
       (fun u => ⟨back t t' ht ht' he u, back t' t ht' ht (fun w => (he w).symm) u⟩)
     rw [this]
 
-/-- Every interior edge of a guard joins two relabelled template vertices. -/
+/-- Every interior edge of a guard joins two relabeled template vertices. -/
 theorem guard_ie_label (N j : Nat) (hj : j < 13) {p q : Nat}
     (h : IntEdge mem3 (· ∈ guardFaces N j) p q) :
     ∃ x y, x < 71 ∧ y < 71 ∧ p = guardLabel N j x ∧ q = guardLabel N j y := by
@@ -175,7 +175,7 @@ theorem guard_ie_label (N j : Nat) (hj : j < 13) {p q : Nat}
 /-- **Lemma H2.1 on guard `j`, and the combinatorial core of H1.** If the kept hinges `Kp` (a
 symmetric relation on mesh labels) connect the 137 faces of guard `j` through hinges inside the guard,
 without a cycle, then there is a rim forest `par` of the template whose parent edges are exactly the
-interior cut edges of the guard (read through `guardLabel N j`), and `par` fires a frozen tag. -/
+interior cut edges of the guard (read through `guardLabel N j`), and `par` fires a fixed tag. -/
 theorem guard_rimForest (N j : Nat) (hj : j < 13) (Kp : Nat → Nat → Prop) (hS : Symm Kp)
     (hc : Conn mem3 Kp (· ∈ guardFaces N j)) (hF : Forest mem3 Kp (· ∈ guardFaces N j)) :
     ∃ par : Nat → Nat, IsRimForest par ∧

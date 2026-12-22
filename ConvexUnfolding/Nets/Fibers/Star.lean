@@ -9,7 +9,7 @@ Released under Apache-2.0.
 
 # Disk data at the roots `X_0, X_1, X_2`, and on the whole domain roots ∪ sources ∪ `[10, 217)`, every `N`
 
-`DF.lfN N` (FIB4b) is the full-mesh face on the left of a directed edge for the source stars and the
+`DF.lfN N` is the full-mesh face on the left of a directed edge for the source stars and the
 stars of the fixed vertices `[10, 217)`, but not for the edges at the roots: `2 → 0` (source face `0`),
 `1 → 2` (source face `1`) and the root edges into vertices outside `[10, 217)` fall to the fixed-part
 default. `lfR N` corrects exactly these: the two source faces in closed form, and the table `rootTab`
@@ -27,11 +27,11 @@ Proved, for every `N ≥ 1`:
 * `cyc_root` (**the stars of the three roots are closed**): `Cyclic (lfR N) c (nbR N c)`, `c < 3`;
 * `nodup_root`;
 * `disk_all`: on `Dom N = roots ∪ sources ∪ [10, 217)` with `nbAll N` (roots `nbR`, sources `DS.nbS`,
-  fixed vertices `DF.nbF`): duplicate-free neighbour lists, **`Cyclic (lfR N)` at every vertex**, and
-  symmetry of the neighbour relation inside `Dom N`.
+  fixed vertices `DF.nbF`): duplicate-free neighbor lists, **`Cyclic (lfR N)` at every vertex**, and
+  symmetry of the neighbor relation inside `Dom N`.
 
 Kernel checks: the Bool chains `cd`/`chB` on the three fixed runs, `tab_ok` (23 face lookups), and
-`fixed_root_ok0..2` (the root neighbours of the 207 fixed rows, three chunks of 69).
+`fixed_root_ok0..2` (the root neighbors of the 207 fixed rows, three chunks of 69).
 
 -/
 
@@ -226,7 +226,7 @@ def E1 : List Nat := [0, 4, 80, 81, 84, 107, 106, 86, 85, 5, 79, 6, 2]
 def E2 : List Nat := [1, 6, 148, 7, 8, 158, 159, 190, 191, 157, 166, 167, 205, 206, 165, 160, 161, 162,
   196, 197, 149, 9]
 
-/-- Counterclockwise neighbours of the roots. -/
+/-- Counterclockwise neighbors of the roots. -/
 def nbR (N c : Nat) : List Nat :=
   if c = 0 then 1 :: srcDown N ++ 2 :: E0
   else if c = 1 then E1 ++ srcUp 0 N
@@ -415,7 +415,7 @@ theorem nodup_root (N c : Nat) (hc : c < 3) : (nbR N c).Nodup := by
 /-- The vertices with disk data: roots, sources, and `[10, 217)` (helpers and `C_c`). -/
 def Dom (N z : Nat) : Prop := z < 3 ∨ (285 ≤ z ∧ z < 285 + N) ∨ (10 ≤ z ∧ z < 217)
 
-/-- Counterclockwise neighbours on the domain. -/
+/-- Counterclockwise neighbors on the domain. -/
 def nbAll (N z : Nat) : List Nat := if z < 3 then nbR N z else if 285 ≤ z then DS.nbS N z else DF.nbF z
 
 theorem cyclic_congr (lf lf' : Nat → Nat → Nat) (z : Nat) (l : List Nat)
@@ -424,7 +424,7 @@ theorem cyclic_congr (lf lf' : Nat → Nat → Nat) (z : Nat) (l : List Nat)
   rw [← h _ _ (Or.inr rfl), ← h _ _ (Or.inl rfl)]
   exact hc q hq
 
-/-- **Disk data on the domain**: duplicate-free neighbour lists and closed stars, every `N ≥ 1`. -/
+/-- **Disk data on the domain**: duplicate-free neighbor lists and closed stars, every `N ≥ 1`. -/
 theorem disk_cyc (N z : Nat) (hN : 1 ≤ N) (hz : Dom N z) :
     (nbAll N z).Nodup ∧ Cyclic (lfR N) z (nbAll N z) := by
   unfold Dom at hz
@@ -553,7 +553,7 @@ theorem nbS_cases (N z w : Nat) (hw : w ∈ DS.nbS N z) :
   unfold DS.nbS at hw
   split at hw <;> simp only [List.mem_cons, List.not_mem_nil, or_false] at hw <;> omega
 
-/-- **Symmetry of the neighbour relation on the domain.** -/
+/-- **Symmetry of the neighbor relation on the domain.** -/
 theorem disk_sym (N z w : Nat) (hN : 1 ≤ N) (hz : Dom N z) (hw : Dom N w) (hzw : w ∈ nbAll N z) :
     z ∈ nbAll N w := by
   unfold Dom at hz hw

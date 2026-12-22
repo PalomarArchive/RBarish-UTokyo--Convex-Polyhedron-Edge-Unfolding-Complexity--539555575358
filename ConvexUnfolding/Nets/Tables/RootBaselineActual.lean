@@ -2,7 +2,7 @@ module
 public import ConvexUnfolding.Nets.Tables.RootBaselinePolynomial
 public import ConvexUnfolding.Nets.Tables.RootFixedStrain
 public import ConvexUnfolding.Nets.Tables.RootHelperCurvature
-public import ConvexUnfolding.Nets.Heights.Localise
+public import ConvexUnfolding.Nets.Heights.Localize
 public import ConvexUnfolding.Nets.Heights.WordPrograms
 public import ConvexUnfolding.Nets.TheoremT.TableGeometry
 public import ConvexUnfolding.Nets.Fibers.RefG4

@@ -13,15 +13,15 @@ Module `ConvexUnfolding.Nets.PropW.BoxCert`, namespace `ConvexUnfolding.SectionI
 Proved:
 
 * **`boxPoint_window`**: for every target `T ≥ 1` and
-  `i < 3`, the box coordinate `boxCoord i T` of S's relief rule (the box point `Con.boxPoint`) satisfies
+  `i < 3`, the box coordinate `boxCoord i T` of the relief rule (the box point `Con.boxPoint`) satisfies
   `BaselineOK T i`: `ν τ_i + η − η/2^60 < λ_i r_i²/c_i ≤ ν τ_i + η` with `r_i = boxCoord i T/2^350`
-  (from S's `baseline_assertion` and the inherited `floorSqrt_bounds`);
+  (from `baseline_assertion` and the inherited `floorSqrt_bounds`);
 * `row_decomp`: on the window, a row polynomial equals `K + η β + η² Cq` with `β ≥ bLo` (and `≤ bHi`);
 * **`row_lower : RowLowerStatement`** (Lemma 5, first alternative): `0 ≤ K`, `0 < mLo` ⇒ `row ≥ η·mLo`;
 * `row_upper` (second alternative): `K ≤ 0`, `0 < mHi` ⇒ `row ≤ −η·mHi`;
 * `row_pure`: `c = q_i = kw = 0` ⇒ `row = q3/T²`;
 * **`rowCert_sound`**: `rowCertOK R = true` ⇒ `row ≥ μ/T²`, `μ = 2^-1997`, on the whole window (every `T ≥ 1`,
-  every window point, every admissible source curvature `W`); `rowCert_sound_actual`: the same at S's actual
+  every window point, every admissible source curvature `W`); `rowCert_sound_actual`: the same at the actual
   box point `Con.boxPoint N T`.
 
 Here a row polynomial is written in the Lean box variables `(t0,t1,t2,t3 = 1/T)` and the source curvature
@@ -316,7 +316,7 @@ theorem rowCert_sound (R : RowPoly) (hR : rowCertOK R=true) (T : Nat) (t0 t1 t2 
   · rw [row_pure R T t0 t1 t2 Wv hc h0 h1' h2 hw]
     exact Rat.mul_le_mul_of_nonneg_right hq (Rat.mul_nonneg (Rat.le_of_lt hiT) (Rat.le_of_lt hiT))
 
-/-- `rowCert_sound` at S's actual box point and every admissible source curvature. -/
+/-- `rowCert_sound` at the actual box point and every admissible source curvature. -/
 theorem rowCert_sound_actual (R : RowPoly) (hR : rowCertOK R=true) (N T : Nat) (hT : 1≤T) (Wv : Rat)
     (hW : WWindow T Wv) :
     muC*(1/(T:Rat)*(1/(T:Rat)))≤

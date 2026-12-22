@@ -22,7 +22,7 @@ theorem h1_local_edge_overlap (input : W) (Y : Nat → Triangle Rat) (p : Nat �
       (fun f k => h1Signed eps (u f (HGT.corner (h1FaceAt f) k.val))) (AdmW 4) C Γ)
     (hA : ∀ f∈templateFaces, 1/power 338≤orient (h1Signed eps (p f.1))
       (h1Signed eps (p f.2.1)) (h1Signed eps (p f.2.2)))
-    (hC : C<TheoremT.sideGap input) (x y : Nat) (hx : IsHelper x) (hy : y∈h1Neighbours x)
+    (hC : C<TheoremT.sideGap input) (x y : Nat) (hx : IsHelper x) (hy : y∈h1Neighbors x)
     (hrow : Γ<eps*det (sub (p y) (p x))
       (sub (Hol.ept (u (h1LeftFace y x) x) (u (h1LeftFace y x) y) h1EdgeLambda)
         (Hol.ept (u (h1LeftFace x y) x) (u (h1LeftFace x y) y) h1EdgeLambda))) :

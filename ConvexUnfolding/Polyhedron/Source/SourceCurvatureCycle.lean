@@ -7,8 +7,8 @@ public import ConvexUnfolding.Polyhedron.Source.SourceRootedFan
 Literal graph-gradient and directed-neighbor curvature algebra for a source
 fan. Interior sources have four faces in the directed cycle left-before,
 left-after, right-after, right-before; the last source has the three-face
-cycle left-before, terminal base, right-before. The global labelled mesh
-must still be shown to enumerate precisely these local neighborhoods. -/
+cycle left-before, terminal base, right-before. That the global labeled
+mesh enumerates precisely these neighborhoods is not part of this module. -/
 
 @[expose] public section
 namespace ConvexUnfolding.SectionC.SourceCurvatureCycle

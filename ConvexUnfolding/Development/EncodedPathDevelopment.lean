@@ -10,7 +10,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 Every step is an actual geometric hinge. Its two possible rational coefficients
 come from the spatial face metric and area; rigidity selects the existing
-placement. Corner relabelling restores the original face order without growth.
+placement. Corner relabeling restores the original face order without growth.
 -/
 
 @[expose] public section
@@ -101,7 +101,7 @@ theorem restore_rotate (q : Triangle Rat) : reorderSemantic (rotate q) undoRotat
 theorem restore_rotate_twice (q : Triangle Rat) :
     reorderSemantic (rotate (rotate q)) undoRotateTwice=q := rfl
 
-/-- The second/third incoming corners require one cyclic relabelling. -/
+/-- The second/third incoming corners require one cyclic relabeling. -/
 theorem encoded_bc {H M : Nat} (t : RationalTriangle) (q : Triangle Rat)
     (s : SpatialTriangle) (delta : Rat) (i j : Fin 3)
     (hb : corner (decodeTriangle t) i=q.b) (hc : corner (decodeTriangle t) j=q.c)
@@ -113,7 +113,7 @@ theorem encoded_bc {H M : Nat} (t : RationalTriangle) (q : Triangle Rat)
   refine ⟨reorderEncoded out undoRotate,?_,reorderEncoded_bounded hbound undoRotate⟩
   rw [decode_reorder,hout,restore_rotate]
 
-/-- The third/first incoming corners require two cyclic relabellings. -/
+/-- The third/first incoming corners require two cyclic relabelings. -/
 theorem encoded_ca {H M : Nat} (t : RationalTriangle) (q : Triangle Rat)
     (s : SpatialTriangle) (delta : Rat) (i j : Fin 3)
     (hc : corner (decodeTriangle t) i=q.c) (ha : corner (decodeTriangle t) j=q.a)

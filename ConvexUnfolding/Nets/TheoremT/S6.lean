@@ -9,7 +9,7 @@ Released under Apache-2.0.
 
 # S6: bound forward reference data and strict analytic reserves
 For every decoded satisfying forward input, the actual checker tree supplies
-an unfolding and Corollary T, with the labelled reference geometry, heights,
+an unfolding and Corollary T, with the labeled reference geometry, heights,
 and first-order field retained. No finite-row or pair-coverage assertion is
 included in this analytic existence theorem.
 -/

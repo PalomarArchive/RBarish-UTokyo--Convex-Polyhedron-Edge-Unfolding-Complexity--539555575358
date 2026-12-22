@@ -25,9 +25,9 @@ Proved:
   fixed history, `Ann3` for every source row), the shadow pipeline succeeds and its word satisfies
   `CircuitsRep (circuitWordOf …) nodes o.facets`.
 
-So the content of `ConstructSpec` is established at the functional level, modulo the `annotate`
-side conditions (item 3). What remains for `ConstructSpec` itself is a *registered* program
-computing `circuitWordOf` of the shadow pipeline (item 4).
+This is the content of `ConstructSpec` at the functional level, modulo the `annotate` side
+conditions. `ConvexUnfolding.Nets.Registered.ConstructFinal` has the *registered* program that
+computes `circuitWordOf` of the shadow pipeline, and proves `ConstructSpec` itself.
 -/
 
 @[expose] public section
@@ -107,7 +107,7 @@ def sConstructState (n : Nat) (relief : Nat → Rat) (T L : Nat) (weights : List
     (SectionC.SourceReferenceGradients.firstGradient (SectionC.SourcePlacement.rootY,0) samples)
     (SectionC.SourceReferenceGradients.tailGradients (SectionC.SourcePlacement.rootY,0) samples)
 
-/-- The `annotate` side conditions of the actual construction (item 3, open). -/
+/-- The `annotate` side conditions of the actual construction (proved in `AnnProof`). -/
 def ConstructAnn (o : SectionD.BinarySourceAssembly.Output) (n : Nat) (relief : Nat → Rat) (L : Nat) : Prop :=
   HistAnn (SectionC.MacroStores.initial o.environment n) (SectionC.FixedAssociation.fixedOperations n relief) ∧
   let samples := SectionC.SourceConstructor.sourceHeights o.compiled.target L o.compiled.weights

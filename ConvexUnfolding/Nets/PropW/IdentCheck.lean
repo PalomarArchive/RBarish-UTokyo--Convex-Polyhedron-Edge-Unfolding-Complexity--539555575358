@@ -15,16 +15,16 @@ layout and an edge axis: the line through edge `k` of face `s`, directed by `±`
 Boolean `coreOK` checks, in integers, that the axis weakly separates (face `s` on the closed negative side,
 `t` on the closed positive side) and that every corner `c` of `t` on the line is either
 
-* marked in `rowmask` (a zero needing a first-order row: W4's part), or
+* marked in `rowmask` (a zero needing a first-order row), or
 * joined by `chain_c` to a corner of `s`: a sequence of steps, each across a listed hinge between two corners
   carrying the same label.
 
 **`coreOK_sound`**: for every family of triangles `q` (any development) in which the listed hinges are glued
 (`HingeGlued`: corners of equal label of the two faces of a hinge coincide), each such unmarked zero corner
-of `t` coincides with a corner of `s` in `q`. This is the "identity zero" clause of SL2's `GlueCert`, proved
+of `t` coincides with a corner of `s` in `q`. This is the "identity zero" clause of `GlueCert`, proved
 uniformly for every development.
 
-**`hingeOK_sound`**: every listed hinge is a retained local pair of `e0` (W2's `Ec`, i.e. EXT's
+**`hingeOK_sound`**: every listed hinge is a retained local pair of `e0` (`Ec`, i.e.
 `localPairs e0`).
 
 -/

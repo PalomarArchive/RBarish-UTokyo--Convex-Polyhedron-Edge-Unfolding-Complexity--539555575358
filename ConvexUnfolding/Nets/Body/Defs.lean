@@ -9,15 +9,15 @@ Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.Body.Defs`,
-namespace `ConvexUnfolding.SectionI.Con` (shared with S's `ConvexUnfolding.Nets.Heights.Frozen`,
+namespace `ConvexUnfolding.SectionI.Con` (shared with `ConvexUnfolding.Nets.Heights.Frozen`,
 which provides `relief`, `boxPoint`, `relief_box`, `relief_spec`, `scheduleWith`,
-`schedule_rule_with`; nothing of S is redefined here).
+`schedule_rule_with`; none of these is redefined here).
 
 Definitions (literal ports of the reference program and
 the reference program):
 
 * `preliminary x` / `reference H x`: Python `construct_reference(weights, T, L, xi)` at
-  `(L, xi) = (0, 0)` and at `(compressionBits H, 2^-(2H+12))`, i.e. the `BinarySourceAssembly.construct` with S's frozen relief rule.
+  `(L, xi) = (0, 0)` and at `(compressionBits H, 2^-(2H+12))`, i.e. the `BinarySourceAssembly.construct` with the fixed relief rule.
 * `facetLabels o`, `vertexCount o = 901 + N`; `vertexExpr o v`: the expression point of
   label `v`, read as the corner with label `v` of the first facet of `o.facets` (in the
   order of `fullLabels N`) that carries `v`. `Spec.vertexExpr_store` proves that this is
@@ -28,7 +28,7 @@ the reference program):
   `projected_coordinate_bits`, max over `x, y` of the `901+N` reference points),
   `heightBits o` (Python `unsqueezed_height_bits`), `Cv o = max (Cp o) (heightBits o)`
   (the `cv` of `reduce_word`); `Cp_le_Cv`.
-* `schedule H x := scheduleWith Cp Cv H x`, `schedule_rule` (from S's
+* `schedule H x := scheduleWith Cp Cv H x`, `schedule_rule` (from
   `schedule_rule_with`).
 * `physicalPoint o s v = (x_v(s²), y_v(s²), s·h_v(s²))`, `sortLabel` (Python
   `tuple(sorted(face))`), `facetRecord` (sorted label triple, `2·physicalArea(s²)`),
@@ -41,7 +41,8 @@ size bound. The agreement of Lean labels with Python vertex indices and of `chec
 with Python `coordinate_certificate` is the inherited binding (docstrings),
 not re-proved. Python sorts records by `(face, area)`; here the sort key is the face
 alone (stable merge sort); the two agree whenever the face triples are distinct, which
-Python asserts. The global geometric NP/#P classification is **not** proved.
+Python asserts. The global NP/#P classification is proved in
+`ConvexUnfolding.Nets.Assembly.Classification`.
 -/
 
 @[expose] public section
@@ -112,12 +113,12 @@ def Cv (o : Output) : Nat := max (Cp o) (heightBits o)
 
 theorem Cp_le_Cv (o : Output) : Cp o≤Cv o := Nat.le_max_left _ _
 
-/-! ## Schedule (S's parametric schedule at CON's `Cp`, `Cv`) -/
+/-! ## Schedule (the parametric schedule at `Cp`, `Cv`) -/
 
-/-- The design notes `schedule`. -/
+/-- The schedule of the construction. -/
 def schedule (H : W → Nat) (x : W) : Interface.Schedule := scheduleWith Cp Cv H x
 
-/-- The design notes `schedule_rule`. -/
+/-- The schedule rule. -/
 theorem schedule_rule (H : W → Nat) (hH : ∀ x, 1≤H x) :
     ∀ x src o, BinarySource.parse x=some src → reference H x=some o →
       Interface.ScheduleRule x o.certificate (schedule H x) ∧ (schedule H x).H=H x ∧
@@ -160,14 +161,14 @@ def physicalBodyAt (o : Output) (k : Nat) : PhysicalBody :=
   ⟨(List.range (vertexCount o)).map (physicalPoint o (squeezeOf k)),
     (records o (squeezeOf k)).mergeSort recordLE⟩
 
-/-- The design notes `physicalBody`: the physical body at the scheduled squeeze power
+/-- The physical body at the scheduled squeeze power
 (empty record when the reference construction fails, i.e. on malformed words). -/
 def physicalBody (H : W → Nat) (x : W) : PhysicalBody :=
   match reference H x with
   | some o => physicalBodyAt o (schedule H x).k
   | none => ⟨[],[]⟩
 
-/-- The design notes `bodyData`. -/
+/-- The CUN data of the physical body. -/
 def bodyData (H : W → Nat) (x : W) : BinaryTarget.Data := (physicalBody H x).data
 
 end ConvexUnfolding.SectionI.Con

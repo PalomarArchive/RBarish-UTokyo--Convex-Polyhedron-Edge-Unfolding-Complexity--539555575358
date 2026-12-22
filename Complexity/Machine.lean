@@ -61,7 +61,7 @@ def bits : List Symbol → List Bool
   | .bit b :: rest => b :: bits rest
   | _ => []
 
-/-- The output: the bits from the head rightwards, up to the first non-bit cell. -/
+/-- The output: the bits from the head rightward, up to the first non-bit cell. -/
 def output (t : Tape) : List Bool := bits t.right
 
 /-- Number of explicitly represented cells; this includes stored blank cells. -/
@@ -166,7 +166,7 @@ theorem run_succ (M : Machine) (fuel : Nat) (c : Config M) :
       | .inr next => run M fuel next := by
   cases h : M.code c.state c.tape.read <;> simp [run, step, h]
 
-/-- A state relabelling preserving every transition simulates a machine with
+/-- A state relabeling preserving every transition simulates a machine with
 exactly the same fuel. This includes nonhalting computations and the final tape;
 there is no unproved instruction-cost abstraction. -/
 theorem run_rename (M N : Machine)

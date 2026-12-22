@@ -7,41 +7,40 @@ public import ConvexUnfolding.Nets.Fibers.H2Witness
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# FHT Lemma H2.1 (cut holonomy) in TT's vocabulary, by a face-local argument
+# Lemma H2.1 (cut holonomy), by a face-local argument
 
 **Setting (abstract, parametric in the cut relation).** Vertices are natural numbers with layout
 positions `pos v`. `u F v` is the value at the vertex `v` of the first-order field of the face `F`
-(corner-value form; TT's `V F k = u F (vertex k of F)`). `lf a b` is the face to the left of the
+(corner-value form; `V F k = u F (vertex k of F)`). `lf a b` is the face to the left of the
 directed edge `a → b`. For every vertex `z` of a set `S` (a duplicate-free list), `nb z` is the
-counterclockwise list of its neighbours, and the star is closed: `lf w' z = lf z w` for consecutive
+counterclockwise list of its neighbors, and the star is closed: `lf w' z = lf z w` for consecutive
 `w, w'` (`Cyclic`). The cut relation enters only through two hypotheses: every edge from `S` to the
 outside other than `x → y` is a hinge (the two faces' fields agree at both ends), and edges inside
 `S` carry the same normal strain in both faces (`e·ΔU_A = e·ΔU_B`; this is what `FieldStrain` with
 vertex heights gives, `compat_of_strain`).
 
-**The argument (P4's repaired cycle argument made face-local).** For a face `F` and an edge `zw`,
+**The argument (the cycle argument, made face-local).** For a face `F` and an edge `zw`,
 `σ_F(z,w)` is the infinitesimal rigid motion with value `U_F(z)` at `z` and the rotation rate
 `ω_F(z,w) = det(e, ΔU_F)/|e|²` of `U_F` along `e = p_w − p_z`. Then
 `φ(z,w) = σ_{lf w z}(z,w) − σ_{lf z w}(z,w)` vanishes on hinges (`hinge_zero`), is antisymmetric
 inside `S` (`pair_antisymm`, from equal normal strain), and around a closed star sums to
 `−κ_z J(p − p_z)` with `κ_z = Σ_w (ω_{lf z w}(z,w) − ω_{lf w z}(z,w))` (`star_sum`). Summing over
 `S`, everything cancels except `φ(x,y)` (`cut_sum`), and on the line `xy`, `φ(x,y)` is
-`U_Rt − U_L` up to a multiple of `e` (`phi_cut`). No cycle structure of the crossings is needed
-(this replaces steps 2–3 of P4 the design notes §5, whose in-degree = out-degree property is the
-face-local cancellation used here). Everything is stated after taking `det(e₀, ·)` with an
-arbitrary vector `e₀`, which determines the vector identity.
+`U_Rt − U_L` up to a multiple of `e` (`phi_cut`). No cycle structure of the crossings is needed.
+Everything is stated after taking `det(e₀, ·)` with an arbitrary vector `e₀`, which determines the
+vector identity.
 
 Proved (hypotheses as displayed):
 * `cut_holonomy`: `det(e₀, φ(x,y)(p)) = −Σ_{z∈S} κ_z e₀·(p − p_z)` for every `e₀`, `p`;
 * `h21_cut`: with `e = p_y − p_x` and `p = (1−λ)p_x + λp_y`:
-  `det(e, U_Rt(p) − U_L(p)) = −q(p)`, `q(p) = Σ_{z∈S} κ_z e·(p − p_z)` (**FHT Lemma H2.1**);
-* `d1_cut_L`, `d1_cut_R`: TT's `D1val Lay V L Rt e0 e1 (λ,1−λ,0)` and
+  `det(e, U_Rt(p) − U_L(p)) = −q(p)`, `q(p) = Σ_{z∈S} κ_z e·(p − p_z)` (**Lemma H2.1**);
+* `d1_cut_L`, `d1_cut_R`: `D1val Lay V L Rt e0 e1 (λ,1−λ,0)` and
   `D1val Lay V Rt L e0 e1 (1−λ,λ,0)` both equal `det(e, U_Rt(p) − U_L(p))` (so `= −q(p)`: the
   inputs `hcutL`, `hcutR` of `H2W.cut_witness`);
 * `kap_gradient`: if on each face at `z` the field is `M_F + (rigid)` with `M_F e = (g_F·e/2) g_F`
   and adjacent gradients agree along the common edge, `κ_z = Σ_w ½ det(g_{lf w z}, g_{lf z w})`,
-  i.e. FHT's first-order curvature `½ Σ det(g_{f_i}, g_{f_{i+1}})`;
-* `compat_of_strain`: TT's edgewise strain with vertex heights gives the equal-normal-strain
+  i.e. the first-order curvature `½ Σ det(g_{f_i}, g_{f_{i+1}})`;
+* `compat_of_strain`: the edgewise strain with vertex heights gives the equal-normal-strain
   hypothesis.
 
 -/
@@ -158,7 +157,7 @@ theorem lsum_antisymm (l : List Nat) (ψ : Nat → Nat → Rat)
   rw [h2, lsum_neg] at h1
   grind
 
-/-! ## 2. Pairs, zips and the rotated neighbour list -/
+/-! ## 2. Pairs, zips and the rotated neighbor list -/
 
 /-- `Σ_{q ∈ l} f q` over pairs. -/
 def psum : List (Nat × Nat) → (Nat × Nat → Rat) → Rat
@@ -197,7 +196,7 @@ theorem psum_zip_snd (l l' : List Nat) (hlen : l.length = l'.length) (f : Nat �
       show f b + psum (List.zip l l') (fun q => f q.2) = f b + lsum l' f
       rw [ih l' (by simpa using hlen)]
 
-/-- The neighbour list rotated by one: the successor of `l[i]` is `(rot1 l)[i]`. -/
+/-- The neighbor list rotated by one: the successor of `l[i]` is `(rot1 l)[i]`. -/
 def rot1 : List Nat → List Nat
   | [] => []
   | a :: l => l ++ [a]
@@ -214,7 +213,7 @@ theorem lsum_rot1 (l : List Nat) (f : Nat → Rat) : lsum (rot1 l) f = lsum l f 
     show lsum (l ++ [a]) f = f a + lsum l f
     rw [lsum_append]; show lsum l f + (f a + 0) = f a + lsum l f; grind
 
-/-- The star of `z` is closed: consecutive neighbours `w, w'` (counterclockwise) bound the face
+/-- The star of `z` is closed: consecutive neighbors `w, w'` (counterclockwise) bound the face
 `lf z w = lf w' z`. -/
 def Cyclic (lf : Nat → Nat → Nat) (z : Nat) (l : List Nat) : Prop :=
   ∀ q ∈ List.zip l (rot1 l), lf q.2 z = lf z q.1
@@ -387,7 +386,7 @@ theorem phi_cut (x y : Nat) (hsq : sq (sub (pos y) (pos x)) ≠ 0) (lam : Rat) :
   simp only [det, dot, sq, sub, ept] at hR hL ⊢
   grind
 
-/-- **FHT Lemma H2.1.** With `e = p_y − p_x`, `p = (1−λ)p_x + λp_y`, `L = lf x y`, `Rt = lf y x`:
+/-- **Lemma H2.1.** With `e = p_y − p_x`, `p = (1−λ)p_x + λp_y`, `L = lf x y`, `Rt = lf y x`:
 `det(e, U_Rt(p) − U_L(p)) = −q(p)`, `q(p) = Σ_{z∈S} κ_z e·(p − p_z)`. -/
 theorem h21_cut (S : List Nat) (hS : S.Nodup) (nb : Nat → List Nat)
     (hnb : ∀ z ∈ S, (nb z).Nodup) (hcyc : ∀ z ∈ S, Cyclic lf z (nb z))
@@ -403,7 +402,7 @@ theorem h21_cut (S : List Nat) (hS : S.Nodup) (nb : Nat → List Nat)
   rw [← phi_cut pos u lf x y hsq lam]
   exact cut_holonomy pos u lf S hS nb hnb hcyc hsym x y hx hy hxy hhinge hint _ _
 
-/-! ## 5. TT's `D1val` on the two cut sides -/
+/-! ## 5. `D1val` on the two cut sides -/
 
 /-- `D1val` for `(L, Rt)` at the cut point is `det(e, U_Rt(p) − U_L(p))`. -/
 theorem d1_cut_L (Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat) (L Rt x y : Nat)
@@ -470,7 +469,7 @@ theorem kap_gradient (z : Nat) (l : List Nat) (hcyc : Cyclic lf z l) (g : Nat �
   rw [lsum_congr l _ _ hpt, lsum_add, lsum_sub, cyc_sum lf z l hcyc ωk]
   grind
 
-/-- TT's edgewise strain with vertex heights `h` gives equal normal strain on a common edge. -/
+/-- The edgewise strain with vertex heights `h` gives equal normal strain on a common edge. -/
 theorem compat_of_strain (h : Nat → Rat) (z w : Nat) (hsq : sq (sub (pos w) (pos z)) ≠ 0)
     (hA : 2 * dot (sub (pos w) (pos z)) (sub (u (lf z w) w) (u (lf z w) z)) = (h w - h z) * (h w - h z))
     (hB : 2 * dot (sub (pos w) (pos z)) (sub (u (lf w z) w) (u (lf w z) z)) = (h w - h z) * (h w - h z)) :

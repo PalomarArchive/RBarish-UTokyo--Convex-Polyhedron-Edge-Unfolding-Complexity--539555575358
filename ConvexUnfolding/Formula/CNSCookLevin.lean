@@ -63,7 +63,7 @@ theorem cns_sharpPHard : SharpPHard count := by
   exact hcount input
 
 /-- The actual binary source compiler preserves this hardness all the way to
-the indexed positive balanced simple-triple subset count. This still makes no
+the indexed positive balanced simple-triple subset count. This makes no
 claim about the subsequent geometric construction or its multiplicative fiber. -/
 theorem compiled_source_sharpPHard : SharpPHard compiledCount := by
   intro f hf

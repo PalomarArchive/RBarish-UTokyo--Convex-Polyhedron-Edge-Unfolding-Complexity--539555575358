@@ -65,7 +65,7 @@ theorem record_label_lt (x : W) (src : BinarySource.Source)
   Strong.BodyFacets.labAt_lt (data x) (mesh x) (mesh_from_data x src hx)
     _ (record_source_lt x mask hr i hi) _
 
-/-- Stored spatial corners are precisely the actual labelled points. -/
+/-- Stored spatial corners are precisely the actual labeled points. -/
 theorem record_corner (x : W) (src : BinarySource.Source)
     (hx : BinarySource.parse x = some src) (mask : W)
     (hr : RouteValid (mesh x) mask (traversal (mesh x) mask))

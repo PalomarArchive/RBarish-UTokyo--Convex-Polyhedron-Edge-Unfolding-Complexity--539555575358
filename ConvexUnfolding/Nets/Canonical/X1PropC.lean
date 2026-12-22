@@ -12,17 +12,17 @@ Released under Apache-2.0.
 Proved here (no hypotheses beyond those displayed):
 
 * `FlatE0Checks`: four closed Boolean facts about the flat layout of `e0` (separation core,
-  vertex certificates, triangle link, three trees); each evaluates to `true` by compiled `#eval`
-  but its kernel check exceeds the shared machine's memory, so it is a hypothesis here;
+  vertex certificates, triangle link, three trees), a hypothesis here and proved as `flat_e0` in
+  `ConvexUnfolding.Nets.Canonical.Flat`;
 * `partsE0`: the three-tree facts `PartsE0` of `e0` from the Boolean `PartsOK` (via `allParts_e0`);
 * **`x1_e0_of_rows`**: for every valid word `x` with `Con.reference Hc x = some o`,
   `x1 Hc x e0 = true` provided
   (i) the nominal field is defined on every face, (ii) the hinge test of `x1Of` holds, and
   (iii) every one of the 1,075 listed contacts (`candFlat`, kinds 1 and 2; the 778 disjoint
   candidates are trivially accepted) is accepted at first order by the nominal values `valueOf`
-  at the reference heights of `o` (read in the one-source labelling).
+  at the reference heights of `o` (read in the one-source labeling),
   and the closed Boolean facts `FlatE0Checks` hold. Everything else of the flat part is proved:
-  REF's footprint (`x1_eq_foot`), the N-relabelling, the kernel classification of the 1,853
+  the reference footprint (`x1_eq_foot`), the N-relabeling, the kernel classification of the 1,853
   candidate pairs (`cand_ok`), orientation (`orient_ok`), and the reductions `flat_classify`,
   `triOf_e0`, `partsE0` from the Boolean facts.
 
@@ -38,10 +38,9 @@ open ConvexUnfolding.SectionH.CountingExterior.ExteriorMesh
 open ConvexUnfolding.SectionH.CountingExterior.ExteriorDecode
 open ConvexUnfolding.SectionI.ExteriorTest.UnionFind
 
-/-- The closed Boolean facts about the flat layout of `e0` whose kernel evaluation exceeds the shared
-machine's memory: the separation core, the vertex certificates of the six lower trees, EXT's 1797
-layout triangles on REF's footprint against the recorded ones, and the three-tree facts. All four
-evaluate to `true` by compiled `#eval` (`scripts/eval_flat_checks.lean`, `data/eval_flat_checks.txt`). -/
+/-- The closed Boolean facts about the flat layout of `e0`: the separation core, the vertex
+certificates of the six lower trees, the 1797 layout triangles on the reference footprint against the
+recorded ones, and the three-tree facts. Proved in `ConvexUnfolding.Nets.Canonical.Flat`. -/
 def FlatE0Checks : Prop := SepCore ∧ VertsOK ∧ TriOK ∧ PartsOK
 
 /-- **The three-tree facts of `e0`** from the closed Boolean `partsB` (via `allParts_e0`). -/

@@ -12,20 +12,20 @@ Module `ConvexUnfolding.Nets.PropW.FieldAlg`, namespace `ConvexUnfolding.Section
 
 Generic statements over `ℚ` (no data, no constructor), for one footprint triangle with corners
 `p0 p1 p2`, edge vectors `u = p1 − p0`, `v = p2 − p0`, height increments `a`, `b`, signed determinant
-`D = pdet u v`, the footprint ratio `z = footRatio u v D` and W3's first ratio `z₁ = firstRatio u v a b D`:
+`D = pdet u v`, the footprint ratio `z = footRatio u v D` and the first ratio `z₁ = firstRatio u v a b D`:
 
 * `footRatio_mul`: `z·u = v` (complex product; `psq u ≠ 0`);
 * `firstRatio_mul`: `z₁·u = ½ (b − a z)·g` with `g = gradOf u v a b D` the height gradient
   (`g·u = a`, `g·v = b`, `grad_dot_u`, `grad_dot_v`); `psq u ≠ 0`, `D ≠ 0`;
-* the local recurrence `fstep z z₁ u Ua Ub = Ua + z₁ u + z (Ub − Ua)` of W3's design, and
-  **`fstep_affForm`**: on the prose affine form `A(p) = ½ g (g·p) + α p + β` (`α, β` complex) the recurrence
+* the local recurrence `fstep z z₁ u Ua Ub = Ua + z₁ u + z (Ub − Ua)`, and
+  **`fstep_affForm`**: on the affine form `A(p) = ½ g (g·p) + α p + β` (`α, β` complex) the recurrence
   holds exactly; **`fstep_caff`**: adding a complex-affine field `α p + β` commutes with the recurrence;
   `fstep_unique`: two recurrence values with the same `z` differ by the complex-affine field through the two
   hinge differences (so solutions on one face are exactly "affine form + complex-affine");
 * `compRow` (the row `det(dE, w) + det(E, dW)` of a comparison) and **`compRow_caff`**: a zero comparison
   (`det(E, w) = 0`) has a row invariant under adding a complex-affine field;
 * **`firstRatio_split`**: `firstRatio` is a quadratic form in the heights: for `a = a0 + x a1`, `b = b0 + x b1`,
-  `z₁ = Q(a0,b0) + x·B + x²·Q(a1,b1)` with the polarisation `B`;
+  `z₁ = Q(a0,b0) + x·B + x²·Q(a1,b1)` with the polarization `B`;
 * **`firstRatio_lip`** (Lemma 7, per face): `n1 (z₁(a',b') − z₁(a,b)) ≤ ((5P³ + 4P⁵/Dm)/S²)·(|a'−a| + |b'−b|)`
   whenever `|a|,|b|,|a'|,|b'| ≤ P`, `n1 u, n1 v ≤ P`, `1 ≤ P`, `0 < S ≤ psq u`, `0 < Dm ≤ |D|`.
 
@@ -101,7 +101,7 @@ def fstep (z z1 u Ua Ub : Point Rat) : Point Rat := add (add Ua (cmul z1 u)) (cm
 /-- Complex-affine field `p ↦ α p + β` (an infinitesimal similarity). -/
 def caff (α β p : Point Rat) : Point Rat := add (cmul α p) β
 
-/-- The prose affine form `A(p) = ½ g (g·p) + α p + β`. -/
+/-- The affine form `A(p) = ½ g (g·p) + α p + β`. -/
 def affForm (g α β p : Point Rat) : Point Rat := add (smul (pdot g p/2) g) (caff α β p)
 
 theorem affForm_sub (g α β p q : Point Rat) :
@@ -208,7 +208,7 @@ theorem compRow_smul (E dE w dW : Point Rat) (c : Rat) :
 
 /-! ## `firstRatio` is a quadratic form in the heights -/
 
-/-- The polarisation of the quadratic form `(a, b) ↦ firstRatio u v a b D`. -/
+/-- The polarization of the quadratic form `(a, b) ↦ firstRatio u v a b D`. -/
 def firstPolar (u v : Point Rat) (a0 b0 a1 b1 D : Rat) : Point Rat :=
   sub (sub (firstRatio u v (a0+a1) (b0+b1) D) (firstRatio u v a0 b0 D)) (firstRatio u v a1 b1 D)
 

@@ -5,7 +5,7 @@ public import ConvexUnfolding.Nets.Unfoldings.RouteHinges
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
-# Labelled retained-edge gluing from route validity
+# Labeled retained-edge gluing from route validity
 -/
 
 @[expose] public section

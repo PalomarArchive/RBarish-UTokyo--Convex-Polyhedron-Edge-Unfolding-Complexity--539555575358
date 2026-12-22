@@ -8,23 +8,23 @@ public import ConvexUnfolding.Nets.Body.Defs
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Theorem B for EXT's exterior decider and CON's body
+# Theorem B for the exterior decider and the constructed body
 
-Instantiates `ConvexUnfolding.Nets.Canonical.Canonical` with the current EXT names (`ConvexUnfolding.Nets.Exterior.ExtAcceptance`:
-`Ext.extWOfP x1W x2W bodyW`, `Ext.extWOfP_meaning`, `Ext.decode_indep`, `Ext.x2`, X1 still a
-parameter `x1` with its registered program `x1W`) and the frozen CON body
-`Con.bodyData H` (`ConvexUnfolding.Nets.Body.Defs`).
+Instantiates `ConvexUnfolding.Nets.Canonical.Canonical` with the exterior decider of
+`ConvexUnfolding.Nets.Exterior.ExtAcceptance` (`Ext.extWOfP x1W x2W bodyW`, `Ext.extWOfP_meaning`,
+`Ext.decode_indep`, `Ext.x2`; X1 is a parameter `x1` with its registered program `x1W`) and the
+constructed body `Con.bodyData H` (`ConvexUnfolding.Nets.Body.Defs`).
 
 Proved here: `canonical_extWOfP`: `Interface.CanonicalSpec (Ext.extWOfP x1W x2W bodyW)` from
 
-* `h1`, `h2`: the meaning of the two registered parameter programs (EXT's hypotheses);
+* `h1`, `h2`: the meaning of the two registered parameter programs (hypotheses of the decider);
 * `hParse`: `parseMesh (bodyW x) = some (meshOf (Con.bodyData H x))` on valid words (follows from
-  `Interface.hParse_of_contract` once REG's encoder/`bodyW_meaning` and VAL's Theorem V exist);
+  `Interface.hParse_of_contract`, the encoder, `bodyW_meaning` and Theorem V);
 * `hDec`: `decode 1 e0 = true`;
-* `hX1`: Proposition C, `x1 x e0 = true` (X1 has no Lean definition yet);
+* `hX1`: Proposition C, `x1 x e0 = true` (X1 is a parameter here);
 * `hX2`: Proposition W, `Ext.x2 (meshOf (Con.bodyData H x)) (srcN x) e0 = true`.
 
-When `Ext.extWOf` is fixed by EXT as `extWOfP x1W x2W` for concrete programs, `CanB.canonical`
+With `Ext.extWOf` taken as `extWOfP x1W x2W` for concrete programs, `CanB.canonical`
 is this theorem with those arguments. Nothing about X1 or X2 is proved here.
 -/
 

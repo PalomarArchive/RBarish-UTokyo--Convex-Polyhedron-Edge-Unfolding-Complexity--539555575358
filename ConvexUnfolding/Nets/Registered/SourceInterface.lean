@@ -6,11 +6,11 @@ public import ConvexUnfolding.Nets.Registered.SourceData
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Specifications of the REG3 inputs of `constructW`
+# Specifications of the source-data inputs of `constructW`
 
-Module `ConvexUnfolding.Nets.Registered.SourceInterface`. Companion: the design notes §5.
+Module `ConvexUnfolding.Nets.Registered.SourceInterface`.
 
-Data-free specifications (Props) of the two REG3 programs that `constructW` consumes besides
+Data-free specifications (Props) of the two source-data programs that `constructW` consumes besides
 `targetW` (`TargetSpec`, `ConvexUnfolding.Nets.Registered.SourceData`) and `labelsW` (`LabelsSpec`,
 `ConvexUnfolding.Nets.Registered.CoreAssembly`):
 
@@ -32,12 +32,12 @@ open ConvexUnfolding.SectionI.Interface
 open ConvexUnfolding.SectionF.RegisteredListFold (encodeList)
 open ConvexUnfolding.SectionF.SupportingPlaneProgram (Represents)
 
-/-- Registered padded weights (REG3, item 1). -/
+/-- Registered padded weights. -/
 def WeightsSpec (weightsW : W → W) : Prop :=
   ∀x src, BinarySource.parse x=some src →
     ∃ws : List W, weightsW x=encodeList ws ∧ ListRel (fun w n => value w=n) ws (srcWeights x)
 
-/-- Registered relief values of every planned birth (REG3, item 2). -/
+/-- Registered relief values of every birth of the plan. -/
 def ReliefWSpec (reliefW : W → W) (H : W → Nat) : Prop :=
   ∀x src, BinarySource.parse x=some src →
     ∃rws : List W, reliefW (pairWords x (List.replicate (H x) true))=encodeList rws ∧

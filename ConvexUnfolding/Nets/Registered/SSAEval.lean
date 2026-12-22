@@ -10,7 +10,7 @@ Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.Registered.SSAEval`, namespace `ConvexUnfolding.SectionI.Reg4`.
 
-The input format is that of REG's `PointsValSpec'` / `RecordsValSpec'` (module
+The input format is that of `PointsValSpec'` / `RecordsValSpec'` (module
 `ConvexUnfolding.Nets.Registered.CoreAssembly2`): `pairWords B (pairWords cw (pairWords sw L))`, where `B` is a budget word,
 `cw = pairWords prog (encodeList facetWords)` is a circuit-body word (`Reg.CircuitsRep`), `sw`
 represents `s`, and `L` is an encoded list (point words or label words).
@@ -19,7 +19,7 @@ The SSA registers are evaluated **on the registers** (sharing kept, no `Expr` tr
 `u = s*s`, every register value **normalized**
 so that the stored word of a register is the canonical word `ratWord q` of its exact value `q`
 (total semantics, `1/0 = 0`, as `SectionC.PointwiseEvaluation.value`). The register loop runs
-under REG's `budgetedW` with the budget word `quadW` of length `(|in|+1)(4|in|+13)`.
+under `budgetedW` with the budget word `quadW` of length `(|in|+1)(4|in|+13)`.
 
 Proved (all `PolyTime` are the unchanged `Complexity.PolyTime`, on **every** input word):
 
@@ -31,7 +31,7 @@ Proved (all `PolyTime` are the unchanged `Complexity.PolyTime`, on **every** inp
 * **`regsW_spec`**: if every register value has a canonical word of length `≤ 2|B|+4`, the
   register list is `encodeList (nodes.map (valOf (s*s)))`;
 * `pointsValW`, `pointsValW_polyTime`, `pointsValW_eval`;
-* `recordsValW sortLabelW`, `recordsValW_polyTime`, `recordsValW_eval` (REG2's `sortLabelW` is a
+* `recordsValW sortLabelW`, `recordsValW_polyTime`, `recordsValW_eval` (`sortLabelW` is a
   parameter with `SortLabelWSpec`).
 
 -/
@@ -858,7 +858,7 @@ theorem recG_spec (sortLabelW : W → W) (hsl : SortLabelWSpec sortLabelW) {sw :
   · show value z=(Con.sortLabel q).c; rw [← hlab]
 
 /-- **Registered face records at the squeeze**: input
-`pairWords B (pairWords cw (pairWords sw (encodeList lws)))`; REG2's `sortLabelW` is a parameter. -/
+`pairWords B (pairWords cw (pairWords sw (encodeList lws)))`; `sortLabelW` is a parameter. -/
 def recordsValW (sortLabelW : W → W) (w : W) : W :=
   mapWith (recG sortLabelW) (pairWords (pairWords (swOf w) (regsW w)) (zipW (pairWords (listOf w) (secondWord (cwOf w)))))
 

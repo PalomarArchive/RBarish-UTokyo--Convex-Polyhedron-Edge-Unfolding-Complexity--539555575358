@@ -12,7 +12,7 @@ Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.Registered.EncodeW`.
 
-The registered constructor will compute the physical body in the data
+The registered constructor computes the physical body in the data
 conventions: rationals in the internal format `encode s n d` (read with
 `SupportingPlaneProgram.Represents`; not necessarily reduced), points as
 `pairWords x (pairWords y z)`, faces as `pairWords a (pairWords b (pairWords c area))` with

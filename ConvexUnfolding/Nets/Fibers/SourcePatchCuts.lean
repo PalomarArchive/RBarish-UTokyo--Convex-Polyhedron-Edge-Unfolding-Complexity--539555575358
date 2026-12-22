@@ -8,9 +8,8 @@ Released under Apache-2.0.
 
 # Three-root cut forests of the source patch, and Lemma 3.5 for every `N`
 
-Primal side of the source patch of the design notes (addendum,
-Gap C): vertices `X0,X1,X2` are `0,1,2`, the source `A_i` is `3+i`, and a label
-with bit `false` is a cut edge. `ThreeRootCut N S` says the cut labels form a
+Primal side of the source patch: vertices `X0,X1,X2` are `0,1,2`, the source `A_i` is `3+i`,
+and a label with bit `false` is a cut edge. `ThreeRootCut N S` says the cut labels form a
 forest with `N` edges whose three components each contain exactly one root,
 stated as: `N` cut labels, every source joined to some root, no two roots joined
 (acyclicity then follows from the count, and is not used separately).
@@ -266,7 +265,7 @@ theorem pa_raw (h : PA (N+1) (S++[a,b,c])) :
   obtain ⟨hall,hsep⟩ := h
   have hsep' : ∀d1 d2, d1<3 → d2<3 → PR N S d1 d2 → d1=d2 :=
     fun d1 d2 h1 h2 h => hsep d1 d2 h1 h2 (old_reach_succ a b c hS h)
-  -- the attachment of old vertices after collapsing onto a single neighbour `w`
+  -- the attachment of old vertices after collapsing onto a single neighbor `w`
   have one : ∀w, (a=false → 2+N=w) → (b=false → 0=w) → (c=false → 1=w) →
       ∀u, u<3+N → ∃d, d<3 ∧ PR N S d u := by
     intro w ha hb hc u hu
@@ -323,7 +322,7 @@ theorem pa_raw (h : PA (N+1) (S++[a,b,c])) :
 
 theorem pa_rev1 (hj : J1 a b c) (h : PA N S) : PA (N+1) (S++[a,b,c]) := by
   obtain ⟨hall,hsep⟩ := h
-  -- the unique new cut neighbour `w` and an attaching root for it
+  -- the unique new cut neighbor `w` and an attaching root for it
   have main : ∀w, w<3+N → (a=false → 2+N=w) → (b=false → 0=w) → (c=false → 1=w) →
       PAdj (N+1) (S++[a,b,c]) w (3+N) → PA (N+1) (S++[a,b,c]) := by
     intro w hw ha hb hc hedge

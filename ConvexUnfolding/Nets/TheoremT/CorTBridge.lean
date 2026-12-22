@@ -7,15 +7,15 @@ public import ConvexUnfolding.Nets.Fibers.H2Witness
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Theorem T: FIB's cut-edge witness from `CorTF` (faces of the tree only)
+# Theorem T: the cut-edge witness from `CorTF` (faces of the tree only)
 
 Module `ConvexUnfolding.Nets.TheoremT.CorTBridge`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
-FIB's `H2W.CorT` quantifies over all face indices `f, g`; Theorem T (`corT_con_body`) holds for the faces `f, g < F`
-of the tree (`CorTF`). FIB's `cut_witness` / `cut_check_false` only use the two faces `L, Rt < F` at the cut edge.
-This module re-proves them from `CorTF` (`cut_witness_F`, `cut_check_false_F`), with FIB's proof text (from
-`ConvexUnfolding.Nets.Fibers.H2Witness`) and FIB's lemmas, so that `corT_con_body` plugs in directly. Also `corT_of_corTF`: `CorTF`
-for every `F` gives FIB's `CorT`.
+`H2W.CorT` quantifies over all face indices `f, g`; Theorem T (`corT_con_body`) holds for the faces `f, g < F`
+of the tree (`CorTF`). `cut_witness` / `cut_check_false` only use the two faces `L, Rt < F` at the cut edge.
+This module proves them from `CorTF` (`cut_witness_F`, `cut_check_false_F`), as in
+`ConvexUnfolding.Nets.Fibers.H2Witness`, so that `corT_con_body` plugs in directly. Also `corT_of_corTF`: `CorTF`
+for every `F` gives `CorT`.
 -/
 
 @[expose] public section

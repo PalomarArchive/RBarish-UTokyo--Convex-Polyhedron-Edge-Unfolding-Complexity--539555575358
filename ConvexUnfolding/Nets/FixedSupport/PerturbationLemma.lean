@@ -8,9 +8,8 @@ public import ConvexUnfolding.Polyhedron.Source.SourcePrecisionBudget
 
 The abstract perturbation theorem and the soundness of `RowChecker.rowOK`.
 
-* `theoremA` is the uniform perturbation bound (Theorem A of
-  the design notes, combining Corollary 3 with
-  Lemmas 4 and 5): a correlated lower bound `K/T` on the row, a perturbation
+* `theoremA` is the uniform perturbation bound (Theorem A of the design notes,
+  combining Corollary 3 with Lemmas 4 and 5): a correlated lower bound `K/T` on the row, a perturbation
   bounded by `P·ε/T` with `P ≤ 2^259·K` and `ε ≤ 2^-260`, forces the whole row
   to be `≥ K/(2T) > 0`.
 * `rowOK_sound` is the box case analysis (Lemma 2 / Corollary 3) composed with

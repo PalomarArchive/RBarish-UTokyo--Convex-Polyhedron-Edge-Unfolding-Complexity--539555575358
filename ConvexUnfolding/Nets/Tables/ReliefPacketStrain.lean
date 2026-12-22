@@ -3,7 +3,7 @@ public import ConvexUnfolding.Nets.Tables.ReliefPacketMasks
 public import ConvexUnfolding.Nets.Tables.RootMassFaces
 public import ConvexUnfolding.Nets.TheoremT.PortGeometry
 public import ConvexUnfolding.Nets.TheoremT.OrientationFacts
-public import ConvexUnfolding.Nets.Heights.Localise
+public import ConvexUnfolding.Nets.Heights.Localize
 
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.

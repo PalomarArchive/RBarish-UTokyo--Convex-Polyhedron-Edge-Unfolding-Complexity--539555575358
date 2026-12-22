@@ -10,27 +10,27 @@ public import ConvexUnfolding.Nets.TheoremT.Overlap
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Forward masks: spanning-tree half and the geometric semantics of `check` on CON's body
+# Forward masks: spanning-tree half and the geometric semantics of `check` on the constructed body
 
 Write `meshCon H x := meshOf (Con.bodyData H x)` and `fwd x e σ β` for the forward mask
-`F(σ, β, e) = glue nE posLabel e (srcWord (recover σ) β)` of AMB §2.
+`F(σ, β, e) = glue nE posLabel e (srcWord (recover σ) β)`.
 
 Proved (only `propext`, `Classical.choice`, `Quot.sound`), for every coefficient height `H`
-under VAL's `TheoremVSpec (Con.bodyData H)`:
-* `realises_con`: the CON mesh realises `layoutOf x` (CANB's `realises_of_faces` with the face
-  renumbering of `check_spec_con`, restated so that it can be used outside CANB's proof);
+under `TheoremVSpec (Con.bodyData H)`:
+* `realizes_con`: the constructed mesh realizes `layoutOf x` (`realizes_of_faces` with the face
+  renumbering of `check_spec_con`, stated separately for reuse);
 * `check_con_iff`: `MaskAdapter.check (meshCon H x) m = true` iff the mask is a dual spanning
   tree (`FullTree`) and the ordinary geometric semantics `MaskAdapter.Geometric` holds over `ℚ`
   (some glued, congruent, pairwise interior-disjoint planar placement of the faces);
-* `forward_fullTree`: every forward mask of a decoded exterior is a dual spanning tree
-;
+* `forward_fullTree`: every forward mask of a decoded exterior is a dual spanning tree;
 * `forward_check_iff`: for a decoded exterior, `check` of the forward mask iff `Geometric`;
 * `ubForward_of_geometric`: **`UbForwardSpec` from `GeomForwardSpec`** (the forward mask of an
   accepted exterior has a pairwise disjoint development) and `ExtDecodes`;
 * `geometric_of_unfolding`: `Geometric` from a `MaskUnfolding` with pairwise disjoint faces.
 
-U(b); see `ConvexUnfolding.Nets.Fibers.FwdUb`). The global geometric
-NP/#P classification is **not** proved here.
+The geometric hypothesis `GeomForwardSpec` is the content of Proposition U(b); see
+`ConvexUnfolding.Nets.Fibers.FwdUb`. The global NP/#P classification is proved in
+`ConvexUnfolding.Nets.Assembly.Classification`.
 -/
 
 @[expose] public section
@@ -47,25 +47,25 @@ open ConvexUnfolding.SectionH.CountingExterior
 open ConvexUnfolding.SectionI.Interface
 open ConvexUnfolding.SectionI.CanB
 
-/-- The CON mesh at coefficient height `H`. -/
+/-- The constructed mesh at coefficient height `H`. -/
 abbrev meshCon (H : W → Nat) (x : W) : MaskAdapter.Mesh := meshOf (Con.bodyData H x)
 
 /-- The forward mask `F(σ, β, e)` on the labels of the mesh `msh`. -/
 abbrev fwd (msh : MaskAdapter.Mesh) (x e σ β : W) : W :=
   glue msh.edges.length (layoutOf x).posLabel e (srcWord (recover σ) β)
 
-theorem realises_con (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H)) (x : W) (src : BinarySource.Source)
-    (hx : BinarySource.parse x=some src) : RealisesLayout (meshCon H x) (srcN x) (layoutOf x) := by
+theorem realizes_con (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H)) (x : W) (src : BinarySource.Source)
+    (hx : BinarySource.parse x=some src) : RealizesLayout (meshCon H x) (srcN x) (layoutOf x) := by
   have hs := (hV x src hx).2.1
   have hN : 1≤srcN x := by rw [srcN_of_parse hx]; exact ExteriorCount.nSrc_pos x src hx
   cases hmd : BinaryTarget.meshFromData (Con.bodyData H x) with
   | none => rw [hmd] at hs; simp at hs
   | some msh =>
     have e : meshOf (Con.bodyData H x)=msh := by simp [meshOf, hmd]
-    show RealisesLayout (meshOf (Con.bodyData H x)) (srcN x) (layoutOf x)
+    show RealizesLayout (meshOf (Con.bodyData H x)) (srcN x) (layoutOf x)
     rw [e]
     obtain ⟨hhull,_,_,_⟩ := HullEdgeIncidence.meshFromData_decomposition _ msh hmd
-    exact realises_of_faces _ msh hmd _ hN (facesRealise_of_perm _ _
+    exact realizes_of_faces _ msh hmd _ hN (facesRealize_of_perm _ _
       (HullFacetUniqueness.hullFacets_nodup _ _ hhull) (faceLabels_bodyData_perm H x src hx))
 
 theorem meshValid_con (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H)) (x : W) (src : BinarySource.Source)
@@ -79,7 +79,7 @@ theorem meshValid_con (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H)) (x : 
     rw [e]
     exact BinaryTarget.meshFromData_valid _ _ hmd
 
-/-- **`check` on CON's body = dual spanning tree + geometric semantics over `ℚ`.** -/
+/-- **`check` on the constructed body = dual spanning tree + geometric semantics over `ℚ`.** -/
 theorem check_con_iff (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H)) (x : W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (m : W) (hm : m.length=(meshCon H x).edges.length) :
     MaskAdapter.check (meshCon H x) m=true ↔
@@ -90,10 +90,10 @@ theorem check_con_iff (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H)) (x : 
   have hL : LabelPartition (layoutOf x).nE (layoutOf x).nX (3*srcN x) (layoutOf x).extPos
       (layoutOf x).srcPos (layoutOf x).posLabel := ExteriorMesh.label_partition (srcN x)
   rw [MaskAdapter.check_correct (K:=Rat), ← MaskAdapter.checkRoute_correct,
-    checkRoute_iff_fullTree (meshCon H x) (srcN x) (layoutOf x) hval hL (realises_con H hV x src hx) m hm]
+    checkRoute_iff_fullTree (meshCon H x) (srcN x) (layoutOf x) hval hL (realizes_con H hV x src hx) m hm]
   exact ⟨fun h => ⟨h.2.1, h.2.2⟩, fun h => ⟨hval, h.1, h.2⟩⟩
 
-/-- **Forward masks of decoded exteriors are dual spanning trees** (AMB Lemmas 3.6, 3.7). -/
+/-- **Forward masks of decoded exteriors are dual spanning trees** (Lemmas 3.6, 3.7). -/
 theorem forward_fullTree (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H)) (x : W) (src : BinarySource.Source)
     (hp : BinarySource.parse x=some src) (e σ β : W) (hd : ExteriorDecode.decode (srcN x) e=true)
     (hσl : σ.length=3*(BinarySource.compileSource src).triples)

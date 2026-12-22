@@ -8,7 +8,7 @@ public import ConvexUnfolding.Nets.Heights.CoeffHeight
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# SB2, fixed vertices: binary heights of the fixed reference coordinates
+# Fixed vertices: binary heights of the fixed reference coordinates
 
 Module `ConvexUnfolding.Nets.Heights.FixedBits`, namespace
 `ConvexUnfolding.SectionI.SizeBounds`.

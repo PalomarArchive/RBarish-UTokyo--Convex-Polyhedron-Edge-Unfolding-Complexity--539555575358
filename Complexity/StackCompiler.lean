@@ -8,7 +8,7 @@ import Lean.Elab.Tactic.Omega
 
 These are concrete finite transition tables in `Complexity.Machine`, with
 proved instruction counts. They are building blocks for a compiler; this file
-does not yet assert a general stack-to-tape simulation.
+does not assert a general stack-to-tape simulation.
 -/
 
 @[expose] public section

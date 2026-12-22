@@ -8,9 +8,10 @@ Released under Apache-2.0.
 
 # Boolean domain of the actual stack propagation: local invariants
 
-Only presence bits and the pending stack are considered here. The next module
-proves bounded completeness; an exact projection theorem will connect these
-ordinary data functions to EXT's unchanged Option-valued propagation.
+Only presence bits and the pending stack are considered here. Bounded
+completeness is proved in `ConvexUnfolding.Nets.Tables.FieldDomainRun`. The exact
+projection in `ConvexUnfolding.Nets.Tables.FieldDomainActual` connects these
+ordinary data functions to the Option-valued propagation.
 -/
 
 @[expose] public section

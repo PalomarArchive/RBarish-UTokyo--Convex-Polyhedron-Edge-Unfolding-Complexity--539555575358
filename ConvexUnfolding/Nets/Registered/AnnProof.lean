@@ -13,7 +13,7 @@ public import ConvexUnfolding.Polyhedron.Source.SourceFanJets
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The `annotate` side conditions of the actual construction (item 3, closed)
+# The `annotate` side conditions of the actual construction
 
 Module `ConvexUnfolding.Nets.Registered.AnnProof`.
 

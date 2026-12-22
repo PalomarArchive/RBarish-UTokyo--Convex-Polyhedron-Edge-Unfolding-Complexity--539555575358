@@ -9,7 +9,7 @@ public import ConvexUnfolding.Nets.Strong.BodyCorners
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
-# Positions of retained neighbouring faces in the accepted spatial link
+# Positions of retained neighboring faces in the accepted spatial link
 -/
 
 @[expose] public section

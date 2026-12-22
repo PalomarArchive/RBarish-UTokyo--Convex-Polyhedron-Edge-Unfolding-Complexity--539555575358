@@ -49,7 +49,7 @@ theorem starPair_of_exterior (N : Nat) (lf : Nat → Nat → Nat) (z w q r : Nat
   exact ⟨by unfold Ext.nFaces; omega, by unfold Ext.nFaces; omega, by omega,
     hasEdge_ext_small N q z w hq hz hw he0, hasEdge_ext_small N r z w hr hz hw he1⟩
 
-/-- Every fixed helper/baseline neighbour has exactly the corrected two incident faces. -/
+/-- Every fixed helper/baseline neighbor has exactly the corrected two incident faces. -/
 theorem star_pair_fixed (N z : Nat) (hz1 : 10 ≤ z) (hz2 : z < 217)
     (w : Nat) (hw : w ∈ DF.nbF z) : StarPair N (ST.lfR N) z w := by
   obtain ⟨_, _, hwb, _, hpairs⟩ := DF.fixed_disk z hz1 hz2

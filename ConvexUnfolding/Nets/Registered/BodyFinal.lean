@@ -15,20 +15,21 @@ public import ConvexUnfolding.Nets.Heights.CoeffHeight
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The final `bodyW`: every delivered piece plugged in
+# The final `bodyW`: every piece plugged in
 
 Module `ConvexUnfolding.Nets.Registered.BodyFinal`.
 
-REG2's delivered `certW` and `cpcvWOf` satisfy REG2's own primed specifications (`Reg2.CertWSpec'`
-with `AnnFit`, `Reg2.CpCvWSpec'` with the vertex-coverage hypothesis), which differ from the
-`Reg.CertWSpec'` (`JetsFit`) and `Reg.CpCvWSpec'` adopted in `ConvexUnfolding.Nets.Registered.CoreAssembly4`. This module
-re-proves the core specification for the **same** program `coreW4` under REG2's actual specs
-(`coreW4_spec5`; the coverage hypothesis is discharged from CON's `physicalBody_spec`), and then fixes
-every piece:
-* REG3: `ntW`, `labelsW`; REG: `constructW`; REG4: `pointsValW`, `recordsValW sortLabelW`;
-* REG2: `certW`, `cpcvWOf labelsW`, `squeezePowW`, `vertWOf labelsW`, `sortW`, `sortLabelW`;
-* budgets `budKF = quadW cK dK` (from REG2's `SqueezeBound 8000 200000`, CON2's `size_bounds_quad` and
-  `TBitBound 24 0` from HGT's `source_sizes`) and `budEF = quadW cE dE`.
+`certW` and `cpcvWOf` satisfy the specifications `Reg2.CertWSpec'` (with `AnnFit`) and
+`Reg2.CpCvWSpec'` (with the vertex-coverage hypothesis). These differ from the specifications
+`Reg.CertWSpec'` (`JetsFit`) and `Reg.CpCvWSpec'` used in
+`ConvexUnfolding.Nets.Registered.CoreAssembly4`. This module proves the core specification for the
+**same** program `coreW4` under the `Reg2` specifications (`coreW4_spec5`; the coverage hypothesis is
+discharged from `physicalBody_spec`), and then fixes every piece:
+* source data and evaluation: `ntW`, `labelsW`, `constructW`, `pointsValW`, `recordsValW sortLabelW`;
+* certificate, schedule, lookup and sort: `certW`, `cpcvWOf labelsW`, `squeezePowW`,
+  `vertWOf labelsW`, `sortW`, `sortLabelW`;
+* budgets `budKF = quadW cK dK` (from `SqueezeBound 8000 200000`, `size_bounds_quad` and
+  `TBitBound 24 0` from `source_sizes`) and `budEF = quadW cE dE`.
 
 The constants of `size_bounds_quad`, `MacroRegFacts` and `AnnFitStatement` are only known to exist; they are
 fixed by `Classical.epsilon`, so `budKF`, `budEF` and `bodyW` are noncomputable definitions (logically
@@ -39,8 +40,8 @@ Proved:
 * `kBound_final : KBoundG budKF Ext.coeffHeight` — no hypothesis;
 * **`bodyW_meaning_of`**: `MacroRegFacts → AnnFitStatement → RegCoverAll constructW Ext.coeffHeight →
   BodyMeaning bodyW encodeData (Con.bodyData Ext.coeffHeight)`;
-* `bodyW_contract_of`: the three REG obligations of `Interface.reduction_from_contract` under the same
-  three hypotheses; `bodyW_meaning_of_source` with CON3's source half instead of `AnnFitStatement`.
+* `bodyW_contract_of`: the three constructor obligations of `Interface.reduction_from_contract` under the same
+  three hypotheses; `bodyW_meaning_of_source` with the source half instead of `AnnFitStatement`.
 -/
 
 @[expose] public section
@@ -55,14 +56,14 @@ open ConvexUnfolding.SectionF.RegisteredListFold (encodeList)
 open ConvexUnfolding.SectionF.SupportingPlaneProgram (Represents RepresentsPoint)
 open ConvexUnfolding.SectionC.CircuitProgram (Node)
 
-/-! ## The core specification under REG2's delivered specs -/
+/-! ## The core specification under the `Reg2` specifications -/
 
 def CorePieces.AllSpecs5 (P : CorePieces) (H : W → Nat) : Prop :=
   NTSpec P.ntW ∧ ConstructSpec P.constructW H ∧ LabelsSpecU P.labelsW ∧ PointsValSpec' P.pointsValW ∧
     RecordsValSpec' P.recordsValW ∧ Reg2.CertWSpec' P.certW ∧ Reg2.CpCvWSpec' P.cpcvW ∧ SqueezeWSpec P.sqW ∧
     VertexWSpec' P.vertW ∧ SortWSpec P.sortW
 
-/-- **`CoreSpec` of `coreW4` under REG2's delivered specifications.** -/
+/-- **`CoreSpec` of `coreW4` under the `Reg2` specifications.** -/
 theorem coreW4_spec5 (P : CorePieces) (budK budE : W → W) (H : W → Nat) (hs : P.AllSpecs5 H)
     (hk : KBoundG budK H) (hfit : EvalFitG P.constructW budE H) (hfitA : EvalFitA P.constructW budE H) :
     CoreSpec (coreW4 P budK budE) H := by
@@ -89,7 +90,7 @@ theorem coreW4_spec5 (P : CorePieces) (budK budE : W → W) (H : W → Nat) (hs 
   obtain ⟨hfs,hfn⟩ := hfit' nodes hcw
   obtain ⟨hf0,hfj⟩ := hfitA' nodes hcw
   have hcwa : P.cwW a=P.constructW a := rfl
-  -- vertex coverage (CON)
+  -- vertex coverage
   have hsome : ∀ i, i<Con.vertexCount p → ∃q, Con.vertexExpr p i=some q := by
     intro i hi
     rw [hstore i hi]
@@ -173,9 +174,9 @@ theorem bodyW4_meaning5 (P : CorePieces) (budK budE : W → W) (hs : P.AllSpecs5
   simp only [bodyW4,pairWith,sanitizeW_valid hx,Ext.heightUW_eq]
   exact encW_spec hc
 
-/-! ## The delivered pieces -/
+/-! ## The pieces -/
 
-/-- Every delivered piece. -/
+/-- The pieces of the final constructor. -/
 def piecesFinal : CorePieces :=
   ⟨Reg3.ntW,constructW,Reg3.labelsW,Reg4.pointsValW,Reg4.recordsValW Reg2.sortLabelW,Reg2.certW,
     Reg2.cpcvWOf Reg3.labelsW,Reg2.squeezePowW,Reg2.vertWOf Reg3.labelsW,Reg2.sortW⟩
@@ -221,7 +222,7 @@ noncomputable def budKF : W → W := quadW (cKOf sizeK.1) (dKOf sizeK.2)
 theorem kBound_final : KBoundG budKF Ext.coeffHeight :=
   kBoundQ_of 8000 200000 sizeK.1 sizeK.2 24 0 Ext.coeffHeight Reg2.squeeze_bound (sizeK_spec _) tBit_final
 
-/-- SB's explicit register-bit constants (never evaluated). -/
+/-- The explicit register-bit constants (never evaluated). -/
 def c1F : Nat := 45*Con.pB 887*(2*(7541324813229314871+1)+432)+2159394272
 def d1F : Nat := (45*(Con.pB 887*(3251660959858021359002+109706)+Con.qB 887)+54)+30950745
 
@@ -291,13 +292,13 @@ theorem bodyW_meaning_of (hM : MacroRegFacts) (hJ : AnnFitStatement)
   bodyW4_meaning5 piecesFinal budKF budEF (piecesFinal_specs _) kBound_final
     (evalFitG_final hM hcov) (evalFitA_final hM hJ hcov)
 
-/-- REG's three obligations of `Interface.reduction_from_contract`. -/
+/-- The three constructor obligations of `Interface.reduction_from_contract`. -/
 theorem bodyW_contract_of (hM : MacroRegFacts) (hJ : AnnFitStatement)
     (hcov : RegCoverAll constructW Ext.coeffHeight) :
     PolyTime bodyW ∧ EncodeSpec encodeData ∧ BodyMeaning bodyW encodeData (Con.bodyData Ext.coeffHeight) :=
   ⟨bodyW_polyTime,encodeData_spec,bodyW_meaning_of hM hJ hcov⟩
 
-/-- CON3's source half suffices in place of `AnnFitStatement` (CON2's fixed half is proved). -/
+/-- The source half suffices in place of `AnnFitStatement` (the fixed half is proved). -/
 def SourceRegFacts : Prop := ∃ U cJ dJ : Nat, SourceRegFactsC U cJ dJ
 
 theorem annFitStatement_of_sourceFacts (h : SourceRegFacts) : AnnFitStatement := by

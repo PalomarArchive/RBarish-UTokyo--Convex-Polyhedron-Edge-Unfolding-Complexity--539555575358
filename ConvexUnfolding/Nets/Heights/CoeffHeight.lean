@@ -17,30 +17,30 @@ namespace `ConvexUnfolding.SectionI.Ext`.
 ## What is defined
 
 * `baseReliefs N T` = Python `ExteriorBlueprint(preliminary).base_reliefs`, written with the
-  frozen CON/S relief rule: `(List.range 136).map (Con.relief N T 0)` (the 136 active birth
+  relief rule: `(List.range 136).map (Con.relief N T 0)` (the 136 active birth
   reliefs `ρ_U r_j` at parameter `0`); `baseReliefs_eq` shows it is `ρ_U · (template relief)`.
 * `scale N T` = Python `upper_guard_relief * normalized_relief_epsilon`
   `= ReliefSelection.upperRelief T * ReliefSelection.reliefEpsilon N T`.
 * `pyCoeffHeight rows N T` = Python `stream_coefficient_bound(...)['coefficient_height']` for a
   given stream `rows` of diagonal rows (Python `all_exterior_rows(ExteriorBlueprint(preliminary))`).
-  **The row stream itself has no Lean definition** (Python R4a/R4b: flat layout, contacts,
-  nominal field, `compile_diagonal_rows`); it is a parameter here.
+  The row stream (Python R4a/R4b: flat layout, contacts, nominal field,
+  `compile_diagonal_rows`) is a parameter here; its Lean definition is `preliminaryRows` in
+  `ConvexUnfolding.Nets.Heights.RowCompiler`.
 * `RowLibraryBound T rows`: every row constant has `Height (20·bitlen T + 2^17)` and every
   relief coefficient has `Height 2^13` (`Height B q` = `|num q| ≤ 2^B ∧ den q ≤ 2^B`).
-  This is the Lean form of the open constant `C'_H` of the design notes §6 (C2): the prose
-  shape is `ht(a_j) ≤ C` input-independent and `ht(c) ≤ 2 log2 D_T + C_ext` with
-  `log2 D_T ≤ 9 LT + C_D`. * `closedHeight N T`: the closed form `max(22 LT + 1413865, 16 LT + 12 bitlen(N+1) + 320072) + 1`.
+  This is the Lean form of the constant `C'_H` of the design notes: there `ht(a_j) ≤ C` is
+  input-independent, and `ht(c) ≤ 2 log2 D_T + C_ext` with `log2 D_T ≤ 9 LT + C_D`.
+* `closedHeight N T`: the closed form `max(22 LT + 1413865, 16 LT + 12 bitlen(N+1) + 320072) + 1`.
 * `coeffHeight x = 528 * |x| + 1413866`: a function of the input
   length only, so that `heightW` is a cheap registered program.
 
 ## What is proved (no hypothesis unless stated)
 
-* `coeffHeight_pos`, `coeffHeight_bound` (`c = 528`, `d = 1413866`): the design notes statements.
+* `coeffHeight_pos`, `coeffHeight_bound` (`c = 528`, `d = 1413866`).
 * `pyCoeffHeight_le_closed`: under `RowLibraryBound`, the Python stream height is at most
   `closedHeight N T`, for every `N`, `T` (this is the per-row expansion bound of
   `RowExpansion.expandCoeff_height` with the exact parameter heights of `ρ_U`, `ε`, the template).
-* `closedHeight_le_coeffHeight`: on valid words, `closedHeight (srcN x) (srcT x) ≤ coeffHeight x`
-.
+* `closedHeight_le_coeffHeight`: on valid words, `closedHeight (srcN x) (srcT x) ≤ coeffHeight x`.
 * `coeffHeight_dominates`, `expanded_coefficient_height`: under `RowLibraryBound` for the row
   stream of each valid word, `coeffHeight x` dominates the Python height and bounds the
   numerator and denominator of every expanded coefficient of every row by `2^(coeffHeight x)`;
@@ -64,7 +64,7 @@ open ConvexUnfolding.SectionC.SourceCoefficientHeights (height_natCast height_na
 /-! ## 1. Parameters of the expansion (Python `expand_row(row, base_reliefs, scale)`) -/
 
 /-- Python `blueprint.base_reliefs` of the preliminary blueprint: the 136 active birth reliefs at
-parameter `0`, read from the frozen relief rule. -/
+parameter `0`, read from the fixed relief rule. -/
 def baseReliefs (N T : Nat) : List Rat := (List.range 136).map (Con.relief N T 0)
 
 /-- Python `reference['upper_guard_relief'] * reference['normalized_relief_epsilon']`. -/
@@ -137,16 +137,16 @@ theorem scale_height (N T : Nat) :
   unfold scale
   exact height_mono (height_mul (upperRelief_height T) (reliefEpsilon_height N T)) (by omega)
 
-/-! ## 2. The row-library hypothesis (the open constant `C'_H`) and the closed form -/
+/-! ## 2. The row-library hypothesis (the constant `C'_H`) and the closed form -/
 
-/-- Slope of the row-constant height in `bitlen T` (prose: `2·9 = 18`; `20` leaves a margin). -/
+/-- Slope of the row-constant height in `bitlen T` (`2·9 = 18`; `20` leaves a margin). -/
 def rowConstSlope : Nat := 20
 /-- Input-independent part of the row-constant height (observed on one state: `12123`). -/
 def rowConstC : Nat := 131072
 /-- Height of every relief coefficient `a_j` (observed on one state: `576`). -/
 def rowCoeffC : Nat := 8192
 
-/-- **The open row-library bound** (Lean form of the design notes (C2) / `C'_H`): every row
+/-- **The row-library bound** (the Lean form of `C'_H`): every row
 of the stream has a constant of `Height (20·bitlen T + 2^17)` and relief coefficients of
 `Height 2^13`. -/
 def RowLibraryBound (T : Nat) (rows : List DiagRow) : Prop :=
@@ -202,7 +202,7 @@ theorem coeffHeight_pos : ∀ x, 1≤coeffHeight x := by
 theorem coeffHeight_bound : ∃ c d : Nat, ∀ x, coeffHeight x≤c*x.length+d :=
   ⟨528,1413866,fun _ => Nat.le_refl _⟩
 
-/-- The explicit linear bound with numerals (`c = 528`, `d = 1413866`), for REG's clamp. -/
+/-- The explicit linear bound with numerals (`c = 528`, `d = 1413866`), used by the clamp of the registered program. -/
 theorem coeffHeight_le_linear : ∀ x : W, coeffHeight x≤528*x.length+1413866 :=
   fun _ => Nat.le_refl _
 
@@ -249,7 +249,7 @@ theorem closedHeight_le_coeffHeight {x : W} {src : BinarySource.Source}
   unfold closedHeight coeffHeight
   omega
 
-/-! ## 5. Domination: `H̄` bounds every row coefficient (consumed by schedule / Theorem B / FIB) -/
+/-! ## 5. Domination: `H̄` bounds every row coefficient (used by the schedule, Theorem B and the fiber modules) -/
 
 /-- **Domination.** If the row stream `rows x` of every valid word satisfies the row-library
 bound, then `coeffHeight x` is at least the Python coefficient height of that stream. -/
@@ -286,7 +286,7 @@ theorem ratBits_le_coefHt (p : List Rat) (q : Rat) (hq : q∈p) : Con.ratBits q�
     · exact Nat.le_trans (ih h) (Nat.le_max_right _ _)
 
 /-- **Python bit lengths are bounded by `H̄`** (the exact Python reading of "H bounds the bit
-lengths of numerators and denominators of all coefficients of all rows", ALL_MASK_BIJECTION
+lengths of numerators and denominators of all coefficients of all rows",
 Lemma 6.8): under the row-library bound, `max(bitlen|num q|, bitlen den q) ≤ coeffHeight x`. -/
 theorem expanded_coefficient_bits (rows : W → List DiagRow)
     (hrows : ∀ x src, BinarySource.parse x=some src → RowLibraryBound (srcT x) (rows x)) :

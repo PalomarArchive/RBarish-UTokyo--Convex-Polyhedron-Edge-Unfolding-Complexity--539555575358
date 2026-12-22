@@ -14,9 +14,9 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.Strong.StrongView`,
 namespace `ConvexUnfolding.SectionI.Strong.StrongView`.
 
-EXT's `ViewCheck.maskCheckW` composes the stage programs with the weak record
-checker `TreeCheck.checkW`; EXT's `ViewExtract.viewW` runs it on the open view mesh of one
-assembly. Here the record checker is replaced by SL's registered strong record checker
+`ViewCheck.maskCheckW` composes the stage programs with the weak record
+checker `TreeCheck.checkW`; `ViewExtract.viewW` runs it on the open view mesh of one
+assembly. Here the record checker is replaced by the registered strong record checker
 `StrongLayoutW.checkSW` (`= TreeCheck.checkW && strongLayoutW`), everything else is reused
 unchanged:
 
@@ -97,7 +97,7 @@ theorem maskCheckSW_spec (m : MaskAdapter.Mesh) (fws : List Word) (mask : Word)
   rw [hrec, checkSW_spec _ _ (records_rep m fws hf _ hsrc)]
   simp
 
-/-- **Registered strong check of one assembly view** (EXT's extraction, SL's strong checker). -/
+/-- **Registered strong check of one assembly view** (view extraction and strong checker). -/
 def viewSW (w : Word) : Word := maskCheckSW (pairWords (facesOut w) (pairWords (edgesOut w) (masksOut w)))
 
 theorem viewSW_polyTime : PolyTime viewSW := by
@@ -115,7 +115,7 @@ theorem viewSW_polyTime : PolyTime viewSW := by
       (cmapW_polyTime _ _ maskPart_polyTime bndE_polyTime 16 3 11 bndE_len) (pairWith_polyTime _ _ hc hE))
   exact polyTime_comp (g:=maskCheckSW) maskCheckSW_polyTime (pairWith_polyTime _ _ hF (pairWith_polyTime _ _ hEd hM))
 
-/-- The three extracted words of a view input (EXT's `viewW_spec`, factored out). -/
+/-- The three extracted words of a view input (`viewW_spec`, factored out). -/
 theorem view_parts (m : MaskAdapter.Mesh) (fws : List Word) (A : List Nat) (R : List (Nat × Nat)) :
     facesOut (viewInput fws m A R)=encodeList (A.map (fun a => fws.getD a [])) ∧
     edgesOut (viewInput fws m A R)=encodeList ((viewMeshA m A R).1.edges.map edgeWordOf) ∧

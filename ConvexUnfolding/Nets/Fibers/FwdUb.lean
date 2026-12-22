@@ -8,7 +8,7 @@ Released under Apache-2.0.
 
 # Proposition U(b) on forward masks (T′ cases 1–4, R1*), reduced to lemma-level hypotheses
 
-AMB §7.4 (b): let `e` be accepted, `σ` a padded solution, `β` routing bits, `m = F(σ, β, e)`.
+Let `e` be accepted, `σ` a padded solution, `β` routing bits, `m = F(σ, β, e)`.
 Every unordered pair of distinct faces is of class 1 (same fixed assembly: disjoint by X2),
 class 2 (source-free faces in different assemblies: X1 and Lemma 7.2 give a certificate, T
 transfers it), or class 3 (Lemmas 7.3, 7.4 and R1* give a certificate, or the two faces lie in
@@ -19,27 +19,28 @@ overlap because the body is convex). Hence `Dev(m)` is pairwise interior-disjoin
 The face classification is a parameter: `asm x f : Option Bool` (`some false` = assembly `A`,
 `some true` = assembly `B`, `none` = a strip) and `isSrc x f` (source face). Classes are defined
 from it (class 3 is the complement of classes 1, 2), so exhaustiveness is by definition; the
-hypotheses must hold for the classification actually used (AMB §7.1 with Lemma 3.8.4: `A` = the
+hypotheses must hold for the classification actually used (with Lemma 3.8.4: `A` = the
 source-free faces of `T_1 ∪ T_2` and the two wide faces, `B` = those of `T_0` and the terminal
 face), and they are false for a wrong one, so no content is hidden in the choice.
 
 Named lemma-level hypotheses (exact statements below):
 * `KindsOK` — source-free faces lie in an assembly;
-* `Class1DisjSpec` — AMB §7.1, class 1 exact (X2 ⇒ same-assembly pairs disjoint in `Dev(m)`);
-* `Lemma72CertSpec` — AMB Lemma 7.2, certificate half (X1 ⇒ certificate for class-2 pairs);
-* `Lemma73Spec` — AMB Lemma 7.3 (class-3 pairs without common vertex: type-(s) certificate);
-* `Lemma74Spec` — AMB Lemma 7.4 as refereed in P4 §6 (two source faces with a common vertex:
+* `Class1DisjSpec` — class 1 exact (X2 ⇒ same-assembly pairs disjoint in `Dev(m)`);
+* `Lemma72CertSpec` — Lemma 7.2, certificate half (X1 ⇒ certificate for class-2 pairs);
+* `Lemma73Spec` — Lemma 7.3 (class-3 pairs without common vertex: type-(s) certificate);
+* `Lemma74Spec` — Lemma 7.4 (two source faces with a common vertex:
   certificate with rows (7.1)–(7.3), or a fan), with Lemma 6.11 in its proof;
-* `R1StarSpec` — P4 Theorem R1* (a source face and a source-free face with a common vertex,
+* `R1StarSpec` — Theorem R1* (a source face and a source-free face with a common vertex,
   class 3: certificate through the root with axis `q_L`, `q_R` or `q_0`, or a fan), with
-  Lemma 6.11 (Lemma B of P4) in its proof;
+  Lemma 6.11 (Lemma B) in its proof;
 * `FanDisjSpec` — faces of one fan around a vertex, joined consecutively through retained hinges,
   have disjoint developed interiors (convexity of the body);
-* `FwdA.TFwdSpec` — Corollary T as a parameter (TT's `CorTF`), shared with U(a).
+* `FwdA.TFwdSpec` — Corollary T as a parameter (`CorTF`), shared with U(a).
 
 Proved: `pairwise_of_lemmas` (the class split), `geomForward_of_lemmas`, `ubForward_of_lemmas :
-… → Fib.UbForwardSpec (meshCon H) extW` for every coefficient height `H`. The global geometric
-NP/#P classification is **not** proved here, and none of the named hypotheses is discharged.
+… → Fib.UbForwardSpec (meshCon H) extW` for every coefficient height `H`. None of the
+named hypotheses is discharged in this module. The global NP/#P classification is proved in
+`ConvexUnfolding.Nets.Assembly.Classification`.
 -/
 
 @[expose] public section
@@ -60,12 +61,12 @@ open ConvexUnfolding.SectionI.Fib.FwdA
 /-! ## Pair data -/
 
 /-- Some certificate for `(f, g)`: a line carried by `f` with barycentric admissible weights and
-a sign `±1` (AMB Definition 7.1). -/
+a sign `±1` (Definition 7.1). -/
 def CertAny (Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat) (Adm : Wt → Prop) (f g : Nat)
     (ds dr : Rat) : Prop :=
   ∃wa wb s, Bary wa ∧ Bary wb ∧ Adm wa ∧ Adm wb ∧ (s=1 ∨ s=-1) ∧ Cert Lay V f g wa wb s ds dr
 
-/-- The faces `f`, `g` are joined by a retained labelled edge. -/
+/-- The faces `f`, `g` are joined by a retained labeled edge. -/
 def Joined (m : MaskAdapter.Mesh) (mask : List Bool) (f g : Nat) : Prop :=
   ∃ei, ei<m.edges.length ∧ mask.getD ei false=true ∧
     (((MaskAdapter.edgeAt m ei).face0=f ∧ (MaskAdapter.edgeAt m ei).face1=g) ∨
@@ -90,7 +91,7 @@ def Fan (m : MaskAdapter.Mesh) (mask : List Bool) (f g : Nat) : Prop :=
 def CommonVertex (m : MaskAdapter.Mesh) (f g : Nat) : Prop :=
   ∃v, SCorner v (MaskAdapter.faceAt m f).triangle ∧ SCorner v (MaskAdapter.faceAt m g).triangle
 
-/-! ## Classes (AMB §7.1) from a face classification -/
+/-! ## Classes from a face classification -/
 
 /-- Class 1: both faces in the same fixed assembly. -/
 def Cls1 (asm : Nat → Option Bool) (f g : Nat) : Prop := ∃b, asm f=some b ∧ asm g=some b
@@ -121,17 +122,17 @@ def ForallFwd (mesh : W → MaskAdapter.Mesh) (extW : W → W)
 def KindsOK (mesh : W → MaskAdapter.Mesh) (asm : W → Nat → Option Bool) (isSrc : W → Nat → Bool) : Prop :=
   ∀x src, BinarySource.parse x=some src → ∀f, f<(mesh x).faces.length → isSrc x f=false → asm x f≠none
 
-/-- **Class 1 exact (AMB §7.1), converse direction.** X2 ⇒ two distinct faces of one fixed
+/-- **Class 1 exact, converse direction.** X2 ⇒ two distinct faces of one fixed
 assembly have disjoint developed interiors. Route: each assembly is a subtree of `m` (Lemma
 3.8.4); `x2` checks its view mesh, i.e. (`MaskAdapter.check_correct`) a disjoint development of
-the subtree; two developments of the same tree differ by an isometry (TT `rooted_unique_opp`,
+the subtree; two developments of the same tree differ by an isometry (`rooted_unique_opp`,
 `disjoint_transfer`), and the development of a subtree is the restriction of `Dev(m)`. -/
 def Class1DisjSpec (mesh : W → MaskAdapter.Mesh) (extW : W → W) (asm : W → Nat → Option Bool) : Prop :=
   ForallFwd mesh extW fun x e msh _mask X _Lay _V _Adm =>
     Ext.x2 msh (srcN x) e=true → ∀f g, f<msh.faces.length → g<msh.faces.length → f≠g →
       Cls1 (asm x) f g → InteriorsDisjoint (X f) (X g)
 
-/-- **AMB Lemma 7.2, certificate half.** If X1 accepts `e` (so `e` is eligible and the rows at
+/-- **Lemma 7.2, certificate half.** If X1 accepts `e` (so `e` is eligible and the rows at
 shared points/edges are positive), every class-2 pair has a certificate (in case (a) of Lemma
 5.1 an edge-parallel line of type (s); in case (c) the line through `p` with direction `q_new`;
 in case (d) the common edge). Thresholds `ds x = δ_ref`, `dr x = μ_*`. Route: as for
@@ -142,7 +143,7 @@ def Lemma72CertSpec (mesh : W → MaskAdapter.Mesh) (extW : W → W) (x1 : W →
     x1 x e=true → ∀f g, f<msh.faces.length → g<msh.faces.length → f≠g → Cls2 (asm x) (isSrc x) f g →
       CertAny Lay V Adm f g (ds x) (dr x) ∨ CertAny Lay V Adm g f (ds x) (dr x)
 
-/-- **AMB Lemma 7.3** (with P4 §6 closed forms): a class-3 pair without common vertex is
+/-- **Lemma 7.3** (with closed forms): a class-3 pair without common vertex is
 strictly separated in the layout by a candidate line, with determinants `≥ 2^(-2·917-2L)/(N²T²)
 ≥ δ_ref`. Route: F2/F3 (conforming triangulation, rim lines), source coordinates
 `A_i = O + (i/(10^6 T 2^L N))((1/2,0) − O)`, denominators `D_all·N·T·2^L` (F9/R8). -/
@@ -152,12 +153,12 @@ def Lemma73Spec (mesh : W → MaskAdapter.Mesh) (extW : W → W) (asm : W → Na
     ∀f g, f<msh.faces.length → g<msh.faces.length → f≠g → Cls3 (asm x) (isSrc x) f g →
       ¬CommonVertex msh f g → CertAny Lay V Adm f g (ds x) (dr x) ∨ CertAny Lay V Adm g f (ds x) (dr x)
 
-/-- **AMB Lemma 7.4** (P4 §6): two distinct source faces with a common vertex are in one fan
+/-- **Lemma 7.4**: two distinct source faces with a common vertex are in one fan
 (case (ii), and case (iv) when no crossed spoke is cut) or have a certificate: case (iii) the
 line `LR` of the small triangle `S` of a chain doublet (rows (7.1), (7.2)), case (iv) the line
 `X_iA_u` (row (7.3)). Route: Lemma 3.6 (cut edges at sources), Lemma 6.11 (jump across a cut
 edge, `Hol.h21_cut`/`cut_holonomy`), `FwdRows.row71/row72/row73`, `Place.lemma48_lean`,
-`actual_scanned_curvature_margin`; type-(s) gaps from P4's closed forms. -/
+`actual_scanned_curvature_margin`; type-(s) gaps from the closed forms. -/
 def Lemma74Spec (mesh : W → MaskAdapter.Mesh) (extW : W → W) (isSrc : W → Nat → Bool) (ds dr : W → Rat) :
     Prop :=
   ForallFwd mesh extW fun x _e msh mask _X Lay V Adm =>
@@ -165,7 +166,7 @@ def Lemma74Spec (mesh : W → MaskAdapter.Mesh) (extW : W → W) (isSrc : W → 
       CommonVertex msh f g →
       CertAny Lay V Adm f g (ds x) (dr x) ∨ CertAny Lay V Adm g f (ds x) (dr x) ∨ Fan msh mask f g
 
-/-- **P4 Theorem R1*** (with Lemma 7.3's first sentence): a source face `f` and a source-free
+/-- **Theorem R1*** (with Lemma 7.3's first sentence): a source face `f` and a source-free
 face `g` with a common vertex, of class 3, meet at a root `X_i` (`i ∈ {0,1}`); the walk `W` of
 the R1* table crosses no cut edge (fan, case (J)) or the line through `f`'s copy of `X_i` with
 axis `q_L`, `q_R` or `q_0` is a certificate (case (C)): non-root gaps `> 2^-268 ≥ δ_ref`, root
@@ -179,7 +180,7 @@ def R1StarSpec (mesh : W → MaskAdapter.Mesh) (extW : W → W) (asm : W → Nat
       Cls3 (asm x) (isSrc x) f g → CommonVertex msh f g →
       CertAny Lay V Adm f g (ds x) (dr x) ∨ CertAny Lay V Adm g f (ds x) (dr x) ∨ Fan msh mask f g
 
-/-- **Fans develop without overlap** (convexity of the body; AMB §7.4 (b)): faces of a fan around
+/-- **Fans develop without overlap** (convexity of the body): faces of a fan around
 a vertex `v`, joined consecutively through retained hinges, are developed rigidly around `v`
 with total angle less than a full turn, so distinct ones have disjoint interiors. -/
 def FanDisjSpec (mesh : W → MaskAdapter.Mesh) : Prop :=
@@ -201,7 +202,7 @@ theorem certAny_disjoint (F : Nat) (X Lay : Nat → Triangle Rat) (V : Nat → F
   exact cert_disjoint F X Lay V Adm C Γ hT f g hf hg wa wb hBa hBb hAa hAb hAU s ds dr hs hC hΓ
     (hccw f hf).1 (hccw f hf).2 hc
 
-/-- **The class split of AMB §7.4 (b)**: the development of the forward tree of an accepted
+/-- **The class split**: the development of the forward tree of an accepted
 exterior is pairwise interior-disjoint. -/
 theorem pairwise_of_lemmas (mesh : W → MaskAdapter.Mesh) (extW : W → W) (x1 : W → W → Bool)
     (bodyW : W → W) (asm : W → Nat → Option Bool) (isSrc : W → Nat → Bool) (ds dr : W → Rat)
@@ -286,8 +287,8 @@ theorem geomForward_of_lemmas (H : W → Nat) (extW : W → W) (x1 : W → W →
     (pairwise_of_lemmas (meshCon H) extW x1 bodyW asm isSrc ds dr hE hP hK h1 h2 h73 h74 hR1 hFan
       x src hp e σ β he hσl hσT hβ X Lay V Hgt Adm C Γ hD hC hΓ)
 
-/-- **Prop. U(b) on forward masks for CON's body** (every coefficient height `H`), from the
-lemma-level hypotheses, Corollary T as a parameter, and VAL's Theorem V. -/
+/-- **Prop. U(b) on forward masks for the constructed body** (every coefficient height `H`), from the
+lemma-level hypotheses, Corollary T as a parameter, and Theorem V. -/
 theorem ubForward_of_lemmas (H : W → Nat) (extW : W → W) (x1 : W → W → Bool) (bodyW : W → W)
     (asm : W → Nat → Option Bool) (isSrc : W → Nat → Bool) (ds dr : W → Rat)
     (hV : TheoremVSpec (Con.bodyData H)) (hE : ExtMeaning extW x1 bodyW) (hP : ParseSpec bodyW (meshCon H))

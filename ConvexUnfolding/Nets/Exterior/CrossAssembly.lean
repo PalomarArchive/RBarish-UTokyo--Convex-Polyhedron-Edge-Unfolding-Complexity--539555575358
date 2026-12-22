@@ -19,10 +19,10 @@ helpers `gradient`, `bary`, `source_phases`,
 
 * `x1Of P Hh nu O N e`: X1 for the exterior mask `e` of the mesh with `N` sources, reference
   points `P v` and reference heights `Hh v` (vertex labels), unit curvature `nu` and
-  circumcentre `O`.
+  circumcenter `O`.
 * `x1 Hc x e`: X1 at the selected reliefs, i.e. on `Con.reference Hc x` (points and heights
   from `Con.refPoint`, `nu = 2^-600`, `O = Python macro.CIRCUMCENTER`). The Interface name
-  `x1 (x e : W)` is `x1 coeffHeight` once HGT provides `coeffHeight`.
+  `x1 (x e : W)` is `x1 coeffHeight`.
 
 * the hinge list of `LightCap.E` for the retained edges is built directly as
   `(I0 x).1, (I0 x).2, reflected label` (the two faces of a retained label do not change under
@@ -295,7 +295,7 @@ def deltaC : Rat := 1/2^120
 def circumC : Q2 := (1/2, deltaC*(1+deltaC)/(1+2*deltaC))
 
 /-- **Test X1** for reference points `P`, reference heights `Hh` (by vertex label), unit
-curvature `nu` and circumcentre `O`, on the mesh with `N` sources and exterior mask `e`. -/
+curvature `nu` and circumcenter `O`, on the mesh with `N` sources and exterior mask `e`. -/
 def x1Of (P : Nat → Q2) (Hh : Nat → Rat) (nu : Rat) (O : Q2) (N : Nat) (e : List Bool) : Bool :=
   let L := layoutOf P N e
   let sel := selectedHinges N e L

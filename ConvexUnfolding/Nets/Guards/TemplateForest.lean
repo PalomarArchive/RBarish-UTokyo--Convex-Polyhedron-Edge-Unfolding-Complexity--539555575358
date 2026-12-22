@@ -16,7 +16,7 @@ vertices `3, …, 70` one at a time into a face of the current triangulation, st
 `(0,1,2)`. `runL` replays it (each new face rotated to its orientation in `templateFaces` when it
 occurs there), and one kernel check (`stack_ok`, `decide +kernel`) shows that every insertion is
 valid (fresh vertex `n`, distinct corners `< n`, the face present) and that the final face list has
-exactly the members of the frozen `templateFaces`. Then `DualForest.step_good`/`step_claim`, by
+exactly the members of the fixed `templateFaces`. Then `DualForest.step_good`/`step_claim`, by
 induction along the insertion order, give:
 
 * `template_good`: `Good mem3 71 (· ∈ templateFaces)` (vertices `< 71`, faces determined by their
@@ -25,9 +25,9 @@ induction along the insertion order, give:
   faces is connected and acyclic (`Conn`, `Forest`) has a parent function `par` with heights such that
   the interior cut edges (`IntEdge ∧ ¬ Kp`) are exactly the parent edges `{z, par z}` of the helpers;
 * `template_rimForest`: that `par` is an `IsRimForest` (`ForestSemantics`), with the same
-  cut-edge characterisation;
+  cut-edge characterization;
 * `template_tag`: with `rimForest_tag`, **every connected acyclic kept-hinge set of the template
-  fires a frozen edge or hub tag** of its cut forest.
+  fires a fixed edge or hub tag** of its cut forest.
 
 -/
 
@@ -160,7 +160,7 @@ theorem run_inv : ∀ (ss : List ((Nat × Nat × Nat) × Nat)) (L : List (Nat ×
     rw [e] at ih
     exact ih
 
-/-- **The inherited stacking order is valid and ends in the frozen template.** -/
+/-- **The inherited stacking order is valid and ends in the fixed template.** -/
 theorem stack_ok :
     (stackOK [(0, 1, 2)] 3 ConvexUnfolding.SectionC.FixedGuardData.templateParents &&
       ConvexUnfolding.SectionC.FixedGuardData.templateParents.length == 68 &&
@@ -237,7 +237,7 @@ theorem template_rimForest (Kp : Nat → Nat → Prop) (hS : Symm Kp)
     · exact Or.inr ⟨⟨h1, h2⟩, h3⟩
 
 /-- **H1, combinatorial core, for a dual spanning tree of the template.** If the kept hinges
-connect the 137 template faces without a cycle, then the cut forest fires a frozen tag. -/
+connect the 137 template faces without a cycle, then the cut forest fires a fixed tag. -/
 theorem template_tag (Kp : Nat → Nat → Prop) (hS : Symm Kp)
     (hc : Conn mem3 Kp (· ∈ templateFaces)) (hF : Forest mem3 Kp (· ∈ templateFaces)) :
     ∃ par : Nat → Nat, IsRimForest par ∧

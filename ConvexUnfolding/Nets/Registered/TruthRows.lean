@@ -54,7 +54,7 @@ def LitRep (lw : Word) (l : Complexity.SAT.Literal) : Prop :=
 def ClauseRep (cw : Word) (c : Complexity.SAT.Clause) : Prop :=
   ∃lws, cw=encodeList lws ∧ ListRel LitRep lws c
 
-/-- The padded compiled CNF of a valid source word as data (remaining obligation). -/
+/-- The padded compiled CNF of a valid source word as data (proved for `cnfW` in `Compile`). -/
 def CnfSpec (cnfW : Word → Word) : Prop :=
   ∀x src, BinarySource.parse x=some src → ∃cws, cnfW x=encodeList cws ∧
     ListRel ClauseRep cws (CountingCNF.paddedCompile src.variables src.clauses)

@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.Registered.SourceInterface
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Generic registered tools for REG3
+# Generic registered tools for the source data
 
 Module `ConvexUnfolding.Nets.Registered.Tools`.
 

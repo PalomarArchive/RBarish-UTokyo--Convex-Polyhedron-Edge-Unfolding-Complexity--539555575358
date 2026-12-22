@@ -9,17 +9,17 @@ public import ConvexUnfolding.Nets.TheoremT.ConInst
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The fiber hypotheses for CON's body from per-root data
+# The fiber hypotheses for the constructed body from per-root data
 
 Proved:
 * `gamma_mu`: `2·GammaFHT γ N T < (ν/T)/64` for `γ ≥ 608`, `N, T ≥ 1`. With `μ = ν/(64T)` (the score
-  bound of AMB Lemma 4.4, `Loads.lemma44_root_lean`) and TT's threshold `Γ = GammaFHT (gammaExponent p)
+  bound of Lemma 4.4, `Loads.lemma44_root_lean`) and the threshold `Γ = GammaFHT (gammaExponent p)
   N T` of `corT_con_body`, this is the hypothesis `2Γ < μ` of `RM.root_reject_mask` (`gammaExponent ≥ 2337`
   by `HSchedule.gamma_lines`);
-* `fib_geoCon_roots`: the four FIB conclusions (`UaSpec`, `H2aSpec`, `H2bSpec`, `UbSpec`) for the CON
-  mesh `meshOf (Con.bodyData H x)` at every height `H`, from VAL's `TheoremVSpec`, `DecodedSpec`,
+* `fib_geoCon_roots`: the four fiber conclusions (`UaSpec`, `H2aSpec`, `H2bSpec`, `UbSpec`) for
+  the constructed mesh `meshOf (Con.bodyData H x)` at every height `H`, from `TheoremVSpec`, `DecodedSpec`,
   per-root `RootData` (H2'(a1)), per-bad-block `CutData` (H2'(b)), `UaForwardSpec`, `UbForwardSpec`.
-  `H2aSpec`/`H2bSpec` are no longer hypotheses; `CheckSpec` is CANB's `check_spec_con`.
+  `H2aSpec`/`H2bSpec` are not hypotheses; `CheckSpec` is `check_spec_con`.
 
 -/
 
@@ -75,7 +75,7 @@ theorem gamma_mu (g N T : Nat) (hg : 608 ≤ g) (hN : 0 < N) (hT : 0 < T) :
   rw [hnu, hb4]
   grind
 
-/-- **The four FIB conclusions for CON's mesh, `H2aSpec`/`H2bSpec` from per-root data.** -/
+/-- **The four fiber conclusions for the constructed mesh, `H2aSpec`/`H2bSpec` from per-root data.** -/
 theorem fib_geoCon_roots (H : W → Nat) (extW : W → W)
     (hV : TheoremVSpec (Con.bodyData H))
     (hDec : DecodedSpec (fun x => meshOf (Con.bodyData H x)))

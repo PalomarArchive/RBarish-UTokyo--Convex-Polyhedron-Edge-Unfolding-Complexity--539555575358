@@ -13,8 +13,8 @@ namespace `ConvexUnfolding.SectionI.Strong.StrongForward`.
 
 Proved:
 
-* **`strongForward_of_contact`** (the wrapper): SL2's strong-only hypothesis
-  `Hyp.StrongForwardSpec mesh extWS` follows from FIB's weak `UbForwardSpec` and
+* **`strongForward_of_contact`** (the wrapper): the strong-only hypothesis
+  `Hyp.StrongForwardSpec mesh extWS` follows from the weak `UbForwardSpec` and
   `StrongForwardContactSpec`. The latter says: for every `extWS`-accepted `e`, padded solution
   `σ` and routing bits `β`, the forward mask has *one* rational development in the original
   numbering, with the retained hinges glued, the physical metrics and disjoint interiors,
@@ -23,7 +23,7 @@ Proved:
   certificate, the fan certificate, or the class-1 argument below.
 * **`class1_forward`**: for an `extWS`-accepted `e` (so X2⁺ holds), a weakly accepted forward
   mask and any of its developments, every pair of faces of one assembly of `Ext.asmData`
-  satisfies the contact condition. The inputs are EXT's `h1`/`hasm`, `hParse` and
+  satisfies the contact condition. The inputs are `h1`/`hasm`, `hParse` and
   `NGForward.AsmMatchSpec`. So `StrongForwardContactSpec` reduces to the pairs that are *not*
   inside one assembly: classes 2 and 3, hinges, and fans.
 -/
@@ -57,7 +57,7 @@ def StrongForwardContactSpec (mesh : W → Mesh) (extWS : W → W) : Prop :=
       ∀ f g, f<(mesh x).faces.length → g<(mesh x).faces.length → f≠g →
         ContactGlued (q f) (q g) (fun c => meshGlueB (mesh x) (fwd mesh x e σ β) f g c.val)
 
-/-- **The wrapper**: per-pair closed contact gives SL2's `StrongForwardSpec`. -/
+/-- **The wrapper**: per-pair closed contact gives `StrongForwardSpec`. -/
 theorem strongForward_of_contact (mesh : W → Mesh) (x1W asmW bodyW : W → W)
     (hasm : ∀ x e, asmW (pairWords x e)=Ext.asmWordOf (Ext.asmData (srcN x) e))
     (hUbF : UbForwardSpec mesh (Ext.extWOfP x1W (Ext.x2WOf asmW) bodyW))
@@ -70,7 +70,7 @@ theorem strongForward_of_contact (mesh : W → Mesh) (x1W asmW bodyW : W → W)
   rw [StrongTarget.check_eq, hw, Bool.true_and] at hs
   exact hs
 
-/-- **Class-1 pairs of the forward mask** (prose Lemma 3.2 "if"), from X2⁺ at `e`. -/
+/-- **Class-1 pairs of the forward mask** (Lemma 3.2 "if"), from X2⁺ at `e`. -/
 theorem class1_forward (mesh : W → Mesh) (x1 : W → W → Bool) (x1W asmW bodyW : W → W)
     (h1 : ∀ x e, (x1W (pairWords x e)).headD false=x1 x e)
     (hasm : ∀ x e, asmW (pairWords x e)=Ext.asmWordOf (Ext.asmData (srcN x) e))

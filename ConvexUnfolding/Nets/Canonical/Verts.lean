@@ -14,7 +14,7 @@ Released under Apache-2.0.
 # All six canonical lower-component vertex lists
 
 The six finite certificates discharge the inherited `CanB.VertsOK` hypothesis.
-Consequently the inherited equality between EXT's layout and `layoutV` is
+Consequently the inherited equality between the layout and `layoutV` is
 unconditional. Triangle-coordinate identification and the remaining analytic
 X1 premises are separate obligations.
 -/
@@ -31,7 +31,7 @@ theorem verts_ok : CanB.VertsOK := by
   simp only [List.all_cons, List.all_nil, Lower0.cert, Lower1.cert, Lower2.cert,
     Lower3.cert, Lower4.cert, Lower5.cert, Bool.and_true]
 
-/-- EXT's reflected layout equals its fast form for every footprint. -/
+/-- The reflected layout equals its fast form for every footprint. -/
 theorem layout_e0 (P : Nat → Ext.Q2) :
     Ext.layoutOf P 1 CanB.e0 = CanB.layoutV P :=
   CanB.layoutOf_eqV verts_ok P

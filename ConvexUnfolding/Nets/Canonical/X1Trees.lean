@@ -8,16 +8,15 @@ public import ConvexUnfolding.Nets.Exterior.CrossAssembly
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Proposition C, item (e): EXT's union-find parts of `e0` from CANB's label certificates
+# Proposition C, item (e): the union-find parts of `e0` from label certificates
 
-Direct kernel evaluation of EXT's `ufTreeParts` at `e0` runs out of memory (> 4 GB; snapshots in
-`failed/scratch_mem_partsB_*`). Instead:
+Direct kernel evaluation of `ufTreeParts` at `e0` needs too much memory. Instead:
 
 * `ufTreeParts_labels` (generic, every mask `e`, every vertex set `V` below 1797): if the labels of the selection are a certified block list `L` and `treeParts` succeeds, then the
   Python union-find parts are `partsFast V L (roots …)`: one part per root, the vertices with the
-  root's label (EXT's `uf_some_label`, `minima_congr`, `roots_eq_minima`, `treeParts_eq_uf`);
+  root's label (`uf_some_label`, `minima_congr`, `roots_eq_minima`, `treeParts_eq_uf`);
 * `allParts_e0`, `lowParts_e0`: the three trees and the six lower trees of `e0` in this fast form,
-  from CANB's certificates `tp_all`, `tp_low`, `roots_low` (`DecodeData*`).
+  from the certificates `tp_all`, `tp_low`, `roots_low` (`DecodeData*`).
 -/
 
 @[expose] public section

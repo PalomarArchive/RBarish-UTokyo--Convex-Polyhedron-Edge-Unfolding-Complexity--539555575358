@@ -10,7 +10,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 Assembly A has 1,750 table faces. Assembly B has 49 table faces and the
 restored source face with local index two. All lists below refer to the
-actual checker traversal under the source-count relabelling.
+actual checker traversal under the source-count relabeling.
 -/
 
 @[expose] public section

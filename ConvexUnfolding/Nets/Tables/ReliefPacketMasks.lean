@@ -1,5 +1,5 @@
 module
-public import ConvexUnfolding.Nets.Heights.LocaliseData
+public import ConvexUnfolding.Nets.Heights.LocalizeData
 
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.

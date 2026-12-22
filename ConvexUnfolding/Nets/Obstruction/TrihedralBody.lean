@@ -57,7 +57,7 @@ theorem validated_facet_noncoplanar (d : Data) (m : Mesh) (hm : meshFromData d=s
   · exact hout 2 h
 
 /-- Real target-facet version, with the spatial noncoplanarity discharged. -/
-theorem labelled_trihedral_fan_rays (data : Data) (m : Mesh) (hm : meshFromData data=some m)
+theorem labeled_trihedral_fan_rays (data : Data) (m : Mesh) (hm : meshFromData data=some m)
     (f : Nat) (hf : f<m.faces.length) (p : Order) (w : Q3) (hw : w∈points data)
     (hout : ∀ k : Fin 3, w≠spatialCorner (faceAt m f).triangle k)
     (o a b c d : Point Rat)
@@ -74,7 +74,7 @@ theorem labelled_trihedral_fan_rays (data : Data) (m : Mesh) (hm : meshFromData 
 
 /-- Weak and strong terminal-pair conditions for a trihedral fan on a
 validated body, directly in any opposite-sided physical unfolding. -/
-theorem labelled_trihedral_contacts (data : Data) (m : Mesh) (hm : meshFromData data=some m)
+theorem labeled_trihedral_contacts (data : Data) (m : Mesh) (hm : meshFromData data=some m)
     (f : Nat) (hf : f<m.faces.length) (p : Order) (w : Q3) (hw : w∈points data)
     (hout : ∀ k : Fin 3, w≠spatialCorner (faceAt m f).triangle k)
     (o a b c d : Point Rat)
@@ -92,6 +92,6 @@ theorem labelled_trihedral_contacts (data : Data) (m : Mesh) (hm : meshFromData 
 
 end ConvexUnfolding.SectionJ.TrihedralFan
 
-#print axioms ConvexUnfolding.SectionJ.TrihedralFan.labelled_trihedral_fan_rays
+#print axioms ConvexUnfolding.SectionJ.TrihedralFan.labeled_trihedral_fan_rays
 
-#print axioms ConvexUnfolding.SectionJ.TrihedralFan.labelled_trihedral_contacts
+#print axioms ConvexUnfolding.SectionJ.TrihedralFan.labeled_trihedral_contacts

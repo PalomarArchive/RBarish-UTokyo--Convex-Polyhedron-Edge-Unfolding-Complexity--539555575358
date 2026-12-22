@@ -6,11 +6,11 @@ public import ConvexUnfolding.Nets.Fibers.BadEdge
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Every retained label of an accepted mask is a tree hinge; gluing of TT's field across it
+# Every retained label of an accepted mask is a tree hinge; gluing of the field across it
 
 Let `MaskAdapter.check m mask = true`, `r = traversal m mask`, and let the tree faces be the
 checker records `CT.trIn m mask` (tree index `i`, corners in the stored order). Vertex labels of
-tree corners are read through any labelling `labOf` of spatial points:
+tree corners are read through any labeling `labOf` of spatial points:
 `labT labOf m mask i k = labOf (corner k of tree face i)`.
 
 Proved (no geometric hypothesis):
@@ -21,7 +21,7 @@ Proved (no geometric hypothesis):
   `edgeEnds labOf m p` (face0's corners `left0`, `right0`), and the parent's corners `left i`,
   `right i` carry the same labels (from `RouteValid`'s coverage clause, `LinkMatches`,
   `Corresponds`, `EdgeValid`, and the checker's `LinkValid`);
-* `retained_glue`: with TT's `FieldGlued (trF m mask) parent left right V`, the vertex field
+* `retained_glue`: with `FieldGlued (trF m mask) parent left right V`, the vertex field
   `CT.uOf (labT …) V` agrees on the two faces of every retained edge at both ends
   (via `CT.glue_of_hinge`);
 * `glue_of_labels`: **the gluing hypothesis of the bundles** (`RootCoreT`'s
@@ -119,7 +119,7 @@ theorem retained_is_hinge (m : Mesh) (mask : List Bool) (h : check m mask = true
     unfold DeterministicTreeChecker.LinkValid at hlv
     rw [hrd, ← hlv.2.2.2]; rfl
 
-/-- **TT's field is glued across every retained mesh edge.** -/
+/-- **The field is glued across every retained mesh edge.** -/
 theorem retained_glue (m : Mesh) (mask : List Bool) (h : check m mask = true)
     (labOf : RationalArea.Q3 → Nat) (V : Nat → Fin 3 → Point Rat)
     (hG : FieldGlued (trF m mask) (DeterministicTreeChecker.parent (trIn m mask))

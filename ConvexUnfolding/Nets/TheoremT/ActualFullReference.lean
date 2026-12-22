@@ -7,7 +7,7 @@ public import ConvexUnfolding.Nets.TheoremT.FullBody7
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Full Theorem T on the actual labelled reference development
+# Full Theorem T on the actual labeled reference development
 The same concrete signed/permuted development supplies CorTF and the full
 first-order expansion. The root similarity and both positive physical
 coefficients are retained, together with actual reference heights and field.

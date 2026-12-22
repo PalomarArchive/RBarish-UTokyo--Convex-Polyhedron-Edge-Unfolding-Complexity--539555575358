@@ -7,10 +7,10 @@ public import ConvexUnfolding.Formula.CountingBijection
 
 Copyright (c) 2026 Robert D. Barish. Apache-2.0.
 
-The old balancing expression was correct for clauses of exactly three
-literals. The actual new compiler permits short clauses, so this module uses
-the corrected expression `3 * target - rawWeights.sum`. Its positivity,
-exclusion, exact balance, size contract, and solution bijection are proved.
+A balancing expression that assumes exactly three literals in every clause
+fails for short clauses, which the compiler permits. This module therefore uses
+the expression `3 * target - rawWeights.sum`. Its positivity, exclusion, exact
+balance, size contract, and solution bijection are proved.
 -/
 
 @[expose] public section

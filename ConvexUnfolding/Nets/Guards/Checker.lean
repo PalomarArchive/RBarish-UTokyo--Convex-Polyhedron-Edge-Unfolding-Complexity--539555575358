@@ -8,7 +8,7 @@ Released under Apache-2.0.
 
 # A memoizing bitset checker for hinted RUP certificates, with a soundness proof
 
-Imports `ConvexUnfolding.Nets.Fibers.RupCheck` (unchanged) only for
+Imports `ConvexUnfolding.Nets.Fibers.RupCheck` only for
 its literal semantics `litTrue`, `clauseSat`, `FalseSet`, `falseSet_insert`.
 
 Data (supplied later as two lookup functions, see `ConvexUnfolding.Nets.Guards.Index`):

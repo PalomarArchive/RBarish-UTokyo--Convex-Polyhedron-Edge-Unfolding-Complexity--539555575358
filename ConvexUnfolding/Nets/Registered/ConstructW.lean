@@ -18,10 +18,10 @@ Module `ConvexUnfolding.Nets.Registered.ConstructW`.
   block words, each prefixed by `.constant` of the step's relief read by `nthWord` from `reliefW a`)
   ++ the source blocks (a `mapWith` over the unary indices `1^j` producing the six gradient constants
   of block `j` and the constant relative block shifted to the base `histLen + Lb·j`) ++ the final block;
-* `facets` = REG3's `spliceW` of the constant fixed facet words and the computed source facet words.
+* `facets` = `spliceW` of the constant fixed facet words and the computed source facet words.
 
-The gradients come from REG3's `gradW` applied to the root sample `(rootY, 0)` and the sample list
-`samplesW a` (parameter with spec `SamplesWSpec`; REG3's `samplesW` is plugged in by
+The gradients come from `gradW` applied to the root sample `(rootY, 0)` and the sample list
+`samplesW a` (parameter with spec `SamplesWSpec`; `samplesW` is plugged in by
 `ConvexUnfolding.Nets.Registered.ConstructFinal`).
 
 Proved here: only `constructWOf_polyTime : PolyTime reliefW → PolyTime samplesW →
@@ -46,7 +46,8 @@ open ConvexUnfolding.SectionC.SourceFanGeometry (Gradient)
 
 /-! ## The samples parameter -/
 
-/-- The registered actual source samples (REG3, in progress). -/
+/-- The specification of the registered actual source samples. `Reg3.samplesW` satisfies it
+(`samplesW_specR` in `ConvexUnfolding.Nets.Registered.ConstructFinal`). -/
 def SamplesWSpec (samplesW : W → W) (H : W → Nat) : Prop :=
   ∀ x src, BinarySource.parse x=some src →
     ∃ sws, samplesW (pairWords x (List.replicate (H x) true))=encodeList sws ∧

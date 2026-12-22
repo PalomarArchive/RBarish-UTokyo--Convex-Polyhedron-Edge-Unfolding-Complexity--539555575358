@@ -8,13 +8,13 @@ public import ConvexUnfolding.Nets.PropW.Separation
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Theorem T (FHT §4.3) for glued rational developments, from per-face ratio expansions
+# Theorem T for glued rational developments, from per-face ratio expansions
 
 Module `ConvexUnfolding.Nets.TheoremT.TheoremT`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
 Setting: a tree of `F` faces (`parent i < i`), its flat layout `Lay` (ratios `z`, reference corner heights
 `Hgt`), and a glued rational development `Bod` of the body (e.g. the `DeterministicTreeChecker` candidate;
-ratios `z'`). W's similarity `normal` (fixing the root corner and the root hinge vector) gives `X`.
+ratios `z'`). The similarity `normal` (fixing the root corner and the root hinge vector) gives `X`.
 
 Proved (over `ℚ`):
 
@@ -22,13 +22,13 @@ Proved (over `ℚ`):
   same ratios `z'`, and the same root corner and root hinge vector as `Lay`;
 * `Dval_normal`: `D(X) = |c₀|²·D(Bod)` for carried points; `sign_normal`: the signs agree;
 * `normal_injective`, `overlap_normal`: an overlap witness in `X` is one in `Bod`;
-* **`theoremT_normalised`** (Theorem T, first inequality, normalised frame): under the per-face
+* **`theoremT_normalized`** (Theorem T, first inequality, normalized frame): under the per-face
   ratio expansion `z' = z + t η + σ` and the bounds of `Corners.corner_expansion`,
   `|D(X) − D0 − t·D1(tfield)| ≤ remT`, with the explicit rational remainder of `Transfer.transfer_T`
   at `E = cornerE`;
 * **`theoremT_FHT`**: if moreover every face's `η` satisfies the first-order ratio equations
   (`Strain.RatioEqs`) for the heights `Hgt` (glued along hinges), then for **every** first-order field `U`
-  of the tree in FHT's sense, `|D(X) − (1 − tκ)·D0 − t·D1(U)| ≤ remT`, `κ = kappaRoot`;
+  of the tree, `|D(X) − (1 − tκ)·D0 − t·D1(U)| ≤ remT`, `κ = kappaRoot`;
 * **`corollaryT_ii`**: for `D0 = 0`, `remT ≤ Γ t` and `Γ < |D1(U)|`: `D(Bod)` has the sign of `D1(U)`;
   **`corollaryT_i`**: for `|D(X) − D0| ≤ C < |D0|` (from `transfer_T0`): `D(Bod)` has the sign of `D0`.
 
@@ -43,13 +43,13 @@ open Lean.Grind Std ConvexUnfolding.TriangleSemantics ConvexUnfolding.PlaneRigid
   ConvexUnfolding.RationalDevelopmentCertificate ConvexUnfolding.AffineNormalization
   ConvexUnfolding.SectionI.PropW
 
-/-! ### W's normalisation -/
+/-! ### The normalization -/
 
 /-- The similarity fixing the root corner and mapping the root hinge of `Bod` by `c₀`. -/
 def normal (c0 : Point Rat) (Bod Lay : Nat → Triangle Rat) : Point Rat → Point Rat :=
   simil c0 (Bod 0).a (Lay 0).a
 
-/-- The normalised development. -/
+/-- The normalized development. -/
 def normalDev (c0 : Point Rat) (Bod Lay : Nat → Triangle Rat) (i : Nat) : Triangle Rat :=
   mapTriangle (normal c0 Bod Lay) (Bod i)
 
@@ -136,7 +136,7 @@ theorem normal_injective (c0 : Point Rat) (Bod Lay : Nat → Triangle Rat) (hc0 
   · have := congrArg Prod.fst e2; simp only [] at this; grind
   · have := congrArg Prod.snd e2; simp only [] at this; grind
 
-/-- An overlap found in the normalised frame is an overlap of the development itself. -/
+/-- An overlap found in the normalized frame is an overlap of the development itself. -/
 theorem overlap_normal (F : Nat) (c0 : Point Rat) (Bod Lay : Nat → Triangle Rat) (hc0 : sq c0≠0)
     (h : OverlapWitness F (normalDev c0 Bod Lay)) : OverlapWitness F Bod :=
   overlap_of_map F (normal c0 Bod Lay) (simil_preserves c0 (Bod 0).a (Lay 0).a)
@@ -152,8 +152,8 @@ section Main
 variable (F : Nat) (parent : Nat → Nat) (left right : Nat → Fin 3)
   (Lay Bod : Nat → Triangle Rat) (z z' η σ : Nat → Point Rat) (c0 : Point Rat)
 
-/-- **Theorem T, first inequality, in the normalised frame.** -/
-theorem theoremT_normalised (hp : ∀ i, 0<i → parent i<i)
+/-- **Theorem T, first inequality, in the normalized frame.** -/
+theorem theoremT_normalized (hp : ∀ i, 0<i → parent i<i)
     (htL : TreeGlued F parent left right Lay) (htB : TreeGlued F parent left right Bod)
     (hzL : ∀ i, i<F → HasRatio (Lay i) (z i)) (hzB : ∀ i, i<F → HasRatio (Bod i) (z' i))
     (hc0 : cmul c0 (hingeVec Bod 0)=hingeVec Lay 0) (hh0 : 0<n1 (hingeVec Lay 0))
@@ -186,7 +186,7 @@ theorem theoremT_normalised (hp : ∀ i, 0<i → parent i<i)
     (cornerE t Z B Hh Zc Hη Hσ D) Bw A0 A1 B0 B1 f g wa wb wc ht (hX f hf) (hX g hg) hma hmb hmc hE
     hA0 hA1 hB0 hB1
 
-/-- **Theorem T with the first-order field of the tree itself (FHT §4.3 / AMB §1.6).** -/
+/-- **Theorem T with the first-order field of the tree itself.** -/
 theorem theoremT_FHT (hp : ∀ i, 0<i → parent i<i)
     (htL : TreeGlued F parent left right Lay) (htB : TreeGlued F parent left right Bod)
     (hzL : ∀ i, i<F → HasRatio (Lay i) (z i)) (hzB : ∀ i, i<F → HasRatio (Bod i) (z' i))
@@ -215,7 +215,7 @@ theorem theoremT_FHT (hp : ∀ i, 0<i → parent i<i)
     (Dval (normalDev c0 Bod Lay) f g wa wb wc-(1-t*kappaRoot Lay Hgt)*Dval Lay f g wa wb wc-
         t*D1val Lay U f g wa wb wc).abs ≤
       remT t (cornerE t Z B Hh Zc Hη Hσ D) Bw A0 A1 B0 B1 := by
-  have h := theoremT_normalised F parent left right Lay Bod z z' η σ c0 hp htL htB hzL hzB hc0 hh0
+  have h := theoremT_normalized F parent left right Lay Bod z z' η σ c0 hp htL htB hzL hzB hc0 hh0
     t Z B Hh Zc Hη Hσ D ht hz' hw hZ hB hD hsmall hHh hZc hη hσ f g hf hg wa wb wc Bw A0 A1 B0 B1
     hma hmb hmc hA0 hA1 hB0 hB1
   have hh0' : sq (hingeVec Lay 0)≠0 := by

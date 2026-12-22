@@ -7,9 +7,9 @@ public import ConvexUnfolding.Nets.Heights.ReliefSelection
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The baseline term of the score at a root (AMB Lemma 4.4, `C_c`)
+# The baseline term of the score at a root (Lemma 4.4, `C_c`)
 
-AMB §4.4: "The baseline, if present, contributes `λ_c b_c e·D_c ≤ (ντ_c + η) e·D_c`." Here:
+The baseline, if present, contributes `λ_c b_c e·D_c ≤ (ντ_c + η) e·D_c`. Here:
 
 * `base_pos` (`decide +kernel` on the footprint table): the baseline vertex `C_c = baseOf c`
   (`78, 79, 148`) is `X_c − λ_c (O − X_c)` with `λ_c = ReliefSelection.baselineLambda c`
@@ -17,10 +17,10 @@ AMB §4.4: "The baseline, if present, contributes `λ_c b_c e·D_c ≤ (ντ_c +
 * `hatConst_eq` (`decide +kernel`): for the stellar birth of `C_c` in its parent face
   (`(0,9,3)`, `(1,5,6)`, `(2,6,7)`, the Lean plan order, `ReliefSelection.baselinePlan_recipes`),
   `½ Σ det(u_i, u_{i+1}) = 1/baselineFactor c`, the `u_i` being the gradients of the hat function of
-  `C_c` on its three faces (`hatGrad`): AMB Lemma 6.2(1), `1/C = 1/(2|a2|β_aβ_bβ_c)`;
+  `C_c` on its three faces (`hatGrad`): Lemma 6.2(1), `1/C = 1/(2|a2|β_aβ_bβ_c)`;
 * `curv_stellar3`: if the first-order field on the three faces at a degree-3 vertex has the gradient
   form of `Hol.kap_gradient` with gradients `g₀ + R·u_i` (a stellar birth of relief `R` in a flat
-  face), then `kap = R²·½Σdet(u_i,u_{i+1})` (no linear term, as HGT's `stellar_curvature`);
+  face), then `kap = R²·½Σdet(u_i,u_{i+1})` (no linear term, as in `stellar_curvature`);
   `base_curv`: at `C_c` with the footprint positions, `kap = R²/baselineFactor c`;
 * `baselineRelief_sq`: the selected baseline relief satisfies `R² ≤ factor_c·desired_c` (floor
   square root);

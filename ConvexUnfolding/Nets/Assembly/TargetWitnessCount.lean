@@ -92,7 +92,7 @@ theorem framework_count_eq (bits : Complexity.Word) :
   omega
 
 /-- The target decision language has the exact corresponding bounded-witness
-semantics, without asserting the still-missing verifier running time. -/
+semantics, without asserting a verifier running time. -/
 theorem language_iff_framework_witness (bits : Complexity.Word) :
     BinaryTarget.language bits ↔
       ∃ witness : Complexity.Word, witness.length ≤ powerBound 3 1 bits.length ∧

@@ -14,19 +14,19 @@ one source to those of the mesh with `N` sources (`relab N (sourceShift 1 w) = s
 Proved here (no hypotheses beyond those displayed):
 
 * `layoutOf_relab`: the layout for `N` sources is the layout for one source with every vertex label
-  and every appended index relabelled by `relab N` (points read through `P1 v = P (relab N v)`,
+  and every appended index relabeled by `relab N` (points read through `P1 v = P (relab N v)`,
   `v < 902`);
 * `selectedHinges_relab`, `propagate_relab`, `capS_relab`, `fieldAt_relab`;
 * `x1Of_eq_core` (`rfl`): `x1Of` split into the flat triangles `triOf`, the field `fieldOf`, the
   values `valueOf`, the hinge test `hingeOf` and the remaining combinatorial conjuncts `x1Core`;
 * **`x1Of_relabel`**: `x1Of P Hh nu O N e = x1Of P1 H1 nu O 1 e` for `N ≥ 1` whenever
   `P1 v = P (relab N v)` and `H1 v = Hh (relab N v)` for all `v < 902`;
-* `x1Of_congr`: `x1Of` reads `P`, `Hh` only off the sources (from HGT's lemmas);
+* `x1Of_congr`: `x1Of` reads `P`, `Hh` only off the sources;
 * **`x1Of_to_one`**: the same as `x1Of_relabel` with the source label `285` excluded;
 * **`x1_eq_local`**: for every valid word `x` with `Con.reference Hc x = some o`, if the fixed
-  vertices carry an input-independent footprint `P0` and heights `H0` in the `0`-source labelling
-  (`(refPoint o (sourceShift N w)).(x,y) = P0 w`, `.z = H0 w` for `w < 901`; this is W's /
-  W3's statement, taken here as a hypothesis), then
+  vertices carry an input-independent footprint `P0` and heights `H0` in the `0`-source labeling
+  (`(refPoint o (sourceShift N w)).(x,y) = P0 w`, `.z = H0 w` for `w < 901`; taken
+  here as a hypothesis), then
   `x1 Hc x e = x1Of (P0 ∘ un1) (H0 ∘ un1) nuC circumC 1 e` for every mask `e`.
 
 So Proposition C reduces to one instance of `x1Of` with one source, whose only input dependence is
@@ -44,7 +44,7 @@ open ConvexUnfolding.SectionH.CountingExterior.ExteriorMesh
 open ConvexUnfolding.SectionH.CountingExterior.ExteriorDecode
 open ConvexUnfolding.SectionI.ExteriorTest.UnionFind
 
-/-! ## 1. The relabelling -/
+/-! ## 1. The relabeling -/
 
 /-- One-source labels to `N`-source labels. -/
 def relab (N v : Nat) : Nat := if v<285 then v else v+N-1
@@ -322,7 +322,7 @@ theorem reflectPart_relab (L : LayoutState) (hL : OrigOK L) (pr : List Nat × (N
   · rw [getD_tmap]
 
 include hN hP in
-/-- **The layout for `N` sources is the relabelled one-source layout.** -/
+/-- **The layout for `N` sources is the relabeled one-source layout.** -/
 theorem layoutOf_relab (e : List Bool) :
     layoutOf P N e=mapL N (layoutOf P1 1 e) ∧ OrigOK (layoutOf P1 1 e) := by
   unfold layoutOf
@@ -431,7 +431,7 @@ theorem lexLe_relab (hN : 1≤N) (a b : Nat × Nat) : lexLe (pmap (relab N) a) (
   rw [h1, h2, h3]
 
 include hN in
-/-- The selected hinges for `N` sources are the relabelled one-source hinges. -/
+/-- The selected hinges for `N` sources are the relabeled one-source hinges. -/
 theorem selectedHinges_relab (e : List Bool) :
     selectedHinges N e (mapL N L)=(selectedHinges 1 e L).map (hmap (relab N)) := by
   unfold selectedHinges
@@ -587,7 +587,7 @@ theorem fieldWith_congr (lp lp' : Nat → Q2) (prop : Nat → List (Option (Rat 
     simp only [Option.map_some]
     rw [h012 i hi3]
 
-/-! ## 7. Relabelling `x1Of` to one source -/
+/-! ## 7. Relabeling `x1Of` to one source -/
 
 section Relabel
 variable (N : Nat) (hN : 1≤N) (P P1 : Nat → Q2) (Hh H1 : Nat → Rat)
@@ -654,7 +654,7 @@ theorem x1Of_relabel : x1Of P Hh nu O N e=x1Of P1 H1 nu O 1 e := by
 
 end Relabel
 
-/-! ## 8. Source-blindness of `x1Of` (from HGT's lemmas) -/
+/-! ## 8. Source-independence of `x1Of` -/
 
 section Congr
 variable (P P' : Nat → Q2) (H H' : Nat → Rat) (N : Nat) (e : List Bool)

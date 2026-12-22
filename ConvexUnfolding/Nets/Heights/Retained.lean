@@ -8,29 +8,29 @@ public import ConvexUnfolding.Nets.Assembly.Trees
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# M3c(b),(c): (N1) holds on every retained hinge of X's propagated field
+# M3c(b),(c): (N1) holds on every retained hinge of the propagated field
 
 Module `ConvexUnfolding.Nets.Heights.Retained`,
 namespace `ConvexUnfolding.SectionI.Ext`.
 
 Proved (no hypotheses beyond those displayed):
 * `forest_erase`: if the union-find run on a pair list succeeds (no cycle), removing one
-  occurrence of a pair disconnects its ends (counting with X's `qf_count`, `minima_congr`);
+  occurrence of a pair disconnects its ends (counting with `qf_count`, `minima_congr`);
 * `PTree`, `propagate_ptree`: every face set by `propagate` is reached from the root by a
   well-founded chain of parent steps, each an (N1) step across a hinge of `sel`;
 * `retained_agree` (generic): if no hinge of `sel` closes a cycle in the others
   (`SelForest sel`), every hinge of `sel` with both faces set carries (N1) in one direction;
-* `sel_forest`: X's `selectedHinges` of a decoded state is a forest (decode test D7 and
-  ASM's `selEdges_all`);
+* `sel_forest`: `selectedHinges` of a decoded state is a forest (decode test D7 and
+  `selEdges_all`);
 * **M3c(b)** `hinge_corners`: on a decoded state, the two labels of every retained hinge are
-  corners, at two different positions, of both of its layout faces (ASM's `pyHinge_decoded`);
+  corners, at two different positions, of both of its layout faces (`pyHinge_decoded`);
 * `corner_dot_ne`: distinct corner positions of a nondegenerate triangle have distinct points;
 * **M3c(c)** `x1_retained_fields`: with the footprint points (`FootprintAt P N`) and on a decoded
   state, for each of X1's three components and every retained hinge `(f, g, (a, b))` whose two
   faces are set, the fields of `f` and `g` agree at both hinge points `lP a`, `lP b`.
   `x1_retained_fields_valid` is the instance for `refP (Con.preliminary x)` of a valid word.
 
-So the field agreement assertion of X's `x1Of` (the `sel.all` line) holds on every decoded state
+So the field agreement assertion of `x1Of` (the `sel.all` line) holds on every decoded state
 for the faces that are set. -/
 
 @[expose] public section
@@ -282,7 +282,7 @@ theorem retained_agree (P : Nat → Q2) (Hh : Nat → Rat) (N : Nat) (L : Layout
     · exact r2
   · exact r1
 
-/-! ## 4. X's retained hinges form a forest on decoded states -/
+/-! ## 4. The retained hinges form a forest on decoded states -/
 
 theorem perm_map_erase {α β : Type} [DecidableEq α] [DecidableEq β] (f : α → β) (l : List α) (a : α) (ha : a∈l) :
     ((l.erase a).map f).Perm ((l.map f).erase (f a)) := by
@@ -314,7 +314,7 @@ theorem selectedHinges_perm (N : Nat) (e : List Bool) (L : LayoutState) :
   rw [List.map_map]
   exact List.Perm.refl _
 
-/-- **X's retained hinges of a decoded state form a forest** (decode test D7). -/
+/-- **The retained hinges of a decoded state form a forest** (decode test D7). -/
 theorem sel_forest (N : Nat) (e : List Bool) (hd : decode N e=true) (L : LayoutState) :
     SelForest (selectedHinges N e L) := by
   intro h0 h0m hr
@@ -466,7 +466,7 @@ theorem x1_retained_fields (P : Nat → Q2) (Hh : Nat → Rat) (N : Nat) (e : Li
       (by rw [c2,d2]; exact hn) (by rw [c2,d2]; exact hne)
     rw [c2,d2] at this; exact ⟨this.1.symm,this.2.symm⟩
 
-/-- **The instance for the preliminary reference of a valid word** (footprint from REF). -/
+/-- **The instance for the preliminary reference of a valid word** (with its proved footprint). -/
 theorem x1_retained_fields_valid (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x=some src)
     (o : SectionD.BinarySourceAssembly.Output) (ho : Con.preliminary x=some o) (Hh : Nat → Rat)
     (e : List Bool) (hd : decode (srcN x) e=true) (i : Nat)

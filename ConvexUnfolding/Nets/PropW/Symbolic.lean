@@ -8,7 +8,7 @@ Released under Apache-2.0.
 
 # Test X1 as one Boolean expression per exterior state
 
-`x1E PE HE nuE OE N e : BEx` is EXT's `Ext.x1Of` (`ConvexUnfolding.Nets.Exterior.CrossAssembly`) with every
+`x1E PE HE nuE OE N e : BEx` is `Ext.x1Of` (`ConvexUnfolding.Nets.Exterior.CrossAssembly`) with every
 rational replaced by an expression `Ex` over an environment: the combinatorial part
 (`lowerParts`, `partRim`, `selectedHinges`, `adjOf`, the stack order of `propagate`, the
 assemblies, the bridges) is computed exactly as in `x1Of`, from `(N, e)`; the rational part
@@ -20,7 +20,7 @@ assemblies, the bridges) is computed exactly as in `x1Of`, from `(N, e)`; the ra
 environment `env`,
 `bev env (x1E PE HE nuE OE N e) = Ext.x1Of (ev2 env ∘ PE) (ev env ∘ HE) (ev env nuE) (ev2 env OE) N e`.
 
-The staging lemmas `reflectPart_staged`, `propStep_staged`, `x1Of_core` restate EXT's
+The staging lemmas `reflectPart_staged`, `propStep_staged`, `x1Of_core` restate the
 definitions with named pieces and are proved by `rfl`.
 -/
 

@@ -20,7 +20,7 @@ Module `ConvexUnfolding.Nets.TheoremT.Row1`, namespace `ConvexUnfolding.SectionI
   (`LF = bitLength (1799 + 2N)`), from `5·(2k) ≥ 4·(determinant row) + (guard row)`, `db ≥ 917 + LN + LT + cb`,
   `Cp ≤ Cv` and `LF ≤ LN + 12`. (`A ≥ 0` is all that is used of the determinant row's `A`.)
 * **`corT_con_body5`**: `corT_con_body4` with `hK1`, `hrow1` discharged. All numerical schedule conditions of
-  Corollary T for CON's body are now proved; the remaining hypotheses are reference-level and combinatorial.
+  Corollary T for the constructed body are proved; its hypotheses are reference-level and combinatorial.
 
 -/
 
@@ -190,7 +190,7 @@ theorem row1_sched (H : Interface.W → Nat) (x : Interface.W) (o : SectionD.Bin
 
 /-! ## Corollary T with every numerical condition discharged -/
 
-/-- **Corollary T for CON's body; all schedule rows discharged.** `corT_con_body4` with `hK1` and `hrow1`
+/-- **Corollary T for the constructed body; all schedule rows discharged.** `corT_con_body4` with `hK1` and `hrow1`
 proved (`row1_K`, `row1_sched`). -/
 theorem corT_con_body5 (H : Interface.W → Nat) (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o)

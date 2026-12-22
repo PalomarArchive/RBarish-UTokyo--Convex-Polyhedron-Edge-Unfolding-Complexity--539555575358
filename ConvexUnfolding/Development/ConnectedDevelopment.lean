@@ -23,13 +23,13 @@ open Lean.Grind Std TriangleSemantics RationalTriangleTransfer PlaneRigidity
 
 attribute [local instance] Semiring.natCast Ring.intCast
 
-/-- Cyclic relabelling of a planar triangle. -/
+/-- Cyclic relabeling of a planar triangle. -/
 def rotate {K : Type u} (q : Triangle K) : Triangle K := ⟨q.b,q.c,q.a⟩
 
-/-- The same cyclic relabelling of the spatial input triangle. -/
+/-- The same cyclic relabeling of the spatial input triangle. -/
 def rotateSpatial (q : SpatialTriangle) : SpatialTriangle := ⟨q.b,q.c,q.a⟩
 
-/-- Cyclic relabelling preserves the actual oriented spatial area vector. -/
+/-- Cyclic relabeling preserves the actual oriented spatial area vector. -/
 theorem rotate_area (q : SpatialTriangle) (d : Rat) (h : AreaCertificate q d) :
     AreaCertificate (rotateSpatial q) d := by
   refine ⟨h.1,?_⟩
@@ -56,7 +56,7 @@ theorem spatial_squared_distance_symm (p q : RationalArea.Q3) :
   grind
 
 omit [LE K] [LT K] [LawfulOrderLT K] [IsLinearOrder K] [OrderedRing K] in
-/-- Cyclic relabelling preserves the three physical side-length equations. -/
+/-- Cyclic relabeling preserves the three physical side-length equations. -/
 theorem rotate_develops (q : Triangle K) (s : SpatialTriangle) (h : Develops q s) :
     Develops (rotate q) (rotateSpatial s) := by
   obtain ⟨hab,hac,hbc⟩ := h

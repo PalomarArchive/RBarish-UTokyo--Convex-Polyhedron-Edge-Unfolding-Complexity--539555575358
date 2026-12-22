@@ -7,7 +7,7 @@ public import ConvexUnfolding.Nets.PropW.FieldRun
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The actual first source height satisfies the W4 curvature window
+# The actual first source height satisfies the curvature window
 
 The initial dyadic square root is used literally. Its one-sided rounding
 loss and the compression loss give the inherited WWindow, uniformly in the
@@ -24,7 +24,7 @@ open SourceTargets SourceTargetBounds SourcePlacement SourcePlacementInputs
 
 theorem source_nu_eq : SourcePlacementInputs.nu=ReliefSelection.nu := rfl
 
-/-- The fixed W4 source coefficient is the literal first birth factor. -/
+/-- The fixed source coefficient is the literal first birth factor. -/
 theorem source_factor_eq : PropW.Rows.csC=factor rootY centerY := by decide +kernel
 
 theorem source_factor_pos : 0<PropW.Rows.csC := by
@@ -76,7 +76,7 @@ theorem compression_to_window (T L : Nat) (hT : 0<T) :
   rw [he] at hm
   exact hm
 
-/-- The requested W4 source-height premise is a conclusion of the literal
+/-- The source-height premise is a conclusion of the literal
 source constructor on every nonempty balanced input. -/
 theorem firstHeight_window (T L : Nat) (weights : List Nat) (hN : 0<weights.length)
     (hT : 0<T) (hs : weights.sum=3*T) :

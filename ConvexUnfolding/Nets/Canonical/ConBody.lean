@@ -8,23 +8,22 @@ public import ConvexUnfolding.Input.HullFacetUniqueness
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# `hCheck` for the frozen constructor body `Con.bodyData H`
+# `hCheck` for the constructor body `Con.bodyData H`
 
 Proved here:
 
-* `facesRealise_of_perm`: a duplicate-free facet list that is a permutation of the sorted
-  triples `(fullFaces N).map Con.sortLabel` satisfies `FacesRealise`;
-* `spliceLabels_perm`: the face list `SourceReferenceSplice.fullLabels N` (CON's
-  `facetLabels o`) is a permutation of the face list `ExteriorMesh.fullFaces N`;
+* `facesRealize_of_perm`: a duplicate-free facet list that is a permutation of the sorted
+  triples `(fullFaces N).map Con.sortLabel` satisfies `FacesRealize`;
+* `spliceLabels_perm`: the face list `SourceReferenceSplice.fullLabels N`
+  (`facetLabels o`) is a permutation of the face list `ExteriorMesh.fullFaces N`;
 * `faceLabels_bodyData_perm`: on a valid word, the facet labels of `Con.bodyData H x` are a
   permutation of `(fullFaces (srcN x)).map Con.sortLabel` (from `Con.physicalBody_spec`);
 * **`check_spec_con`**: for every `H`, `TheoremVSpec (Con.bodyData H)` implies
   `Interface.CheckSpec (fun x => meshOf (Con.bodyData H x)) (geoCon H)`, where
   `geoCon H := geoData (Con.bodyData H)`. No other hypothesis.
 
-With `H := Ext.coeffHeight` and VAL's
-`theoremV Ext.coeffHeight Ext.coeffHeight_pos`, this is the interface's `CanB.check_spec`
-for `CanB.geo := geoCon Ext.coeffHeight`.
+With `H := Ext.coeffHeight` and `theoremV Ext.coeffHeight Ext.coeffHeight_pos`, this is the
+interface's `CanB.check_spec` for `CanB.geo := geoCon Ext.coeffHeight`.
 
 -/
 
@@ -37,7 +36,7 @@ open ConvexUnfolding.SectionG.ReachTools ConvexUnfolding.SectionG.SourcePatchLab
 open ConvexUnfolding.SectionH.CountingExterior
 open ConvexUnfolding.SectionH.CountingExterior.ExteriorMesh
 
-/-- `geo` for the frozen constructor at coefficient height `H`. The interface's `CanB.geo` is
+/-- `geo` for the constructor at coefficient height `H`. The interface's `CanB.geo` is
 `geoCon Ext.coeffHeight`. -/
 def geoCon (H : W → Nat) : W → W → Bool := geoData (Con.bodyData H)
 
@@ -63,8 +62,8 @@ theorem idxOf_getD {α : Type} [BEq α] [LawfulBEq α] (l : List α) (hn : l.Nod
   rw [getD_lt _ h]; exact List.Nodup.idxOf_getElem hn i h
 
 /-- **A duplicate-free permutation of the sorted faces is a face renumbering.** -/
-theorem facesRealise_of_perm (fs : List BinaryTarget.FacetLabel) (N : Nat) (hn : fs.Nodup)
-    (hp : fs.Perm ((fullFaces N).map Con.sortLabel)) : FacesRealise fs N := by
+theorem facesRealize_of_perm (fs : List BinaryTarget.FacetLabel) (N : Nat) (hn : fs.Nodup)
+    (hp : fs.Perm ((fullFaces N).map Con.sortLabel)) : FacesRealize fs N := by
   have hl : fs.length=2*N+1798 := by rw [hp.length_eq, List.length_map, fullFaces_length]
   have hl2 : ((fullFaces N).map Con.sortLabel).length=2*N+1798 := by
     rw [List.length_map, fullFaces_length]
@@ -143,7 +142,7 @@ theorem faceLabels_bodyData_perm (H : W → Nat) (x : W) (src : BinarySource.Sou
 
 /-! ### 3. `hCheck` for the constructor body -/
 
-/-- **`hCheck` for the frozen constructor body at any coefficient height `H`**, from Theorem V. -/
+/-- **`hCheck` for the constructor body at any coefficient height `H`**, from Theorem V. -/
 theorem check_spec_con (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H)) :
     CheckSpec (fun x => meshOf (Con.bodyData H x)) (geoCon H) := by
   refine check_spec_faces (Con.bodyData H) hV ?_
@@ -153,7 +152,7 @@ theorem check_spec_con (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H)) :
   | none => rw [hmd] at hs; simp at hs
   | some msh =>
     obtain ⟨hhull,_,_,_⟩ := HullEdgeIncidence.meshFromData_decomposition _ msh hmd
-    exact facesRealise_of_perm _ _ (HullFacetUniqueness.hullFacets_nodup _ _ hhull)
+    exact facesRealize_of_perm _ _ (HullFacetUniqueness.hullFacets_nodup _ _ hhull)
       (faceLabels_bodyData_perm H x src hx)
 
 end ConvexUnfolding.SectionI.CanB

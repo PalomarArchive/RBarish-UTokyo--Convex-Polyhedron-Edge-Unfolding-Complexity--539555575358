@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.Fibers.ScoreBase
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The score at a root: `q(X_c) < −ν/(64T)` (AMB Lemma 4.4) from the Lean reference
+# The score at a root: `q(X_c) < −ν/(64T)` (Lemma 4.4) from the Lean reference
 
 Proved, for every input, every compression `L` and every `H`:
 
@@ -21,9 +21,9 @@ Proved, for every input, every compression `L` and every `H`:
 * `hqx_root2` (root `X_2`): the same with one source `285 + i₀ ∈ S` (any owner) and `τ_2 = 0`.
 
 So the hypothesis `hqx` of `RM.root_reject_mask` (with `μ = ν/(64T)`) is reduced to: the curvature
-identifications at sources (`SSrc.kap_source`: TT's first-order field on the source stars) and at
+identifications at sources (`SSrc.kap_source`: the first-order field on the source stars) and at
 `C_c` (`SBase.base_curv`: the stellar gradient form), the source positions in the layout, owned
-sources being descendants (`hown`), and the helper signs `κ_z ≥ 0` (`hhelp`; item 3, open).
+sources being descendants (`hown`), and the helper signs `κ_z ≥ 0` (`hhelp`).
 -/
 
 @[expose] public section
@@ -76,7 +76,7 @@ theorem base_lt (c : Nat) (hc : c = 0 ∨ c = 1 ∨ c = 2) : L43.baseOf c < 285 
   unfold L43.baseOf SS.srcB
   rcases hb with h | h | h <;> rw [h] <;> simp
 
-/-- **`q(X_c) < −ν/(64T)` for `c ∈ {0, 1}`** (AMB Lemma 4.4 for the Lean reference). -/
+/-- **`q(X_c) < −ν/(64T)` for `c ∈ {0, 1}`** (Lemma 4.4 for the Lean reference). -/
 theorem hqx_root01 (H : W → Nat) (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x = some src)
     (o : ConvexUnfolding.SectionD.BinarySourceAssembly.Output) (href : Con.reference H x = some o)
     (env : List Node) (hrun : run [] MacroCircuitData.program = some env) (T L : Nat) (weights : List Nat)

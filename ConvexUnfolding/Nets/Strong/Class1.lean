@@ -6,19 +6,19 @@ public import ConvexUnfolding.Nets.Strong.NGForward
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Class-1 pairs of the forward mask from NG (prose Lemma 3.2 "if", view level)
+# Class-1 pairs of the forward mask from NG (Lemma 3.2 "if", view level)
 
 Module `ConvexUnfolding.Nets.Strong.Class1`,
 namespace `ConvexUnfolding.SectionI.Strong.Class1`.
 
-The design notes Lemma 3.2 ("if", for the non-glued and glued class-1 pairs together): if an
+Lemma 3.2 of the design notes ("if", for the non-glued and glued class-1 pairs together): if an
 assembly view passes NG, every pair of faces of that assembly meets, in the development of the
 full mask, only inside its glued part. This direction needs neither Lemma 1.12 nor any polytope
 hypothesis: view gluing is contained in full gluing (`full_of_view_identified`).
 
 Proved:
 
-* `full_of_view_identified`: identification in EXT's view (mask `isRetA R`) implies identification
+* `full_of_view_identified`: identification in the view (mask `isRetA R`) implies identification
   in the full mesh under `M`, when `ViewMatches m M A R`;
 * `view_glue_le`: the view's union-find glue mask is below the full one;
 * `restrict_dev`: the restriction `i ↦ q (A.getD i 0)` of a full development is a development of
@@ -127,7 +127,7 @@ theorem restrict_dev (m : Mesh) (M : List Bool) (A : List Nat) (R : List (Nat ×
     intro he
     exact hij (List.Nodup.eq_of_getElem_eq hnd hi hj he)
 
-/-- **Class-1 contact from NG** (prose Lemma 3.2 "if"): every full development meets the
+/-- **Class-1 contact from NG** (Lemma 3.2 "if"): every full development meets the
 glued-part condition on the pairs of faces of an assembly whose view passes NG. -/
 theorem class1_contact (m : Mesh) (M : List Bool) (A : List Nat) (R : List (Nat × Nat))
     (hw : MaskAdapter.check m M=true)

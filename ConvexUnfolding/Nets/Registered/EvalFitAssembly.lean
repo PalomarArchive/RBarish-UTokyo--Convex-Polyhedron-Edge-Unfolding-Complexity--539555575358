@@ -7,27 +7,27 @@ public import ConvexUnfolding.Nets.Heights.RegBitsAll
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# `EvalFitG`, `EvalFitC` and REG2's `AnnFit` from register coverage and register bounds
+# `EvalFitG`, `EvalFitC` and `AnnFit` from register coverage and register bounds
 
 Module `ConvexUnfolding.Nets.Registered.EvalFitAssembly`.
 
-Definitions (statement requests of the design notes §4, in their exact shapes):
-* `MacroRegFactsC U c` / **`MacroRegFacts := ∃ U c, MacroRegFactsC U c`** — the requested
+Definitions:
+* `MacroRegFactsC U c` / **`MacroRegFacts := ∃ U c, MacroRegFactsC U c`** — the statement of
   `macro_reg_facts` (constant bound on every register of the macro prefix);
-* `AnnFitStatementC U cJ dJ` / **`AnnFitStatement`** — the `FixedRegFacts` form of CON2
+* `AnnFitStatementC U cJ dJ` / **`AnnFitStatement`** — the `FixedRegFacts` form
   (`ConvexUnfolding.Nets.Body.RegFinal`) for every facet of `reference H x` (fixed part and source fan);
   `SourceRegFactsC` is its source half (the `RegBitsSource`-style quantifiers), and
-  `annFitStatement_of_source` assembles `AnnFitStatement` from CON2's proved `fixed_reg_facts`
+  `annFitStatement_of_source` assembles `AnnFitStatement` from the proved `fixed_reg_facts`
   and `SourceRegFactsC`;
-* `RegBitsC c d`: the body of CON's `RegBitsStatement` at fixed constants (SB's
-  `regBits_statement_explicit` proves it for explicit constants, `regBitsC_explicit`);
+* `RegBitsC c d`: the body of `RegBitsStatement` at fixed constants
+  (`regBits_statement_explicit` proves it for explicit constants, `regBitsC_explicit`);
 * `RegCover o nodes`: every register is a subterm of a register of the macro environment, or a
   subterm of a circuit of `Con.facetExprs g` for some `g ∈ o.facets`; `RegCoverAll constructW H`:
   this holds for the nodes of every `CircuitsRep` of `constructW (pairWords x 1^(H x))`;
-* `EvalFitA constructW budE H`: `NodesFit0` and REG2's `AnnFit` for those nodes.
+* `EvalFitA constructW budE H`: `NodesFit0` and `AnnFit` for those nodes.
 
 Proved (no hypotheses beyond those displayed):
-* `macro_closed`: every subterm of a macro register is a macro register (CON's `run_allSub`);
+* `macro_closed`: every subterm of a macro register is a macro register (`run_allSub`);
 * **`evalFitG_of`**: `MacroRegFactsC UM cM → RegBitsC c1 d1 → KBoundG (quadW cB dB) H →
   RegCoverAll constructW H → (budget inequality) → EvalFitG constructW budE H`;
 * **`evalFitA_of`**: `MacroRegFactsC UM cM → AnnFitStatementC UJ cJ dJ → RegCoverAll constructW H →
@@ -48,19 +48,19 @@ open ConvexUnfolding.SectionC.PairedHistory (Cell)
 open ConvexUnfolding.RationalHeight
 open ConvexUnfolding.SectionI.Interface (W srcN srcT)
 
-/-! ## Requested statements (exact shapes) -/
+/-! ## Statements of the register facts -/
 
-/-- Body of the requested `macro_reg_facts` at fixed constants. -/
+/-- Body of `MacroRegFacts` at fixed constants. -/
 def MacroRegFactsC (U c : Nat) : Prop :=
   ∀ env, SectionC.CircuitProgram.run [] SectionC.MacroCircuitData.program=some env →
     ∀ (i : Nat) (n : Node), env[i]?=some n → Con.UB n.annotation U ∧ Con.ratBits n.annotation.jet.value≤c ∧
       Con.ratBits n.annotation.jet.slope≤c ∧
       ∀ (u : Rat) (Wd : Nat), Height Wd u → Con.ratBits (SectionC.PointwiseEvaluation.value u n.expression)≤c*(Wd+1)
 
-/-- **The requested `macro_reg_facts`**. -/
+/-- **The statement of `macro_reg_facts`**. -/
 def MacroRegFacts : Prop := ∃ U c : Nat, MacroRegFactsC U c
 
-/-- The per-subexpression predicate of CON2's `FixedRegFacts`. -/
+/-- The per-subexpression predicate of `FixedRegFacts`. -/
 def RegFactsAt (U cJ dJ n : Nat) (e' : Expr) : Prop :=
   (∃ a, annotate e'=some a ∧ Con.UB a U ∧ Con.ratBits a.jet.value≤cJ*n^2+dJ ∧ Con.ratBits a.jet.slope≤cJ*n^2+dJ) ∧
     Con.ratBits (SectionC.PointwiseEvaluation.value 0 e')≤cJ*n^2+dJ
@@ -73,7 +73,7 @@ def AnnFitStatementC (U cJ dJ : Nat) : Prop :=
           Con.ratBits a.jet.value≤cJ*(x.length+H x)^2+dJ ∧ Con.ratBits a.jet.slope≤cJ*(x.length+H x)^2+dJ) ∧
         Con.ratBits (SectionC.PointwiseEvaluation.value 0 e')≤cJ*(x.length+H x)^2+dJ) e
 
-/-- **The requested annotation/jet analogue over `o.facets`** (`AnnFitStatement`). -/
+/-- **The annotation/jet analog over `o.facets`** (`AnnFitStatement`). -/
 def AnnFitStatement : Prop := ∃ U cJ dJ : Nat, AnnFitStatementC U cJ dJ
 
 /-- The source half (quantifiers of `Con.RegBitsSource`). -/
@@ -107,7 +107,7 @@ theorem regFacts_mono {U U' cJ cJ' dJ dJ' n : Nat} (hU : U≤U') (hc : cJ≤cJ')
   exact ⟨⟨a,ha,⟨m _ u1,m _ u2,m _ u3,Nat.le_trans u4 hU⟩,Nat.le_trans h1 hm,Nat.le_trans h2 hm⟩,
     Nat.le_trans h3 hm⟩
 
-/-- `AnnFitStatement` from CON2's proved fixed part and the source half. -/
+/-- `AnnFitStatement` from the proved fixed part and the source half. -/
 theorem annFitStatement_of_source (U cJ dJ : Nat) (hs : SourceRegFactsC U cJ dJ) :
     AnnFitStatementC (SectionI.Con.linVal SectionI.Con.tPhys.lin (SectionI.Con.Useq2 SectionI.Con.U0C
         (SectionI.Con.fixedR SectionI.Con.Xd0C SectionI.Con.XbC) 887) 0+
@@ -129,7 +129,7 @@ def RegBitsC (c d : Nat) : Prop :=
     ∀ k : Nat, ∀ g, g∈o.facets → ∀ e, e∈Con.facetExprs g →
       Con.RegBound (c*(k+(x.length+H x)^2)+d) (Con.squeezeOf k*Con.squeezeOf k) e
 
-/-- SB's explicit `RegBitsStatement`. -/
+/-- The explicit `RegBitsStatement`. -/
 theorem regBitsC_explicit : RegBitsC
     ((45*Con.pB 887*(2*(7541324813229314871+1)+432)+2159394272))
     ((45*(Con.pB 887*(3251660959858021359002+109706)+Con.qB 887)+54)+30950745) :=
@@ -149,7 +149,7 @@ def RegCoverAll (constructW : W → W) (H : W → Nat) : Prop :=
   ∀ x src, BinarySource.parse x=some src → ∀ o, Con.reference H x=some o → ∀ nodes : List Node,
     CircuitsRep (constructW (pairWords x (List.replicate (H x) true))) nodes o.facets → RegCover o nodes
 
-/-- The size obligation for REG2's `certW`/`cpcvW` (`NodesFit0` and `AnnFit`). -/
+/-- The size condition for `certW`/`cpcvW` (`NodesFit0` and `AnnFit`). -/
 def EvalFitA (constructW budE : W → W) (H : W → Nat) : Prop :=
   ∀ x src, BinarySource.parse x=some src → ∀ o, Con.reference H x=some o → ∀ nodes : List Node,
     CircuitsRep (constructW (pairWords x (List.replicate (H x) true))) nodes o.facets →

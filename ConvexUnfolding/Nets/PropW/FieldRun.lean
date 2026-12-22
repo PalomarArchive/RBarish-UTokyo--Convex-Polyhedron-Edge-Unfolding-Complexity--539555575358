@@ -11,9 +11,9 @@ Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.PropW.FieldRun`, namespace `ConvexUnfolding.SectionI.PropW.Rows`.
 
-Definitions (on the flat layout of W's `ConvexUnfolding.Nets.PropW.FlatData`, integer coordinates `pt`; rows are invariant under
+Definitions (on the flat layout of `ConvexUnfolding.Nets.PropW.FlatData`, integer coordinates `pt`; rows are invariant under
 the scaling `p ↦ p/den`):
-* `fieldRun fc zf steps U`: W3's local recurrence `U(c) = U(a) + z₁ (b − a) + z (U(b) − U(a))` along a list of
+* `fieldRun fc zf steps U`: the local recurrence `U(c) = U(a) + z₁ (b − a) + z (U(b) − U(a))` along a list of
   tree steps, with `z = footRatio` of the layout triangle (signed determinant) and `z₁ = zf step`;
   the root step (`g = f`) has `U = 0` at its two hinge corners;
 * `zOf fc H`: `z₁ = firstRatio` of the step for vertex heights `H`; `hgt θ`: the heights `(c + θ_p d)/dh` of
@@ -27,7 +27,9 @@ Proved:
   is `U_C + Σ_p (θ_p U_{L,p} + θ_p² U_{Q,p})`, and `row_split` for the rows;
 * the kernel checker `slotOK` and its soundness `slotOK_sound` (pure rows, eta rows, virtual rows).
 
-Nothing here is evaluated on data; the kernel checks are in `ConvexUnfolding.Nets.PropW.SlotsB`, `ConvexUnfolding.Nets.PropW.SlotsA*`.
+Nothing here is evaluated on data; the kernel checks for assembly B
+are in `ConvexUnfolding.Nets.PropW.SlotsB`, and those for assembly A are collected in
+`ConvexUnfolding.Nets.Canonical.WTableMargins`.
 -/
 
 @[expose] public section
@@ -61,7 +63,7 @@ def sKc (s : Step) : Nat := 3-sKa s-sKb s
 
 def cornerId (t : Tri3) (k : Nat) : Nat := if k = 0 then t.1 else if k = 1 then t.2.1 else t.2.2
 
-/-- Faces of assembly A and B (W's tables). -/
+/-- Faces of assembly A and B. -/
 def fcA (g : Nat) : Tri3 := FlatSep.faceA' g
 def fcB (g : Nat) : Tri3 := lk (0,0,0) FlatData.faceB g
 
@@ -450,7 +452,7 @@ theorem vrow_lower (fc : Nat → Tri3) (ss : List Step) (hss : stepsOK fc ss = t
   simp only [vrC_add, vrC_smul]
   exact comb_lower θ (fun σ => vrC (slotF fc ss σ) v) L hS
 
-/-- The lower bounds as a W3 row polynomial (`kw = c_s·L₁₀`, `W = h_a²/c_s`). -/
+/-- The lower bounds as a row polynomial (`kw = c_s·L₁₀`, `W = h_a²/c_s`). -/
 def loPoly (L : Nat → Rat) : RowPoly := ⟨L 0, L 6, L 7, L 8, L 9, csC*L 10⟩
 
 theorem loPoly_eval (L θ : Nat → Rat) (hcs : csC ≠ 0) :

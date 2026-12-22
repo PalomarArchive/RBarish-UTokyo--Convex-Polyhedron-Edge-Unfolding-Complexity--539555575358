@@ -7,13 +7,13 @@ public import ConvexUnfolding.Nets.Fibers.HSchedule
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# `Γ < μ_*`: TT's Corollary T (ii) threshold lies below AMB's `μ_*`
+# `Γ < μ_*`: the Corollary T (ii) threshold lies below `μ_*`
 
-AMB hypothesis T (the design notes §1.6) uses
+Hypothesis T uses
 `μ_* = min(2^(-J-2), 2^(-863-L)/(N T²), 2^-1837/T²)` as the type-(r) threshold of Definition 7.1;
-TT's Corollary T (ii) (`corT_con_body`, `corT_con_body2`) has `Γ = GammaFHT γ N T = 1/(2^γ N T²)`
+Corollary T (ii) (`corT_con_body`, `corT_con_body2`) has `Γ = GammaFHT γ N T = 1/(2^γ N T²)`
 with `γ = gammaExponent p`. For the schedule inputs (`marginLossBits = 2`, as `Interface`'s
-`withDefaults` gives) FIB's `HSchedule.gamma_lines` give `J+2 < γ`, `864+L < γ`, `1838 < γ`.
+`withDefaults` gives) `HSchedule.gamma_lines` give `J+2 < γ`, `864+L < γ`, `1838 < γ`.
 
 Proved (only `propext`, `Classical.choice`, `Quot.sound`):
 * `one_div_lt`: `0 < x < y → 1/y < 1/x` (core `Rat` lacks it);
@@ -23,7 +23,7 @@ Proved (only `propext`, `Classical.choice`, `Quot.sound`):
 * `gamma_lt_muStar_sched`: the same for `g = gammaExponent p`, `J = rowGapExponent p.H`,
   `L = compressionBits p.H`, every schedule input with `p.marginLossBits = 2`, every `N, T ≥ 1`.
 
-So the hypothesis `Γ < dr x` of `FwdA.TFwdSpec` holds with `dr x = μ_*` for TT's `Γ`. -/
+So the hypothesis `Γ < dr x` of `FwdA.TFwdSpec` holds with `dr x = μ_*` for this `Γ`. -/
 
 @[expose] public section
 namespace ConvexUnfolding.SectionI.Fib.FwdN
@@ -51,7 +51,7 @@ theorem power_lt (a b : Nat) (h : a < b) : power a < power b := by
   have := power_pos a
   grind
 
-/-- AMB's `μ_* = min(2^(-J-2), 2^(-863-L)/(N T²), 2^-1837/T²)`. -/
+/-- `μ_* = min(2^(-J-2), 2^(-863-L)/(N T²), 2^-1837/T²)`. -/
 def muStar (J L N T : Nat) : Rat :=
   min (1/power (J+2)) (min (1/(power (863+L)*((N:Rat)*((T:Rat)*(T:Rat))))) (1/(power 1837*((T:Rat)*(T:Rat)))))
 
@@ -87,7 +87,7 @@ theorem gamma_lt_muStar (g J L N T : Nat) (h1 : J+2 < g) (h2 : 863+L < g) (h3 : 
     grind
   grind
 
-/-- **`Γ < μ_*` for the schedule**: TT's Corollary T (ii) threshold is below AMB's type-(r)
+/-- **`Γ < μ_*` for the schedule**: the Corollary T (ii) threshold is below the type-(r)
 threshold, for every schedule input with `marginLossBits = 2` and every `N, T ≥ 1`. -/
 theorem gamma_lt_muStar_sched (p : Inputs) (hm : p.marginLossBits = 2) (N T : Nat) (hN : 0 < N) (hT : 0 < T) :
     GammaFHT (gammaExponent p) N T < muStar (rowGapExponent p.H) (compressionBits p.H) N T := by

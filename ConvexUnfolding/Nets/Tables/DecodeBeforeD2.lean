@@ -7,8 +7,8 @@ Released under Apache-2.0.
 
 # Decoding before the active-baseline rejection
 
-AMB4.2 establishes D1,D3--D7 before H2a/AMB4.4 and the D2 baseline rejection.
-This additive predicate exposes exactly those checks; it is not an assumed
+Lemma 4.2 establishes D1,D3--D7 before H2a, Lemma 4.4 and the D2 baseline rejection.
+This predicate exposes exactly those checks; it is not an assumed
 correctness field of the constructor and no actual-mask claim is made here.
 -/
 
@@ -43,7 +43,7 @@ def DecodeBeforeD2 (N : Nat) (e : List Bool) : Prop :=
   treeParts 1797 allV (selEdges N e allV)=some 3 ∧
   e.count true=1797
 
-/-- The old decoder is exactly the preceding checks together with D2. -/
+/-- The full decoder is exactly the preceding checks together with D2. -/
 theorem decode_iff_beforeD2 (N : Nat) (e : List Bool) :
     decode N e=true ↔ DecodeBeforeD2 N e ∧
       baselineRows.all (fun b => !(b.1==0 || b.1==1) ||
@@ -190,7 +190,7 @@ theorem decodedForest_beforeD2 (N : Nat) (hN : 1≤N) (e : List Bool)
       (hinA _ (hpoA 0 (by decide))) (hinA _ (hpoA 1 (by decide))) (hinA _ (hpoA 2 (by decide)))
       (hdist 0 1 (by decide) (by decide) (by decide)) (hdist 0 2 (by decide) (by decide) (by decide))
       (hdist 1 2 (by decide) (by decide) (by decide)) _ (hinA q hq)
-  -- the component labelling
+  -- the component labeling
   let cl : Nat → Nat := fun q =>
     if labAt la q=labAt la (poFace N 0) then 0 else if labAt la q=labAt la (poFace N 1) then 1 else 2
   have hcl : ∀ q, q<1797 → cl q<3 ∧ labAt la q=labAt la (poFace N (cl q)) := by

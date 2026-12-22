@@ -6,12 +6,12 @@ public import ConvexUnfolding.Nets.Registered.Vertex
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Primed REG2 specifications
+# Primed specifications
 
 Module `ConvexUnfolding.Nets.Registered.Specs`, namespace `ConvexUnfolding.SectionI.Reg2`.
 
-Definitions (data-free `Prop`s; the replacements of `Reg.VertexWSpec`, `Reg.CpCvWSpec`,
-`Reg.CertWSpec` of the design notes §3, see the design notes):
+Definitions (data-free `Prop`s; bounded variants of `Reg.VertexWSpec`, `Reg.CpCvWSpec`,
+`Reg.CertWSpec`):
 
 * `VertexWSpec'`: `Reg.VertexWSpec` plus `value nw ≤ nw.length + 901`;
 * `NodesFit0 B nodes := Reg.NodesFit B nodes 0` (every register value at `u = 0` has canonical

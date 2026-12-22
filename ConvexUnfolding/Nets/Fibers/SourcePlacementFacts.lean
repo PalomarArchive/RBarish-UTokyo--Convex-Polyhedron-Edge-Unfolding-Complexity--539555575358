@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.Fibers.SourceLoads
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Source placement inputs of AMB Lemma 4.8 (H2'(b)) for the Lean reference
+# Source placement inputs of Lemma 4.8 (H2'(b)) for the Lean reference
 
 The Lean source compiler places source `i` at ordinate
 `literalSourceY N T L i = O_y + ε(i/N)(0 − O_y)`, `ε = epsilon T L = 1/(10^6 T 2^L)`,
@@ -110,7 +110,7 @@ theorem spacing_gt (N T L i : Nat) (hN : 0 < N) (hT : 0 < T) :
   have := Rat.mul_lt_mul_of_pos_right centerY_gt hz
   grind
 
-/-- **AMB Lemma 4.8's product bound for the Lean placement, every `L`.** For consecutive sources
+/-- **Lemma 4.8's product bound for the Lean placement, every `L`.** For consecutive sources
 `U = A_i`, `L = A_{i+1}` (`i + 1 ≤ N`) and any curvature `κ > ν/(2T)` (the inherited
 `halfMass` bound of the actual scanned curvatures): `κ · y_U · (y_U − y_L) > 2^-863 (w/ν) z`
 with `w = ν/T`, `z = 1/(2^L N T)`, i.e. `> 2^(-863-L)/(N T²)`. -/

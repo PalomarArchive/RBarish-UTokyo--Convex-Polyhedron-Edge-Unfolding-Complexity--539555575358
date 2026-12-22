@@ -15,10 +15,10 @@ Helpers in
 `ConvexUnfolding.SectionI.X1W`; interface names in `ConvexUnfolding.SectionI.Ext`.
 
 Pipeline on `pairWords x e`:
-1. `a = pairWords x 1^(coeffHeight x)` (HGT's `heightUW`), `cw = constructW a` (REG, parameter);
-2. register values at `u = 0`: REG4's budgeted SSA evaluator `regsW` with squeeze word `0` and
+1. `a = pairWords x 1^(coeffHeight x)` (`heightUW`), `cw = constructW a` (parameter);
+2. register values at `u = 0`: the budgeted SSA evaluator `regsW` with squeeze word `0` and
    budget word `budE a` (parameter);
-3. vertex register triples `vertW (pairWords nPad cw)` (REG2's `VertexWSpec'`, parameter;
+3. vertex register triples `vertW (pairWords nPad cw)` (`VertexWSpec'`, parameter;
    `nPad` = binary `N` padded with `12·|x|` zeros);
 4. the environment: for each local label `v < 901` the three coordinates of the vertex with label
    `sh N v` (`2703` rational words);
@@ -31,9 +31,9 @@ Pipeline on `pairWords x e`:
 * `Ext.x1WOf_meaning`: under `Reg.ConstructSpec constructW Ext.coeffHeight`,
   `Reg.VertexWSpec' vertW` and the size-fit condition `X1RefFit constructW budE` (every register
   value at `u = 0` of the actual circuit word has `ratSize ≤ |budE a|`; it is the first half of
-  REG's `EvalFitC`), for every valid `x` and every `e`:
+  `EvalFitC`), for every valid `x` and every `e`:
   `(x1WOf constructW vertW budE (pairWords x e)).headD false = Ext.x1 Ext.coeffHeight x e`.
-* `Ext.extWOf_x1_meaning`: EXT's `extWOf_asm_meaning` with this `x1W` (h1 needed on valid words only).
+* `Ext.extWOf_x1_meaning`: `extWOf_asm_meaning` with this `x1W` (h1 needed on valid words only).
 
 Nothing about the geometric meaning of X1 is claimed. The program follows expression trees without
 sharing; its polynomial bound has astronomically large constants (see `ConvexUnfolding.Nets.PropW.Expr`).
@@ -255,7 +255,7 @@ theorem readFaces_findSome_none (st : SectionC.KeyedInterpreter.State) (v : Nat)
 def coordR (k : Nat) (p : ConvexUnfolding.RationalArea.Q3) : Rat :=
   if k=0 then p.x else if k=1 then p.y else p.z
 
-/-- The size-fit condition of the `u = 0` evaluation (first half of REG's `EvalFitC`). -/
+/-- The size-fit condition of the `u = 0` evaluation (first half of `EvalFitC`). -/
 def X1RefFit (constructW budE : W → W) : Prop :=
   ∀ x src, BinarySource.parse x=some src → ∀ o, Con.reference coeffHeight x=some o → ∀ nodes : List Node,
     Reg.CircuitsRep (constructW (pairWords x (List.replicate (coeffHeight x) true))) nodes o.facets →
@@ -420,7 +420,7 @@ namespace ConvexUnfolding.SectionI.Ext
 open Complexity
 open ConvexUnfolding.SectionI.Interface (W srcN srcN_of_parse)
 
-/-- **Registered X1** (interface `x1W`), parametric in REG's `constructW`, REG2's `vertW` and the
+/-- **Registered X1** (interface `x1W`), parametric in `constructW`, `vertW` and the
 budget program `budE` of the `u = 0` evaluation. -/
 def x1WOf (constructW vertW budE : W → W) : W → W := X1W.x1WOf constructW vertW budE
 
@@ -435,7 +435,7 @@ theorem x1WOf_meaning (constructW vertW budE : W → W) (hc : Reg.ConstructSpec 
       (x1WOf constructW vertW budE (pairWords x e)).headD false=x1 coeffHeight x e :=
   fun x src hx e => X1W.x1WOf_meaning' constructW vertW budE hc hv hf x src hx e
 
-/-- EXT's `extWOf_meaning` with the registered X1 (its `h1` is needed on valid words only). -/
+/-- `extWOf_meaning` with the registered X1 (its `h1` is needed on valid words only). -/
 theorem extWOf_x1_meaning (constructW vertW budE asmW bodyW : W → W)
     (hc : Reg.ConstructSpec constructW coeffHeight) (hv : Reg.VertexWSpec' vertW) (hf : X1W.X1RefFit constructW budE)
     (hasm : ∀ x e, asmW (pairWords x e)=asmWordOf (asmData (srcN x) e)) :

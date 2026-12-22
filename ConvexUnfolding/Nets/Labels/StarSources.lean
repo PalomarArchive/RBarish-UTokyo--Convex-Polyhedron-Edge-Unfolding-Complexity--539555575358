@@ -9,7 +9,7 @@ Released under Apache-2.0.
 
 # Exact source-star faces for every source-patch size
 
-The source-neighbour lists and directed face map are related to the already
+The source-neighbor lists and directed face map are related to the already
 proved source-label incidence theorem. Both incident faces, their bounds and
 their distinctness are derived symbolically for every source count. The
 fallback face map is arbitrary and never used on a source-star edge.
@@ -43,7 +43,7 @@ theorem starPair_of_patch (N : Nat) (lf : Nat → Nat → Nat) (z w i k : Nat)
       by rw [hb]; exact Nat.lt_of_le_of_lt h0 (by unfold Ext.nFaces; omega),
       by rw [ha, hb]; exact Ne.symm hne, by rw [ha]; exact e1, by rw [hb]; exact e0⟩
 
-/-- Every neighbour in the source star has exactly the two specified incident full faces. -/
+/-- Every neighbor in the source star has exactly the two specified incident full faces. -/
 theorem star_pair_source (N : Nat) (rest : Nat → Nat → Nat) (i : Nat)
     (hi : i < N) (w : Nat) (hw : w ∈ DS.nbS N (285+i)) :
     StarPair N (DS.lfP N rest) (285+i) w := by

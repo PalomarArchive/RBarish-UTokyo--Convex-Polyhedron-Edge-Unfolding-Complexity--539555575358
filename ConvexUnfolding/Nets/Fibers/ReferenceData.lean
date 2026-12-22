@@ -6,12 +6,12 @@ public import ConvexUnfolding.Nets.Fibers.FwdB2
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
-# Forward data bound to the actual labelled reference body
+# Forward data bound to the actual labeled reference body
 
-The inherited TData2 remains unchanged. This additive Prop retains the raw
-reference metrics, hinge sides, actual labelled heights, first-order field,
+The Prop `TDataRef` extends the inherited `TData2` by the raw
+reference metrics, hinge sides, actual labeled heights, first-order field,
 and the same corner reordering for layout and field. It fixes admissibility
-to AdmW 4. It does not assume or assert any separating row or pair coverage.
+to `AdmW 4`. It does not assume or assert any separating row or pair coverage.
 -/
 
 @[expose] public section
@@ -36,7 +36,7 @@ def RefTreeGeometry (I : DeterministicTreeChecker.Input)
     HingeOpposite I.length (DeterministicTreeChecker.parent I)
       (DeterministicTreeChecker.left I) (DeterministicTreeChecker.right I) L0
 
-/-- Actual labelled reference geometry and field, before independent CCW reorderings. -/
+/-- Actual labeled reference geometry and field, before independent CCW reorderings. -/
 def ReferenceBound (x mask : W) (Lay : RLayout) (V : RField) : Prop :=
   let I := Labels.recordInput x mask
   ∃ (o : SectionD.BinarySourceAssembly.Output) (L0 : RLayout) (U0 : RField),

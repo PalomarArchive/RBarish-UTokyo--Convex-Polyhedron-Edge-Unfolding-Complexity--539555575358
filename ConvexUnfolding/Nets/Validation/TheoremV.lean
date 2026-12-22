@@ -18,14 +18,14 @@ Module `ConvexUnfolding.Nets.Validation.TheoremV`.
 * `theoremVSpec_of_certificates`: for any `bodyData`, canonical records with a `HullCertificate`,
   `InputAreas` and `1798 + 2N` faces satisfy `TheoremVSpec` (`meshFromData` succeeds by Lemma V5,
   `ConvexUnfolding.Nets.Validation.StrictHull`; edge count `2697 + 3N` by `ConvexUnfolding.Nets.Validation.EdgeCount`).
-* `theoremV_of_certificates`: the instance for the frozen `Con.bodyData H` (canonicity from
+* `theoremV_of_certificates`: the instance for `Con.bodyData H` (canonicity from
   `PhysicalBody.data_canonical`, face count from `Con.physicalBody_spec`).
 * `theoremV_of_reference_gap`: the same from a `GapCertificate` of the *reference* points
   `refList o` with the constructed face labels, a coordinate bound `B`, and the inequality
   `336·e·B² < s·δ` (`e = 2^A s⁴`); nearness of physical and reference points is taken from
   `Con.physical_near_reference` (i.e. from `checkBody_sound`), not assumed.
 
-In particular `Val.theoremV` is **not** proved yet.
+`Val.theoremV` itself is proved in `ConvexUnfolding.Nets.Validation.RefRows`.
 -/
 
 @[expose] public section
@@ -90,7 +90,7 @@ theorem theoremVSpec_of_certificates (bodyData : W → Data)
   unfold Interface.Kext
   omega
 
-/-- **Theorem V for the frozen constructor, from a certificate of the physical body.** -/
+/-- **Theorem V for the constructor, from a certificate of the physical body.** -/
 theorem theoremV_of_certificates (H : W → Nat)
     (hcert : ∀ x src, BinarySource.parse x=some src →
       HullCertificate (Con.physicalBody H x).vertices ((Con.physicalBody H x).faces.map Prod.fst))
@@ -141,7 +141,7 @@ theorem squeezeOf_le_one (k : Nat) : Con.squeezeOf k≤1 := by
     (show 0≤SectionC.DyadicBounds.power k-1 by grind)
   grind
 
-/-- **Theorem V for the frozen constructor, from the reference.** If, on every valid word,
+/-- **Theorem V for the constructor, from the reference.** If, on every valid word,
 the reference points with the constructed face labels carry a gap certificate with gap `δ`,
 the reference scaled to height `s` is bounded by `B ≥ e`, and `336·e·B² < s·δ`
 (`e = 2^A s⁴`, the certified per-coordinate error), and the supplied areas are exact, then

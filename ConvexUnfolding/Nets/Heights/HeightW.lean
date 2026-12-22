@@ -22,7 +22,7 @@ it adds `528` once per input cell, with the inherited registered binary addition
 
 Proved, unconditionally and for **every** input word:
 * `heightW_polyTime : PolyTime heightW` (iteration with additive state growth, `+11` cells per round);
-* `heightW_value_all : value (heightW x) = coeffHeight x`, hence the design notes form
+* `heightW_value_all : value (heightW x) = coeffHeight x`, hence
   `heightW_value` (on valid words).
 -/
 
@@ -93,7 +93,7 @@ theorem heightW_value_all (x : W) : value (heightW x)=coeffHeight x := by
   simp only [constWord,hgtBits_value]
   omega
 
-/-- The design notes `heightW_value`. -/
+/-- `heightW_value`, on valid words. -/
 theorem heightW_value : ∀ x src, BinarySource.parse x=some src →
     value (heightW x)=coeffHeight x :=
   fun x _ _ => heightW_value_all x

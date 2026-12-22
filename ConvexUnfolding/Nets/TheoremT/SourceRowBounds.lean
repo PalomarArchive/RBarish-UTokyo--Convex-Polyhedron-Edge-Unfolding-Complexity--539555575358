@@ -123,7 +123,7 @@ theorem row_difference (d vf vg wf wg : Q2) :
   unfold det2 sub2
   grind
 
-/-- Quantitative AMB 6.10 row comparison for the actual aggregate-field model.
+/-- Quantitative Lemma 6.10 row comparison for the actual aggregate-field model.
 The sharper inherited mass bound makes `608E` sufficient. -/
 theorem sourceRow_error (P : Nat → Q2) (H : Nat → Rat) (N : Nat) (e : List Bool)
     (s0 s nu E : Rat) (m0 m O : Q2) (f g : Nat) (r : Row)

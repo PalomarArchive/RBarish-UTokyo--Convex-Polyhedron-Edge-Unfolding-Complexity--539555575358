@@ -43,7 +43,7 @@ variable {Z : Type}
 def CornerAt (f : RFacet Z) (t : Labels) (j : Nat) (p : RPt Z) : Prop :=
   (t.1=j ∧ f.p0=p) ∨ (t.2.1=j ∧ f.p1=p) ∨ (t.2.2=j ∧ f.p2=p)
 
-/-- Equal labels carry equal corners throughout a labelled facet list. -/
+/-- Equal labels carry equal corners throughout a labeled facet list. -/
 def Consistent (fs : List (RFacet Z)) (ls : List Labels) : Prop :=
   ∀ f t f' t' j p q, (f,t)∈fs.zip ls → (f',t')∈fs.zip ls →
     CornerAt f t j p → CornerAt f' t' j q → p=q

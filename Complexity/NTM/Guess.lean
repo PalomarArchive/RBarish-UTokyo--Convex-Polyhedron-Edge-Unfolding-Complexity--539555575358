@@ -6,7 +6,7 @@ import Lean.Elab.Tactic.Omega
 /-!
 # A small guessing machine
 
-`guessMachine` overwrites every bit cell from the head rightwards with a guessed bit (one
+`guessMachine` overwrites every bit cell from the head rightward with a guessed bit (one
 choice per cell). At the first non-bit cell it turns around, walks back over the guessed
 bits and halts, accepting, on the cell just left of them.
 

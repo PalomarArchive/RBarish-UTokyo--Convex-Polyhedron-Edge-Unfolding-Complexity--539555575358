@@ -10,10 +10,10 @@ Released under Apache-2.0.
 
 # Unconditional flat checks for the canonical exterior
 
-The four inherited finite obligations are now discharged: cross-pair box
+The four inherited finite obligations are discharged here: cross-pair box
 separation, the six lower-component vertex lists, the exact triangle-coordinate
 binding, and the three-tree component check. This is precisely `FlatE0Checks`.
-First-order contact acceptance and actual W geometry remain separate obligations.
+First-order contact acceptance and the geometry of the actual view are treated separately.
 -/
 
 @[expose] public section

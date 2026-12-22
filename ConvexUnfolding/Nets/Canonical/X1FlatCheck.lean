@@ -11,13 +11,13 @@ Released under Apache-2.0.
 
 Definitions:
 
-* `triL q`: the recorded layout triangle of face `q` (`X1FlatData`), as EXT's `x1Of` forms it
+* `triL q`: the recorded layout triangle of face `q` (`X1FlatData`), as `x1Of` forms it
   (`(triList face).map point`);
 * `sepB aa bb`: a strict bounding-box gap on the `x` or the `y` axis (comparisons only);
 * `rowOf`, `expectC`: the expected contact rebuilt from the small integer codes of the data
   (corner indices, owner triangle, edge, sign): the axis is `±(edge k of the owner triangle)`,
-  exactly as EXT's `classifyPair` builds it;
-* `contactEqB`: Boolean equality of contacts; `candCheck g cs`, `candCheck1 c`: candidates are classified by EXT's
+  exactly as `classifyPair` builds it;
+* `contactEqB`: Boolean equality of contacts; `candCheck g cs`, `candCheck1 c`: candidates are classified by
   `classifyPair` exactly as expected.
 
 Proved here: `sepB_disjoint` (a box gap gives `classifyPair = .disjoint`, via `classify_box_x/y`)

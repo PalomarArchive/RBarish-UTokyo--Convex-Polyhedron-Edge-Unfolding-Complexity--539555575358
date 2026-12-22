@@ -25,10 +25,10 @@ Proved (over any ordered field `K` of the inherited development semantics):
 * **`mask_disjoint_of_check`, `mask_check_false_of_overlap`**: the same for `MaskAdapter.check m mask`
   and `MaskUnfolding`s in the original face numbering;
 * `overlap_of_map`: overlap witnesses pull back along injective combination-preserving maps (so a witness found in
-  a normalised frame, e.g. W's similarity, is a witness for the unfolding itself).
+  a normalized frame, e.g. the similarity, is a witness for the unfolding itself).
 
-This is the direction "two developed triangles overlap ⇒ the mask is rejected" used by FHT Theorems H1,
-H2 (FIB §7.4 item 4). Nothing about the constructor is used.
+This is the direction "two developed triangles overlap ⇒ the mask is rejected" used by Theorems H1 and
+H2. Nothing about the constructor is used.
 -/
 
 @[expose] public section

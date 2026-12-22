@@ -59,7 +59,7 @@ theorem h1_actual_guard (x : W) (src : BinarySource.Source) (hx : BinarySource.p
   have hov : OverlapWitness templateFaces.length Y := by
     rcases htag with ⟨t,ht,fire⟩|⟨t,ht,fire⟩
     · have hz : IsHelper t.1 := h1_edge_tag_helper ht
-      have hnb := (h1_guard_neighbours t.1 hz).2.1 _ (hforest.1 t.1 hz)
+      have hnb := (h1_guard_neighbors t.1 hz).2.1 _ (hforest.1 t.1 hz)
       rw [fire.1] at hnb
       exact h1_local_edge_overlap x Y p u eps C Γ hTT hArea hgap.1 t.1 t.2.1 hz hnb
         (gap (hEdge t ht fire))

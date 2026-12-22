@@ -12,7 +12,7 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.Body.AbsAnnotate`, namespace `ConvexUnfolding.SectionI.Con`.
 
 Purpose: bound `AnalyticCircuit.annotate` (hence `checkBody`'s `domain`/`error`) for circuits whose
-constant leaves are only known to lie in given balls (the input-dependent reliefs), by one memoised
+constant leaves are only known to lie in given balls (the input-dependent reliefs), by one memoized
 pass over a shared straight-line program, instead of by recursion over unshared `Expr` trees.
 
 * `Ball` (`c ± r`), `Ball.Mem`; sound ball arithmetic `ball_add`, `ball_neg`, `ball_mul`, `ball_inv`,
@@ -22,14 +22,15 @@ pass over a shared straight-line program, instead of by recursion over unshared 
 * `recip_le`: `1 ≤ X·|v| → reciprocalExponent v ≤ bitLength X + 2`; `recipBound`.
 * `AbsAnn` (ball for the jet value, abstract majorants, domain), `Covers A a`, abstract operations and
   `covers_neg/add/mul/inv`, `covers_round`.
-* `SInstr` (an `Instruction` or a symbolic constant `sym k`), `SInstr.inst vals`, the memoised
+* `SInstr` (an `Instruction` or a symbolic constant `sym k`), `SInstr.inst vals`, the memoized
   abstract runner `absRun`, and **`absRun_sound`**: if `absRun` succeeds and every symbol's abstract
   annotation covers `Annotation.constant (vals k)`, then the concrete `CircuitProgram.run` of the
   instantiated program succeeds and every concrete node annotation (`= annotate` of its expression,
   inherited `run_correct`) is covered.
 
-Not done here: expressing the 887 fixed births as such a program, and any bound on the actual
-construction. The global classification is open.
+This module does not express the 887 fixed births as such a program, and it gives no bound on
+the actual construction. The global NP/#P classification is proved in
+`ConvexUnfolding.Nets.Assembly.Classification`.
 -/
 
 @[expose] public section
@@ -347,7 +348,7 @@ theorem covers_widen (A : AbsAnn) (a : Annotation) (c' r' : Rat) (h : Covers A a
     (hw : rabs (A.val.c-c')+A.val.r≤r') : Covers ⟨⟨c',r'⟩,A.bounds,A.domain⟩ a :=
   ⟨ball_widen A.val c' r' _ h.1 hw,h.2.1,h.2.2⟩
 
-/-! ## The memoised abstract runner over shared straight-line programs -/
+/-! ## The memoized abstract runner over shared straight-line programs -/
 
 /-- A straight-line instruction, or a symbolic constant `sym k` (an input-dependent leaf). -/
 inductive SInstr where
@@ -372,7 +373,7 @@ def absInstr (symA : Nat → AbsAnn) (env : List AbsAnn) : SInstr → Option Abs
       let A ← env[a]?
       if 0<A.val.low then some A.inv else none
 
-/-- The abstract run (memoised: one abstract annotation per register). -/
+/-- The abstract run (memoized: one abstract annotation per register). -/
 def absRun (symA : Nat → AbsAnn) : List AbsAnn → List SInstr → Option (List AbsAnn)
   | env,[] => some env
   | env,i::is => do absRun symA (env++[← absInstr symA env i]) is
@@ -461,7 +462,7 @@ theorem absInstr_sound (symA : Nat → AbsAnn) (vals : Nat → Rat)
         exact ⟨⟨.inv n.expression,n.annotation.inv⟩,by simp [SInstr.inst,instruction,hn,hz],hi⟩
       · rw [ite_eq_right_of_eq_false _ _ (eq_false hl)] at hA; cases hA
 
-/-- **Soundness of the memoised abstract runner.** -/
+/-- **Soundness of the memoized abstract runner.** -/
 theorem absRun_sound (symA : Nat → AbsAnn) (vals : Nat → Rat)
     (hsym : ∀ k, Covers (symA k) (Annotation.constant (vals k))) :
     ∀ (prog : List SInstr) (aenv : List AbsAnn) (env : List Node) (aout : List AbsAnn),

@@ -21,7 +21,7 @@ Proved (every `T'`, every block `t < T'`):
 * `srcEdge_rung`, `srcEdge_x0`, `srcEdge_x1`: the labels of the three source edges of `A_i`;
 * `bit_block`: the bits of a 9-bit block;
 * `badBlock_retained` (**the five edges are retained**): for every `z ∈ {U, L}`, every
-  counterclockwise neighbour `w ∈ DS.nbS N z` outside `{U, L}`, other than the cut edge `U → X_r`,
+  counterclockwise neighbor `w ∈ DS.nbS N z` outside `{U, L}`, other than the cut edge `U → X_r`,
   the label `zw` is not cut: `¬ Kmask N m z w`. These are `U P_U`, `U X_{1−r}`, `L X_0`, `L X_1` and
   (when it exists) `L A_{k+2}`. For `s = false` the last one is the rung of the next block; its bit is
   the hypothesis `hnext`, which `next_rung_retained` derives from the lifted owner word

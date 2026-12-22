@@ -10,12 +10,10 @@ Released under Apache-2.0.
 
 # The actual constructor program and uniqueness of its represented nodes
 
-CoverBase,EvalFitAssembly}.lean.
-
 The word-level constructor exposes its exact fullProg instruction stream.
 Consequently every CircuitsRep witness has the nodes of that stream's successful
-run. The remaining coverage obligation concerns those actual instructions;
-coverage itself is not asserted by this module.
+run. Coverage of those actual instructions is proved in
+`ConvexUnfolding.Nets.Tables.CoverAll` (`regCoverAll`).
 -/
 
 @[expose] public section

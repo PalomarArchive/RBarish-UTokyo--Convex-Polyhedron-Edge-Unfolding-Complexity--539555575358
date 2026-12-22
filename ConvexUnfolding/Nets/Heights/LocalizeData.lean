@@ -11,7 +11,7 @@ Generated (data only).
   (parents and region vertices), of the support (region vertices only), and of the sub-regions;
 * `starTab`: the cyclic (counterclockwise) upper-footprint stars of the interior vertices meeting a
   birth region, as triples exactly as in `extFaces0`.
-All properties used are re-checked by `decide +kernel` in `ConvexUnfolding.Nets.Heights.Localise`. -/
+All properties used are re-checked by `decide +kernel` in `ConvexUnfolding.Nets.Heights.Localize`. -/
 
 @[expose] public section
 namespace ConvexUnfolding.SectionI.Ext
@@ -1000,7 +1000,7 @@ def starTab : List (Nat × List (Nat × Nat × Nat)) := [
   (273,[(3,273,235),(3,274,273),(273,274,275),(233,273,275),(233,235,273)]),
   (274,[(3,233,274),(233,275,274),(273,274,275),(3,274,273)])]
 
-/-- The 561 upper footprint faces (`extFaces0.take 561`, re-checked in `ConvexUnfolding.Nets.Heights.LocaliseChecks`). -/
+/-- The 561 upper footprint faces (`extFaces0.take 561`, re-checked in `ConvexUnfolding.Nets.Heights.LocalizeChecks`). -/
 def upperLit : List (Nat × Nat × Nat) := [
   (0,3,15),
   (0,10,4),

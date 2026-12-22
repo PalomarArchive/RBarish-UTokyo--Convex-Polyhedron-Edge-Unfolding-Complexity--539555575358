@@ -104,7 +104,7 @@ theorem validDisjoint_correct (s t : Triangle K) :
     · simp [validDisjoint, hs, ht]
   · simp [validDisjoint, hs]
 
-/-- Every earlier eighteen-atom edge certificate is accepted by this complete checker. -/
+/-- Every eighteen-atom edge certificate is accepted by this complete checker. -/
 theorem edge_certificate_accepted (s t : Triangle K)
     (hs : Counterclockwise s) (ht : Counterclockwise t)
     (hsep : EdgeSeparated s t) : validDisjoint s t = true := by

@@ -11,11 +11,11 @@ public import ConvexUnfolding.Nets.Exterior.ExteriorMesh
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The body's labelled mesh realises the layout (face/edge correspondence)
+# The body's labeled mesh realizes the layout (face/edge correspondence)
 
-The hypothesis `RealisesLayout` of `ConvexUnfolding.Nets.Canonical.CheckSpec` is reduced here to a statement about the
+The hypothesis `RealizesLayout` of `ConvexUnfolding.Nets.Canonical.CheckSpec` is reduced here to a statement about the
 body *data* only: the facet labels of the target record are the faces of the mesh
-`ExteriorMesh.fullFaces N`, up to a renumbering of faces (`FacesRealise`, below; the corner sets
+`ExteriorMesh.fullFaces N`, up to a renumbering of faces (`FacesRealize`, below; the corner sets
 agree, the order is free). The edges, their sorted order and their incidences are then *derived*
 from the unchanged `meshFromData` (`edgeLabels`, `incident`, `makeEdge`).
 
@@ -26,12 +26,12 @@ Proved here (only the displayed hypotheses):
 * `incid_src` — the faces of `fullFaces N` carrying the source label `3i+k` are exactly the two
   faces `patchEnds N i k`;
 * `incid_ext_two` — every exterior label lies on exactly two faces of `fullFaces N` (`N ≥ 1`);
-* `edgeLabels_eq` — under `FacesRealise`, `edgeLabels (faceLabels d) = fullLabels N` when
+* `edgeLabels_eq` — under `FacesRealize`, `edgeLabels (faceLabels d) = fullLabels N` when
   `meshFromData d` succeeds;
-* `realises_of_faces` — `meshFromData d = some msh` and `FacesRealise (faceLabels d) N`
-  (`N ≥ 1`) give `RealisesLayout msh N (ExteriorCount.layout N)`;
+* `realizes_of_faces` — `meshFromData d = some msh` and `FacesRealize (faceLabels d) N`
+  (`N ≥ 1`) give `RealizesLayout msh N (ExteriorCount.layout N)`;
 * `check_spec_faces` — **`Interface.CheckSpec (meshOf ∘ bodyData) (geoData bodyData)` from
-  `TheoremVSpec bodyData` and `FacesRealise (faceLabels (bodyData x)) (srcN x)` on valid words.**
+  `TheoremVSpec bodyData` and `FacesRealize (faceLabels (bodyData x)) (srcN x)` on valid words.**
 
 -/
 
@@ -259,12 +259,12 @@ theorem fullLabels_mem (N : Nat) (_hN : 1≤N) (e : Nat × Nat) :
       rw [getD_lt _ (by omega)]
       exact List.mem_map.mpr ⟨_, List.getElem_mem _, rfl⟩
 
-/-! ### 2. Body faces realising the full mesh -/
+/-! ### 2. Body faces realizing the full mesh -/
 
 /-- The facet labels `fs` of a target record are the faces of `fullFaces N` up to a renumbering
 `σ` of the faces (inverse `τ`): same number of faces, and facet `f` has the same corner set as
 face `σ f` of the full mesh. -/
-def FacesRealise (fs : List BinaryTarget.FacetLabel) (N : Nat) : Prop :=
+def FacesRealize (fs : List BinaryTarget.FacetLabel) (N : Nat) : Prop :=
   fs.length=2*N+1798 ∧ ∃σ τ : Nat → Nat,
     (∀f, f<2*N+1798 → σ f<2*N+1798 ∧ τ (σ f)=f) ∧
     (∀g, g<2*N+1798 → τ g<2*N+1798 ∧ σ (τ g)=g) ∧
@@ -290,7 +290,7 @@ theorem lexLt_of_le_ne (a b : Nat × Nat) (h : a.1<b.1 ∨ (a.1=b.1 ∧ a.2≤b.
 /-- **The sorted edge list of the body is the label list.** -/
 theorem edgeLabels_eq (d : BinaryTarget.Data) (msh : MaskAdapter.Mesh)
     (hm : BinaryTarget.meshFromData d=some msh) (N : Nat) (hN : 1≤N)
-    (hF : FacesRealise (BinaryTarget.faceLabels d) N) :
+    (hF : FacesRealize (BinaryTarget.faceLabels d) N) :
     BinaryTarget.edgeLabels (BinaryTarget.faceLabels d)=fullLabels N := by
   obtain ⟨hhull,_,_,_⟩ := HullEdgeIncidence.meshFromData_decomposition d msh hm
   obtain ⟨hlen,σ,τ,hσ,hτ,hc⟩ := hF
@@ -338,11 +338,11 @@ theorem joins_of_incident {u v a b : Nat} {σ τ : Nat → Nat} (n : Nat)
   · exact Or.inr ⟨h2.symm, h1.symm⟩
   · exact absurd (h1.trans h2.symm) hne
 
-/-- **Realisation from the face correspondence.** -/
-theorem realises_of_faces (d : BinaryTarget.Data) (msh : MaskAdapter.Mesh)
+/-- **Realization from the face correspondence.** -/
+theorem realizes_of_faces (d : BinaryTarget.Data) (msh : MaskAdapter.Mesh)
     (hm : BinaryTarget.meshFromData d=some msh) (N : Nat) (hN : 1≤N)
-    (hF : FacesRealise (BinaryTarget.faceLabels d) N) :
-    RealisesLayout msh N (ExteriorCount.layout N) := by
+    (hF : FacesRealize (BinaryTarget.faceLabels d) N) :
+    RealizesLayout msh N (ExteriorCount.layout N) := by
   have hEL := edgeLabels_eq d msh hm N hN hF
   obtain ⟨_,hfaces,hedges,hval⟩ := HullEdgeIncidence.meshFromData_decomposition d msh hm
   obtain ⟨hlen,σ,τ,hσ,hτ,hc⟩ := hF
@@ -428,7 +428,7 @@ theorem realises_of_faces (d : BinaryTarget.Data) (msh : MaskAdapter.Mesh)
 /-- **`hCheck` for the body mesh from Theorem V and the face correspondence.** -/
 theorem check_spec_faces (bodyData : W → BinaryTarget.Data) (hV : TheoremVSpec bodyData)
     (hF : ∀x src, BinarySource.parse x=some src →
-      FacesRealise (BinaryTarget.faceLabels (bodyData x)) (srcN x)) :
+      FacesRealize (BinaryTarget.faceLabels (bodyData x)) (srcN x)) :
     CheckSpec (fun x => meshOf (bodyData x)) (geoData bodyData) := by
   refine check_spec_body bodyData hV ?_
   intro x src hp
@@ -439,6 +439,6 @@ theorem check_spec_faces (bodyData : W → BinaryTarget.Data) (hV : TheoremVSpec
   | some msh =>
     have e : meshOf (bodyData x)=msh := by simp [meshOf, hmd]
     rw [e]
-    exact realises_of_faces _ msh hmd _ hN (hF x src hp)
+    exact realizes_of_faces _ msh hmd _ hN (hF x src hp)
 
 end ConvexUnfolding.SectionI.CanB

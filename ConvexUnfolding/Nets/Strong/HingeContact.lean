@@ -24,7 +24,7 @@ Proved (over `ℚ`):
 * **`hinge_contactGlued`**: two nondegenerate triangles with interiors disjoint that share an edge
   (corners `a, b` of `s` equal corners `c, d` of `t`) are `ContactGlued` for the mask `{a, b}` (the
   opposite-side placement is derived from disjointness through the inherited
-  `disjoint_shared_edge_opposite`, so it is not a hypothesis, unlike SL2's `glueCert_hinge`);
+  `disjoint_shared_edge_opposite`, so it is not a hypothesis, unlike in `glueCert_hinge`);
 * `develop_nondegenerate`: a face of a valid mesh developed with `Develops` is nondegenerate;
 * **`hinge_pair_contact0`, `hinge_pair_contact1`**: in any mesh with `MeshValid` and `NoTwinFaces`,
   for every `MaskGlued`, `Develops`, `PairwiseDisjoint` development and every retained edge, the two

@@ -22,7 +22,7 @@ Released under Apache-2.0.
   `bev_flat` proves it is evaluated as the tree.
 * `dtreeF k G`: a registered program that applies `G u` (for the first `k` bits `u` of the first
   component) to the second component; `dtreeF_spec`, and `dtreeF_polyTime` when every `G u` is
-  `PolyTime`. This generalises EXT's `dtree`.
+  `PolyTime`. This generalizes `dtree`.
 
 Cost note (stated, not hidden): the programs follow the expression trees without sharing, so
 for a large fixed expression the polynomial bound has astronomically large constants (and

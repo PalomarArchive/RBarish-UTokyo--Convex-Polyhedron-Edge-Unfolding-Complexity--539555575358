@@ -10,10 +10,9 @@ Released under Apache-2.0.
 
 # Proved macro and quadratic annotation bounds
 
-constructor/{MacroRegFacts,RegFactsAll}.lean.
-
-The macro bound is explicit. The annotation constants are chosen from CON3's
-proved quadratic bound. This unconditional choice avoids normalizing its huge
+The macro bound (`ConvexUnfolding.Nets.Body.MacroRegFacts`) is explicit. The annotation
+constants are chosen from the proved quadratic bound
+(`ConvexUnfolding.Nets.Body.RegFactsAll`). This unconditional choice avoids normalizing its huge
 closed natural-number expressions. No unproved constant-annotation premise or
 conditional choice is introduced.
 -/

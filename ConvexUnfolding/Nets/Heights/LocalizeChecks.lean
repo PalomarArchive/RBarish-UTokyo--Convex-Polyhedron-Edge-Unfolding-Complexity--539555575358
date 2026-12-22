@@ -3,21 +3,21 @@ module
 public import ConvexUnfolding.Nets.Heights.Response
 public import ConvexUnfolding.Nets.Heights.Curvature
 public import ConvexUnfolding.Nets.Heights.Nondegenerate
-public import ConvexUnfolding.Nets.Heights.LocaliseData
+public import ConvexUnfolding.Nets.Heights.LocalizeData
 
 /-!
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Curvature localisation of the relief responses: the finite checks
+# Curvature localization of the relief responses: the finite checks
 
-Module `ConvexUnfolding.Nets.Heights.LocaliseChecks`,
+Module `ConvexUnfolding.Nets.Heights.LocalizeChecks`,
 namespace `ConvexUnfolding.SectionI.Ext`.
 
-This module only defines Bool checkers over the generated data of `ConvexUnfolding.Nets.Heights.LocaliseData` and the
+This module only defines Bool checkers over the generated data of `ConvexUnfolding.Nets.Heights.LocalizeData` and the
 inherited `activeBirths`, footprint table `fpLook` and faces `extFaces0`, and proves by
 `decide +kernel` that they return `true`. The meaning of the checks is used and proved in
-`ConvexUnfolding.Nets.Heights.Localise`. Sets of labels are bit masks (`inM S v = S.testBit v`), so that the kernel uses
+`ConvexUnfolding.Nets.Heights.Localize`. Sets of labels are bit masks (`inM S v = S.testBit v`), so that the kernel uses
 its accelerated `Nat` operations.
 
 Checks (all `decide +kernel`):
@@ -38,7 +38,7 @@ Checks (all `decide +kernel`):
 * `stars_nd`: every star face has labels `< 285` and positive footprint determinant;
 * `upperLit_eq`: the generated list `upperLit` is `extFaces0.take 561`;
 * `stars_cert`: every star face is an upper footprint face (`upperLit`) containing the
-  star vertex, consecutive faces are counterclockwise neighbours around the vertex, and every upper
+  star vertex, consecutive faces are counterclockwise neighbors around the vertex, and every upper
   face containing the vertex occurs in the star.
 -/
 
@@ -147,7 +147,7 @@ theorem pairs_ok4 : pairsChk 80 20=true := by decide +kernel
 theorem pairs_ok5 : pairsChk 100 20=true := by decide +kernel
 theorem pairs_ok6 : pairsChk 120 16=true := by decide +kernel
 
-/-! ## 4. Localisation checks -/
+/-! ## 4. Localization checks -/
 
 def locM (j z : Nat) (st : List (Nat × Nat × Nat)) : Bool :=
   z==(bsk j).1 || z==(bsk j).2.1 || z==(bsk j).2.2.1 || z==(bsk j).2.2.2 ||

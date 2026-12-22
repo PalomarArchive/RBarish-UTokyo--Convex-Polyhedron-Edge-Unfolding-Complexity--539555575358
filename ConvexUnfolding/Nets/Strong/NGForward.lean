@@ -7,26 +7,26 @@ public import ConvexUnfolding.Nets.Strong.StrongHypotheses
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# `NGForwardSpec` (prose Lemma 3.2 "only if") reduced to assembly combinatorics
+# `NGForwardSpec` (Lemma 3.2 "only if") reduced to assembly combinatorics
 
 Module `ConvexUnfolding.Nets.Strong.NGForward`,
 namespace `ConvexUnfolding.SectionI.Strong.NGForward`.
 
 Proved:
 
-* **`subtreeConnected_of_view`**: if EXT's view `viewMeshA m A R` is weakly accepted and its
+* **`subtreeConnected_of_view`**: if the view `viewMeshA m A R` is weakly accepted and its
   retained edges are the `M`-retained edges inside `A` (`ViewMatches`), then `A` is connected
   through `M`-retained edges inside `A` (`SubtreeConnected`, the hypothesis of Lemma 1.12). The
   proof follows the view's own parent links.
 * **`ngView_of_strong_view`**: `ngView_of_strong` without the connectivity hypothesis.
-* **`ngForward_of_matches`**: SL2's strong-only hypothesis `Hyp.NGForwardSpec mesh bodyW` follows
+* **`ngForward_of_matches`**: the strong-only hypothesis `Hyp.NGForwardSpec mesh bodyW` follows
   from
-  - EXT's `h1`, `hasm`, the contract's `hParse` (`bodyW x` parses to `mesh x`) and FIB's weak
-    `UaForwardSpec` for EXT's weak decider (these give the weak X2 on the forward mask, hence
+  - `h1`, `hasm`, the contract's `hParse` (`bodyW x` parses to `mesh x`) and the weak
+    `UaForwardSpec` for the weak decider (these give the weak X2 on the forward mask, hence
     weak acceptance of every assembly view, through `Ext.extWOf_asm_meaning` and
     `Ext.x2_eq_asm`);
   - `CornersDistinct (mesh x)` (polytope facets have distinct corner points);
-  - **`AsmMatchSpec`** (new, purely combinatorial): for a decoded `e`, a padded solution, routing
+  - **`AsmMatchSpec`** (purely combinatorial): for a decoded `e`, a padded solution, routing
     bits, and a weakly accepted forward mask `M`, every assembly `(A, R)` in `Ext.asmData` has
     `A` duplicate-free, inside the mesh, and `ViewMatches (mesh x) M A R` (the view's retained
     pairs are exactly the `M`-retained edges with both faces in `A`).
@@ -121,7 +121,7 @@ theorem ngView_of_strong_view (m : Mesh) (M : List Bool) (A : List Nat) (R : Lis
 abbrev fwd (mesh : W → Mesh) (x e σ β : W) : List Bool :=
   glue (mesh x).edges.length (layoutOf x).posLabel e (srcWord (recover σ) β)
 
-/-- **The assembly combinatorics needed by Lemma 3.2 "only if"** (new; EXT/FIB domain): every
+/-- **The assembly combinatorics needed by Lemma 3.2 "only if"**: every
 assembly of a decoded exterior is duplicate-free, inside the mesh, and its retained pairs are
 exactly the forward-mask-retained edges inside it, whenever the forward mask is weakly
 accepted. -/

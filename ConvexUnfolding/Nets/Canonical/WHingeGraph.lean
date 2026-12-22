@@ -10,7 +10,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 The corner ids agree exactly on each inherited tree edge, and the two third
 vertices have opposite orientations in the tabulated layout. The edge belongs
-to the actual canonical mask after relabelling by the input's source count.
+to the actual canonical mask after relabeling by the input's source count.
 -/
 
 @[expose] public section

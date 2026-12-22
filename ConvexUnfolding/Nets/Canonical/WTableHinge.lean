@@ -45,7 +45,7 @@ theorem w_field_on_named_step (x : W) (src : BinarySource.Source) (hx : BinarySo
       L (viewHeight x (canonicalA x part) (canonicalG x) o) U)
     (hr : ∀ k, viewLabel x (canonicalA x part) (canonicalG x) r k=wOriginalLabel x (cid fc (sG s) (R.index k).val))
     (ht' : ∀ k, viewLabel x (canonicalA x part) (canonicalG x) t k=wOriginalLabel x (cid fc (sF s) (T.index k).val))
-    (hs : wLabelledHinge fc s=true) (hn : sG s≠sF s)
+    (hs : wLabeledHinge fc s=true) (hn : sG s≠sF s)
     (a b c d : Fin 3) (hka : a.val=sKa s) (hkb : b.val=sKb s) (hfa : c.val=sFa s) (hfb : d.val=sFb s) :
     let A := fun k => corner (L r) (R.inverse.index k)
     let B := fun k => corner (L t) (T.inverse.index k)

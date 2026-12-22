@@ -26,7 +26,8 @@ Proved:
 * `sHistory_rel`: the same for `history` along a list of operations, under `HistAnn`
   (`StepAnn` at every step of the real trajectory).
 
-`StepAnn`/`HistAnn` are the `annotate` side conditions of item 3 (open).
+`StepAnn`/`HistAnn` are the `annotate` side conditions; `ConvexUnfolding.Nets.Registered.AnnProof`
+proves them for the actual construction.
 -/
 
 @[expose] public section

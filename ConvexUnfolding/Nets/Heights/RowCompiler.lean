@@ -13,37 +13,36 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.Heights.RowCompiler`,
 namespace `ConvexUnfolding.SectionI.Ext`.
 
-This module is built **on X's definitions** (`ConvexUnfolding.Nets.Exterior.CrossAssembly`: the flat
+This module is built on the definitions of `ConvexUnfolding.Nets.Exterior.CrossAssembly` (the flat
 reflection layout `layoutOf`, `selectedHinges`, the nominal field `propagate`/`fieldAt`/`capS`,
 `sourcePhases`, `classifyPair`, `Row`, `nuC`, `circumC`) and does not duplicate them.
 
 * `activeBirths` = Python `ExteriorBlueprint.births` (vertex, parents, barycentrics of the 136
   active births), read from the inherited Lean plan: `(plan.take 136)` with
-  `coefficientAt coefficients`. Script check (the reference program,
-  the generated data): equal to the production Python list on all 136 births as
-  (vertex, {(parent, β)}) (guard 1 lists the same pairs in a swapped order); base reliefs equal
-  `ρ_U · template`.
+  `coefficientAt coefficients`. The reference program confirms
+  that it equals the Python list on all 136 births as (vertex, {(parent, β)}) (guard 1 lists the
+  same pairs in a swapped order) and that the base reliefs equal `ρ_U · template`.
 * `heightsAt Hh R` = Python `heights_at(reliefs)`: the reference heights with the 136 birth
   heights recomputed in order, `h_v = Σ β_i h_{p_i} + R_j`.
 * `nominalValue P Hh nu O N e q k` = Python `nominal_values(...)[q][k]`: literally the
-  `value` let-binding of X's `x1Of` (same bridges, phases, offsets, propagation), with the
-  heights `Hh` as a parameter. (Suggested refactor for X: define `x1Of` through it.)
+  `value` let-binding of `x1Of` (same bridges, phases, offsets, propagation), with the
+  heights `Hh` as a parameter.
 * `stateContacts`, `stateRows` = Python `cross_contacts` + `compile_diagonal_rows` for one
   state: for every A face `f` and B face `g` (Python order: A outer, B inner), the rows of
   `classifyPair`; each row's constant is its value at reliefs `0`, coefficient `a_j` is
   `(P(e_j)+P(-e_j))/2 - P(0)` (exactly Python's 273 evaluations).
   States with an `.overlap` contact contribute no rows (Python `continue`).
 * `preliminaryRows x` = Python `all_exterior_rows(ExteriorBlueprint(preliminary))`: the
-  concatenation over all 2697-bit masks accepted by `ExteriorDecode.decode` (X proved
-  it equal to Python `decode`). **This is a definition only; it is never evaluated** (a forbidden
-  enumeration). Mask order differs from Python's free-bit order; heights are maxima, so the
+  concatenation over all 2697-bit masks accepted by `ExteriorDecode.decode` (equal to
+  Python `decode`). **This is a definition only; it is never evaluated**, because
+  the enumeration is infeasible. Mask order differs from Python's free-bit order; heights are maxima, so the
   order is irrelevant.
 * `pyH x` = Python `stream_coefficient_bound(...)['coefficient_height']`, in Lean.
 
 Proved: `coeffHeight_dominates_pyH` — if every row of every decoded state satisfies the
 per-row bound `StateRowBound`, then `pyH x ≤ coeffHeight x` and every expanded coefficient of
-`preliminaryRows x` has `Height (coeffHeight x)`. `StateRowBound` itself is **not** proved
-.
+`preliminaryRows x` has `Height (coeffHeight x)`. `StateRowBound` itself is proved
+in `ConvexUnfolding.Nets.Tables.ReliefPacketStateBound`.
 -/
 
 @[expose] public section
@@ -81,9 +80,9 @@ def heightsAt (Hh : Nat → Rat) (R : Nat → Rat) : Nat → Rat :=
 def reliefZero : Nat → Rat := fun _ => 0
 def reliefUnit (j : Nat) (s : Rat) : Nat → Rat := fun i => if i=j then s else 0
 
-/-! ## 2. Nominal values (the `value` binding of X's `x1Of`, heights as a parameter) -/
+/-! ## 2. Nominal values (the `value` binding of `x1Of`, heights as a parameter) -/
 
-/-- Python `nominal_values(...)[q][k]` for heights `Hh` (X's `x1Of` body). -/
+/-- Python `nominal_values(...)[q][k]` for heights `Hh` (`x1Of` body). -/
 def nominalValue (P : Nat → Q2) (Hh : Nat → Rat) (nu : Rat) (O : Q2) (N : Nat) (e : List Bool)
     (q k : Nat) : Q2 :=
   let L := layoutOf P N e
@@ -162,7 +161,7 @@ theorem mem_boolWords : ∀ (n : Nat) (w : List Bool), w.length=n → w∈boolWo
       simp only [boolWords, List.mem_flatMap]
       exact ⟨w, mem_boolWords n w h, by cases b <;> simp⟩
 
-/-- Reference points and heights of a reference output, by vertex label (as X's `x1`). -/
+/-- Reference points and heights of a reference output, by vertex label (as `x1`). -/
 def refP (o : SectionD.BinarySourceAssembly.Output) : Nat → Q2 :=
   fun v => ((Con.refPoint o v).x, (Con.refPoint o v).y)
 def refH (o : SectionD.BinarySourceAssembly.Output) : Nat → Rat :=
@@ -180,7 +179,7 @@ def pyH (x : W) : Nat := pyCoeffHeight (preliminaryRows x) (srcN x) (srcT x)
 
 /-! ## 5. Reduction of `RowLibraryBound` to a per-state bound -/
 
-/-- **The per-state row bound** (the remaining obligation): for the preliminary reference `o`
+/-- **The per-state row bound** (the hypothesis of this reduction): for the preliminary reference `o`
 of a valid word, every row of every decoded state has a constant of
 `Height (20·bitlen T + 2^17)` and relief coefficients of `Height 2^13`. -/
 def StateRowBound (x : W) : Prop :=

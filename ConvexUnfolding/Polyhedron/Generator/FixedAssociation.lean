@@ -50,7 +50,7 @@ theorem fixed_paired_execution (env : List Node) (n : Nat) (relief : Nat → Rat
   rw [seed_labels,fixed_operations_addresses]
   exact fixed_label_replay_all_source_sizes n
 
-/-- The final keyed stores and current labelled facets agree in every literal
+/-- The final keyed stores and current labeled facets agree in every literal
 point and normal expression. Initial store association and every fresh birth
 are derived, rather than demanded as premises. -/
 theorem fixed_keyed_association (env : List Node) (n : Nat) (relief : Nat → Rat) :
@@ -75,7 +75,7 @@ theorem fixed_keyed_association (env : List Node) (n : Nat) (relief : Nat → Ra
 open AnalyticCircuit PointwiseEvaluation PointwiseSpatialArea
 
 /-- The independently keyed interpreter computes the same final expression
-payloads as the proved fixed list construction. This output is currently read
+payloads as the proved fixed list construction. This output is read
 in the certified terminal label order; reference-order emission is separate. -/
 theorem fixed_keyed_spatial_body (n : Nat) (relief : Nat → Rat) :
     ∃ env : List Node, ∃ last : State, ∃ out : List EFacet, ∃ cert : Certificate,

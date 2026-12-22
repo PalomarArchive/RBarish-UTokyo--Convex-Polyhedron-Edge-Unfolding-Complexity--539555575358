@@ -69,14 +69,14 @@ Hypotheses, for every valid source word `x` with `parse x = some src`
 
 * `hbody`, `hg`: the constructor and the normalizer program are registered
   polynomial-time transducers (all inputs);
-* `hParse`: the output word parses to the labelled mesh `mesh x` (Theorem V
+* `hParse`: the output word parses to the labeled mesh `mesh x` (Theorem V
   and the encoder);
 * `hEdges`: the sorted label count of the layout is the edge count of the mesh;
 * `hFactor`: the normalizer program outputs `G_raw = #accepted exterior words`;
 * `hCanonical`: some exterior word is accepted (Theorem B);
 * `hFrame`, `hLabels`, `hCheck`, `hDecode`, `hUa`, `hH2a`, `hH2b`, `hUb`: the
   hypotheses of `all_mask_count` for `chk = MaskAdapter.check (mesh x)`
-  (see `ConvexUnfolding.Nets.Fibers.AllMaskCount` for their prose sources). -/
+  (see `ConvexUnfolding.Nets.Fibers.AllMaskCount` for their statements). -/
 theorem reduction_from_geometry_normalizer (body gRaw : W → W)
     (mesh : W → MaskAdapter.Mesh) (L : W → Layout) (geo extAcc : W → W → Bool)
     (hbody : PolyTime body) (hg : PolyTime gRaw)
@@ -191,7 +191,7 @@ decider `extW`; every hypothesis below is a named statement about them and the
 unchanged definitions, for every valid source word `x`:
 
 * `hbody`, `hext`: all-input `PolyTime` of the constructor and of the decider;
-* `hParse`: the output word parses to the labelled mesh `mesh x` (Theorem V and the encoder);
+* `hParse`: the output word parses to the labeled mesh `mesh x` (Theorem V and the encoder);
 * the layout `L x` supplies only incidence and position data; its two counts are
   fixed to `(mesh x).edges.length` and `K` inside the proof, so no count
   hypothesis on `L` is needed;

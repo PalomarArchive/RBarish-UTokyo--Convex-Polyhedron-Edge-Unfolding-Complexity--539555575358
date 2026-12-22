@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.Validation.TheoremV
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# H-AREA for the frozen constructor, and Theorem V without an area hypothesis
+# H-AREA for the constructor, and Theorem V without an area hypothesis
 
 Module `ConvexUnfolding.Nets.Validation.Areas`.
 
@@ -72,7 +72,7 @@ theorem physicalPoint_sub (s : Rat) (p q : Q3) :
   simp only [Q3.mk.injEq,true_and]
   grind
 
-/-- **H-AREA for the frozen constructor (`InputAreas`).** On every valid word the supplied
+/-- **H-AREA for the constructor (`InputAreas`).** On every valid word the supplied
 doubled areas of `Con.bodyData H x` are positive and are the exact spatial areas of the
 triangles at their (sorted) labels in the encoded point list. The proof identifies each facet
 corner with the keyed store entry of its label (`readFacet`, `Con.vertexE3_of_store`), uses

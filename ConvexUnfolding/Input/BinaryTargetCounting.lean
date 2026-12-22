@@ -36,9 +36,10 @@ def count (bits : Word) : Nat :=
   | none => 0
   | some m => countWords m.edges.length (MaskAdapter.check m)
 
-/-- An actual language on the registered binary alphabet. Its equality to
-the intended real convex-polyhedron language needs the remaining hull and
-topological bridge; no complexity classification is asserted here. -/
+/-- An actual language on the registered binary alphabet. That it equals the
+intended language of real convex polyhedra is a separate statement about hulls
+and topology. Neither that statement nor a complexity classification is
+asserted here. -/
 def language : Complexity.Language := fun bits => ∃mask : Word, accepts bits mask=true
 
 theorem invalid_rejected (bits mask : Word) (h : parseMesh bits=none) : accepts bits mask=false := by
@@ -118,7 +119,7 @@ theorem accepts_correct (bits mask : Word) :
         exact (MaskAdapter.check_correct (K:=K) m mask).mpr ⟨parseMesh_valid bits m hm,hr,hg⟩
 
 /-- Full mask-to-tree completeness for the total binary program. All traversal
-and corner permutation conditions are now derived from the independently
+and corner permutation conditions are derived from the independently
 defined retained graph; they are absent from the semantic right-hand side. -/
 theorem accepts_iff_tree_geometric (bits mask : Word) :
     accepts bits mask=true ↔ ∃m : MaskAdapter.Mesh, parseMesh bits=some m ∧

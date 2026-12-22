@@ -7,15 +7,15 @@ public import ConvexUnfolding.Nets.Strong.StrongExterior
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Strong acceptance restricts to assemblies (prose Lemma 3.2 "only if", view level)
+# Strong acceptance restricts to assemblies (Lemma 3.2 "only if", view level)
 
 Module `ConvexUnfolding.Nets.Strong.StrongRestrict`,
 namespace `ConvexUnfolding.SectionI.Strong.Restrict`.
 
-The design notes Lemma 3.2 ("only if"): if the full mask `m = F(α,β,e)` is strongly accepted,
+Lemma 3.2 of the design notes ("only if"): if the full mask `m = F(α,β,e)` is strongly accepted,
 then every assembly `X` of `e` passes NG, because the development of `X` is the restriction of
 `Dev(m)` and (Lemma 1.12) gluing inside `X` is gluing in `m`. This module proves the view-level
-statement in Lean for EXT's view meshes `viewMeshA m A R` (the mesh test `X2⁺` checks).
+statement in Lean for the view meshes `viewMeshA m A R` (the mesh test `X2⁺` checks).
 
 Proved (over `ℚ`; no polytope assumption beyond `CornersDistinct`):
 
@@ -26,7 +26,7 @@ Proved (over `ℚ`; no polytope assumption beyond `CornersDistinct`):
   retained hinges glued, the physical metrics and disjoint interiors;
 * **`strong_of_contact`**: conversely, weak acceptance plus one such development with the
   original-numbering contact property gives strong acceptance;
-* `view_edge`, `view_edge_of`, `view_identified`, `glue_view`: EXT's view mesh and its mask in
+* `view_edge`, `view_edge_of`, `view_identified`, `glue_view`: the view mesh and its mask in
   terms of the full mesh (edge correspondence; identification through the edges inside `A`;
   Lemma 1.12 transferred to the view numbering);
 * **`ngView_of_strong`**: if the full mesh is strongly accepted under `M`, the view
@@ -227,7 +227,7 @@ theorem strong_of_contact (m : Mesh) (mask : List Bool) (hw : MaskAdapter.check 
   simp only [StrongTreeChecker.check, Bool.and_eq_true] at hstrong
   exact hstrong.2
 
-/-! ### EXT's view mesh in terms of the full mesh -/
+/-! ### The view mesh in terms of the full mesh -/
 
 theorem getD_lt (A : List Nat) (i : Nat) (hi : i<A.length) : A.getD i 0=A[i] := by
   simp [List.getD_eq_getElem?_getD, hi]
@@ -333,7 +333,7 @@ theorem glue_view (m : Mesh) (M : List Bool) (A : List Nat) (R : List (Nat × Na
 /-! ### The restriction theorem -/
 
 /-- **Strong acceptance of the full mesh gives strong acceptance of a weakly accepted
-assembly view** (prose Lemma 3.2 "only if", Lemma 1.12). -/
+assembly view** (Lemma 3.2 "only if", Lemma 1.12). -/
 theorem strong_view_of_strong (m : Mesh) (M : List Bool) (A : List Nat) (R : List (Nat × Nat))
     (hs : StrongTarget.check m M=true) (hcd : CornersDistinct m)
     (hwv : MaskAdapter.check (viewMeshA m A R).1 (viewMeshA m A R).2=true)

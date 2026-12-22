@@ -6,14 +6,14 @@ public import ConvexUnfolding.Nets.Validation.Areas
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Face order of the frozen body, and Theorem V reduced to its open obligations
+# Face order of the constructed body, and Theorem V reduced to explicit obligations
 
 Module `ConvexUnfolding.Nets.Validation.FaceOrder`.
 
 **What is proved.**
 * `pairwise_lex_of_sorted`, `faces_lex`: the face labels of `Con.physicalBody H x` are strictly
   lexicographic as soon as the sorted label triples of `fullLabels N` are pairwise distinct
-  (CON's sortedness by `recordLE` plus the permutation in `Con.physicalBody_spec`).
+  (the sortedness by `recordLE` plus the permutation in `Con.physicalBody_spec`).
 * `theoremV_of_rows`: `TheoremVSpec (Con.bodyData H)` for every `H`, from exactly these
   hypotheses: (D) distinct sorted triples of `fullLabels N`; and, at the reference `o`, a gap `δ`
   and bound `B` with (G) every face row of the reference has gap `δ` (Proposition V4),
@@ -45,9 +45,9 @@ theorem pairwise_lex_of_sorted (l : List (FacetLabel × Rat))
   have h1 : (l.map Prod.fst).Pairwise (fun f g => Con.labelLE f g=true) := List.pairwise_map.mpr hs
   exact (h1.and hnd).imp (fun h => lex_of_labelLE _ _ h.1 h.2)
 
-/-- **Face order of the frozen body.** On every valid word the face labels of
+/-- **Face order of the constructed body.** On every valid word the face labels of
 `Con.physicalBody H x` are strictly lexicographic, provided the sorted label triples of
-`fullLabels N` are pairwise distinct (the combinatorial content of CON's open item 4). -/
+`fullLabels N` are pairwise distinct (proved in `ConvexUnfolding.Nets.Validation.DistinctFaces`). -/
 theorem faces_lex (H : W → Nat) (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x=some src)
     (hdist : ((SectionD.SourceReferenceSplice.fullLabels (Interface.srcN x)).map Con.sortLabel).Nodup) :
     ((Con.physicalBody H x).faces.map Prod.fst).Pairwise FacetOrder.Lex := by
@@ -71,7 +71,7 @@ theorem faces_lex (H : W → Nat) (x : W) (src : BinarySource.Source) (hx : Bina
   rw [hz,hfl]
   exact hdist
 
-/-- **Theorem V reduced to its open obligations** (for every `H`). -/
+/-- **Theorem V reduced to explicit obligations** (for every `H`). -/
 theorem theoremV_of_rows (H : W → Nat)
     (hdist : ∀ x src, BinarySource.parse x=some src →
       ((SectionD.SourceReferenceSplice.fullLabels (Interface.srcN x)).map Con.sortLabel).Nodup)

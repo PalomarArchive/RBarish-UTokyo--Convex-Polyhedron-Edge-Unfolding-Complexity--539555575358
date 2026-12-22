@@ -11,7 +11,7 @@ Released under Apache-2.0.
 
 Candidate cross pairs 1170..1259 of the 1853 (B face `g`, A face `f` whose bounding box is not
 strictly separated from `g`'s, expected contact kind and rows), and the kernel check `cand_ok13`
-that EXT's `classifyPair` on the recorded triangles gives exactly the expected contact.
+that `classifyPair` on the recorded triangles gives exactly the expected contact.
 -/
 
 @[expose] public section

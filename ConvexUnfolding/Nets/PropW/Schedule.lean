@@ -6,17 +6,17 @@ public import ConvexUnfolding.Nets.Body.Spec
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Proposition W, step 0: the schedule inequalities (K1)–(K3) for the frozen constructor
+# Proposition W, step 0: the schedule inequalities (K1)–(K3) for the constructor
 
 Module `ConvexUnfolding.Nets.PropW.Schedule`, namespace `ConvexUnfolding.SectionI.PropW`.
 
-The design notes §1.3 uses three inequalities on the squeeze exponent `k`:
+The design notes use three inequalities on the squeeze exponent `k`:
 
 * (K1) `2k ≥ 2070 + 2 log₂ T`,
 * (K2) `2k ≥ a_dom`,
 * (K3) `2k ≥ a_err + 2823 + 2 log₂ T`.
 
-Proved here for CON's frozen `Con.schedule H x` at every valid word with `Con.reference H x = some o`
+Proved here for `Con.schedule H x` at every valid word with `Con.reference H x = some o`
 (every `H`, `a_err = o.certificate.error`, `a_dom = o.certificate.domain`), in the stronger form
 that `FiniteSchedule.squeezePower` actually gives, with `bitLength T` in place of `log₂ T`
 (`T ≤ 2^bitLength T`):

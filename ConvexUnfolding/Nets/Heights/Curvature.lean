@@ -9,18 +9,18 @@ Released under Apache-2.0.
 # M5: the stellar curvature `κ_z(R) = κ_z(0) + Σ_j a_{z,j} R_j²` (Corollary 6.3(a))
 
 Module `ConvexUnfolding.Nets.Heights.Curvature`,
-namespace `ConvexUnfolding.SectionI.Ext`. **Stable names for FIB:** `starCurv`,
+namespace `ConvexUnfolding.SectionI.Ext`. Main names: `starCurv`,
 `curvB`, `curvSym`, `starCurv_heightsAt`, `starCurv_heightsAt_flat`, `curvSym_flat`.
 
 For a star (the list of faces `f_0, …, f_{n-1}` around a vertex, cyclically) with points `P` and
-heights `H`, the vertex curvature is FHT's / FIB2's
+heights `H`, the vertex curvature is
 `starCurv P star H = ½ Σ_i det(g_{f_i}, g_{f_{i+1}})` (indices mod `n`, `g_f = gradient P H f`).
 It is the diagonal `curvB P star H H` of the bilinear form
 `curvB P star H K = ½ Σ_i det(gradient P H f_i, gradient P K f_{i+1})`.
 
 Proved (no hypotheses beyond those displayed):
 
-* `gradient_add`, `gradient_smul`: X's `gradient` is linear in the heights (fixed points);
+* `gradient_add`, `gradient_smul`: `gradient` is linear in the heights (fixed points);
 * `curvB` is bilinear (`curvB_addL/addR/smulL/smulR`);
 * **`starCurv_heightsAt`** (Corollary 6.3(a) from its two premises): with the relief responses
   `w_j = reliefResponse j` (`heightsAt_expand`),
@@ -88,10 +88,10 @@ def cycPairs {α : Type} (l : List α) : List (α × α) := l.zip (rot1 l)
 def curvB (P : Nat → Q2) (star : List (Nat × Nat × Nat)) (H K : Nat → Rat) : Rat :=
   qsum ((cycPairs star).map (fun fg => det2 (gradient P H fg.1) (gradient P K fg.2)))/2
 
-/-- **The vertex curvature of a star** (`κ_z = ½ Σ det(g_{f_i}, g_{f_{i+1}})`). Stable name. -/
+/-- **The vertex curvature of a star** (`κ_z = ½ Σ det(g_{f_i}, g_{f_{i+1}})`). -/
 def starCurv (P : Nat → Q2) (star : List (Nat × Nat × Nat)) (H : Nat → Rat) : Rat := curvB P star H H
 
-/-- Symmetrised form: `curvSym H K = curvB H K + curvB K H`. -/
+/-- Symmetrized form: `curvSym H K = curvB H K + curvB K H`. -/
 def curvSym (P : Nat → Q2) (star : List (Nat × Nat × Nat)) (H K : Nat → Rat) : Rat :=
   curvB P star H K+curvB P star K H
 

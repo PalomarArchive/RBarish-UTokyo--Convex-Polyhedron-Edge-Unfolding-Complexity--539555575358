@@ -10,20 +10,20 @@ Released under Apache-2.0.
 
 Proved (only `propext`, `Classical.choice`, `Quot.sound`; no hypothesis beyond those shown):
 * `det_J`: `det(q, J v) = q·v` (used in every row of Lemmas 6.5, 7.4, R1*);
-* `lemma611_row_x`, `lemma611_row_y`: **AMB Lemma 6.11 in row form at both endpoints of the cut
-  edge**. From FIB2's `Hol.cut_holonomy` (`Φ(q, p) = −q_S(q, p)` for all `q`, `p`), for every
+* `lemma611_row_x`, `lemma611_row_y`: **Lemma 6.11 in row form at both endpoints of the cut
+  edge**. From `Hol.cut_holonomy` (`Φ(q, p) = −q_S(q, p)` for all `q`, `p`), for every
   direction `q`: `det(q, U_{lf y x}(x) − U_{lf x y}(x)) = −Σ_{z∈S} κ_z q·(p_x − p_z)`, and the
   same at `y` once the cut edge itself has equal normal strain in its two faces (`EdgeCompat`,
-  TT's `FieldStrain`). This is exactly what P4's Lemma B and AMB Lemma 7.4 (iii), (iv) use: the
+  `FieldStrain`). This is exactly what Lemma B and Lemma 7.4 (iii), (iv) use: the
   direction `q` is the certificate axis, not the cut edge direction;
-* `walk_sum`: a list of nonnegative jumps one of which is `≥ θ` sums to `≥ θ` (R1* §4.6 and
+* `walk_sum`: a list of nonnegative jumps one of which is `≥ θ` sums to `≥ θ` (Theorem R1* and
   Lemma 7.4 (iv): the root row is the sum of the crossed jumps);
 * `row71`, `row72`, `row72_bound`, `row73_term`: the closed forms (7.1), (7.2) and the term
-  bound of (7.3) of AMB Lemma 7.4 (P4 §6), at the root `X_0 = (0, 0)` with sources on `x = 1/2`;
+  bound of (7.3) of Lemma 7.4, at the root `X_0 = (0, 0)` with sources on `x = 1/2`;
   with `κ > w/2` (`w = ν/T`, the source curvature margin `actual_scanned_curvature_margin`):
-  (7.2) `> w/4` and each term of (7.3) `> w/8`; (7.1) `= κ_U y_L d` (its bound is FIB's
+  (7.2) `> w/4` and each term of (7.3) `> w/8`; (7.1) `= κ_U y_L d` (its bound is
   `Place.lemma48_lean`);
-* `qnew_row`: AMB Lemma 7.2 case (c): for `r` linear, `q_new = (1 − λ)q + λ q_int`,
+* `qnew_row`: Lemma 7.2 case (c): for `r` linear, `q_new = (1 − λ)q + λ q_int`,
   `0 < λ`, `4λ(1 + r(q) + A) ≤ r(q)`, `|r(q_int)| ≤ A`: `r(q_new) > 3 r(q)/4`.
 
 -/
@@ -98,7 +98,7 @@ theorem walk_sum (l : List Rat) (θ : Rat) (h0 : ∀ a ∈ l, 0 ≤ a) (h1 : ∃
     · have := ih (fun a ha => h0 a (by simp [ha])) ⟨a, ha', hθ⟩
       grind
 
-/-! ## Lemma 7.4 rows (7.1)–(7.3) at `X_0 = (0,0)` (P4 §6) -/
+/-! ## Lemma 7.4 rows (7.1)–(7.3) at `X_0 = (0,0)` -/
 
 /-- Points of the source column `x = 1/2`. -/
 def colPt (y : Rat) : Point Rat := (1/2, y)

@@ -8,7 +8,7 @@ public import ConvexUnfolding.Nets.Exterior.ExteriorMesh
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Kernel benchmark of the certificate-table annotator: the fixed macro program
+# The certificate-table annotator on the fixed macro program
 
 Module `ConvexUnfolding.Nets.Body.AbsBench`.
 
@@ -16,9 +16,9 @@ Module `ConvexUnfolding.Nets.Body.AbsBench`.
 only the kernel check is relied on). `macro_table_ok` (`decide +kernel`): every register of the
 1,619-instruction macro program `MacroCircuitData.program` passes its local check against the table.
 `macro_domain_le`: every macro register's actual `annotate` has domain `≤ 43,868,146` (input-independent).
-This measures the kernel cost of the method and bounds the macro part only, not the 887 fixed births.
-A first attempt that ran `absRun` itself inside `decide +kernel` was killed for memory (5.8 GB after
-37 s; preserved in `failed/`): the kernel does not memoise the sequentially built register list.
+This bounds the macro part only, not the 887 fixed births. The table is checked locally, and
+`absRun` itself is not run inside `decide +kernel`, because the kernel does not memoize the
+sequentially built register list and would need too much memory.
 -/
 
 @[expose] public section

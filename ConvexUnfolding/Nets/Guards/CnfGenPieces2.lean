@@ -6,11 +6,11 @@ public import ConvexUnfolding.Nets.Guards.CnfGenBase
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Frozen CNF = generator output, pieces
+# The fixed CNF equals the generator output, pieces
 
 Generated.
-Kernel checks (`decide +kernel` on `pieceOK`): for each piece, the frozen clauses of that
-range, renamed by the frozen variable table, are exactly the generator's clauses.
+Kernel checks (`decide +kernel` on `pieceOK`): for each piece, the fixed clauses of that
+range, renamed by the fixed variable table, are exactly the generator's clauses.
 -/
 
 @[expose] public section

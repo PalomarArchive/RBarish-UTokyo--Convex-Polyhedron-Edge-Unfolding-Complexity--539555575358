@@ -7,7 +7,7 @@ public import ConvexUnfolding.Nets.Heights.Transition
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# M3c (first part): every face set by X's `propagate` solves (N1) with the face that set it
+# M3c (first part): every face set by `propagate` solves (N1) with the face that set it
 
 Module `ConvexUnfolding.Nets.Heights.Propagation`,
 namespace `ConvexUnfolding.SectionI.Ext`.
@@ -23,7 +23,7 @@ Proved (no hypotheses beyond those displayed):
   the zero field) or has a *parent*: a face `f`, also set, with `(g, a, b) ∈ adjOf sel f` and
   `N1 f (field f) g (field g) (lP a) (lP b)`. Set entries are never overwritten
   (`stepWith_mono`); the stack only holds set faces.
-* `selectedHinges_faces`: X's `selectedHinges` satisfies the face bound.
+* `selectedHinges_faces`: `selectedHinges` satisfies the face bound.
 * `x1_layout_parented`: the instance for the three components of X1 (state `e`, any `P`, `Hh`).
 * With M3b, the compatibility premise of `N1` holds whenever `a`, `b` are common corners of the
   two layout faces (`hinge_compatible` + `layout_det_pos`); `n1_of_common` packages this.
@@ -238,7 +238,7 @@ theorem propagate_parented (hsel : ∀ h, h∈sel → h.1<1797 ∧ h.2.1<1797) (
 
 end Inv
 
-/-! ## Instances: X's hinges, X1's three components, compatibility from common corners -/
+/-! ## Instances: the hinges, X1's three components, compatibility from common corners -/
 
 theorem selectedHinges_faces (N : Nat) (e : List Bool) (L : LayoutState) :
     ∀ h, h∈selectedHinges N e L → h.1<1797 ∧ h.2.1<1797 := by

@@ -19,15 +19,15 @@ What is proved (no hypotheses beyond those displayed):
    `squeezePower (withDefaults N T H A A0 Cv Cp)` is monotone in `H`, `A`, `A0`, `Cv`
    jointly (`squeezePower_mono`). The four Python schedule implications
    (`FiniteSchedule.squeeze_constraints`) hold for every input record, so they hold at `H̄`.
-2. **The selector works for every `H' ≥ H`** (ALL_MASK_BIJECTION Lemma 6.8 / Python
+2. **The selector works for every `H' ≥ H`** (Lemma 6.8 / Python
    `select_reliefs`): if every coefficient of a polynomial `p` has `Height H`, its first nonzero
    coefficient has index `d`, and `t = 2^-(2H'+12)` with `H ≤ H'`, then `p(t)` has the sign of
    `p_d` and `|p(t)| ≥ t^d / 2^(H+1)` (`selector_pos`, `selector_neg`); for `d ≤ 272` this is
    `≥ 2^-rowGapExponent H'` (`selector_gap`). So replacing the Python `H` by any larger `H̄`
-   (as CON does with `coeffHeight`) keeps every row sign and the gap `2^-J(H̄)`.
+   (as the constructor does with `coeffHeight`) keeps every row sign and the gap `2^-J(H̄)`.
 
 `evalPoly p t` is Horner's rule (the same value as Python `evaluate_polynomial`).
-Nothing here is about T/H1/H2 or the FIB margins.
+
 -/
 
 @[expose] public section
@@ -226,8 +226,8 @@ theorem lead_dominates {H H' : Nat} (hHH : H≤H') (c : Rat) (l : List Rat)
     rw [e,h1,h2]
     have hr0 := radius_nonneg H
     have h4 := radius_power H
-    -- radius H ≥ ... : need radius(..)*1*(1/4) ≤ radius H / 4 ; requires radius(..) ≤ radius H? no:
-    -- use radius(R-H-3) ≤ radius 0 = 1 is too weak; instead R-H-3 ≥ H so radius(R-H-3) ≤ radius H
+    -- `R - H - 3 ≥ H`, hence `radius (R - H - 3) ≤ radius H`
+    -- (`R = reliefExponent H'`)
     have h5 : radius (reliefExponent H'-H-3)≤radius H :=
       radius_mono _ _ (by unfold reliefExponent; omega)
     grind

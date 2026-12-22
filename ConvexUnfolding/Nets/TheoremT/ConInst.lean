@@ -9,7 +9,7 @@ public import ConvexUnfolding.Nets.Fibers.HSchedule
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Theorem T / Corollary T for CON's body at every `H` (FIB's `CorT` form)
+# Theorem T / Corollary T for the constructed body at every `H` (`CorT` form)
 
 Module `ConvexUnfolding.Nets.TheoremT.ConInst`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
@@ -19,17 +19,17 @@ For a valid word `x`, any height function `H`, `o` with `Con.reference H x = som
 
 * the layout ratio of face `i` is the reference footprint ratio `refZ fac i = zOf u v` (u, v the reference
   footprint edges of `fac i`), its first-order ratio is `refEta fac i = etaOf u v a b` (a, b the reference height
-  differences), and the body ratio is `bodZ t fac i = finalRatio …` (W3's ratio of the final facet with its record
+  differences), and the body ratio is `bodZ t fac i = finalRatio …` (the ratio of the final facet with its record
   area) — these identifications are the hypotheses `hzL`, `hzB`, `hhv`, `hHa` (label/orientation agreement of the
-  tree's development with CON's facets: VAL / W's G4);
-* W3's `final_face_expansion_tt` supplies the remainder `n1 σ ≤ g3Const·(4·2^A t² + t²)` for every face;
-* FIB's `HSchedule.rows` (K-det) and W's `squeeze_sq` supply the schedule.
+  tree's development with the constructed facets);
+* `final_face_expansion_tt` supplies the remainder `n1 σ ≤ g3Const·(4·2^A t² + t²)` for every face;
+* `HSchedule.rows` (K-det) and `squeeze_sq` supply the schedule.
 
-**`corT_con_body`** concludes `CorTF F Bod Lay U (AdmW Bw) (2^(25+2LF)·t) (GammaFHT γ N T)`, i.e. FIB's
-`H2W.CorT` on the faces of the tree, with FHT's `Γ = 2^-γ/(N T²)`, `γ = gammaExponent`, for **every first-order
+**`corT_con_body`** concludes `CorTF F Bod Lay U (AdmW Bw) (2^(25+2LF)·t) (GammaFHT γ N T)`, i.e.
+`H2W.CorT` on the faces of the tree, with `Γ = 2^-γ/(N T²)`, `γ = gammaExponent`, for **every first-order
 field `U` of the tree itself**. The remaining hypotheses are reference-level:
-per-face constants `P, Smin, Dmin` (W3), layout bounds `Hh, Zc, Wi, Hη, Rr`, depth `D`, the two `t`-free
-numerical conditions `remK ≤ 2^M`, `M ≤ A + ell + 1` and `X + remK ≤ 2^(25+2LF)`, and W3's two smallness
+per-face constants `P, Smin, Dmin`, layout bounds `Hh, Zc, Wi, Hη, Rr`, depth `D`, the two `t`-free
+numerical conditions `remK ≤ 2^M`, `M ≤ A + ell + 1` and `X + remK ≤ 2^(25+2LF)`, and the two smallness
 conditions.
 -/
 
@@ -55,7 +55,7 @@ def refEta (fac : Nat → LiteralStellarBirth.EFacet) (i : Nat) : Point Rat :=
   etaOf (PropW.faceU ((fac i).value 0)) (PropW.faceV ((fac i).value 0))
     (PropW.faceA ((fac i).value 0)) (PropW.faceB ((fac i).value 0))
 
-/-- The ratio of the final facet (record area), W3's `finalRatio`. -/
+/-- The ratio of the final facet (record area), `finalRatio`. -/
 def bodZ (t : Rat) (fac : Nat → LiteralStellarBirth.EFacet) (i : Nat) : Point Rat :=
   PropW.finalRatio (PropW.faceU ((fac i).value t)) (PropW.faceV ((fac i).value t))
     (PropW.faceA ((fac i).value t)) (PropW.faceB ((fac i).value t)) t
@@ -65,18 +65,18 @@ def bodZ (t : Rat) (fac : Nat → LiteralStellarBirth.EFacet) (i : Nat) : Point 
 def bodSigma (t : Rat) (fac : Nat → LiteralStellarBirth.EFacet) (i : Nat) : Point Rat :=
   sub (sub (bodZ t fac i) (refZ fac i)) (PropW.smul t (refEta fac i))
 
-/-- The schedule inputs of CON's body. -/
+/-- The schedule inputs of the constructed body. -/
 def schedP (H : Interface.W → Nat) (x : Interface.W) (o : SectionD.BinarySourceAssembly.Output) : Inputs :=
   withDefaults (Interface.srcN x) (Interface.srcT x) (H x) o.certificate.error o.certificate.domain (Con.Cv o)
     (some (Con.Cp o))
 
-/-- `t²`-coefficient of W3's remainder: `g3Const·(4·2^A + 1)`. -/
+/-- `t²`-coefficient of the remainder: `g3Const·(4·2^A + 1)`. -/
 def s2C (P Smin Dmin : Rat) (A : Nat) : Rat := PropW.g3Const P Smin Dmin*(4*power A+1)
 
 /-- Bound on the explicit field from the layout constants (`tfield_bound` with `Z = Wi·Hη`). -/
 def VbC (Wi Hh Zc Hη : Rat) (D : Nat) : Rat := ((D : Rat)+1)*(Zc*(Hh*((D : Rat)*(Wi*Hη)))+Hη*Hh)
 
-/-- The `t`-free coefficient `remK` for the CON instantiation. -/
+/-- The `t`-free coefficient `remK` for the constructed body. -/
 def KC (Wi Hh Zc Hη s2 Bw Rr : Rat) (D : Nat) : Rat :=
   remK (cornerE2 (Wi*Hη) (Wi*s2) Hh Zc Hη s2 D) Bw (2*Bw*Rr) (2*Bw*VbC Wi Hh Zc Hη D) (2*Bw*Rr)
     (2*Bw*VbC Wi Hh Zc Hη D)
@@ -117,7 +117,7 @@ theorem remK_nonneg (e2 Bw A0 A1 B0 B1 : Rat) (he : 0 ≤ e2) (hBw : 0 ≤ Bw) (
   have a3 := Rat.mul_nonneg c (show 0 ≤ B0+B1+2*Bw*e2 by grind)
   unfold remK; grind
 
-/-- **Corollary T (FIB's `CorT` form) for CON's body, every `H`.** -/
+/-- **Corollary T (`CorT` form) for the constructed body, every `H`.** -/
 theorem corT_con_body (H : Interface.W → Nat) (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o)
     (F : Nat) (parent : Nat → Nat) (left right : Nat → Fin 3) (Lay Bod : Nat → Triangle Rat) (c0 : Point Rat)
@@ -128,13 +128,13 @@ theorem corT_con_body (H : Interface.W → Nat) (x : Interface.W) (src : BinaryS
     (hc0 : cmul c0 (hingeVec Bod 0)=hingeVec Lay 0) (hc0pos : 0<sq c0) (hh0 : 0<n1 (hingeVec Lay 0))
     (hHg : ∀ i, 0<i → i<F → Hgt i 0=Hgt (parent i) (left i) ∧ Hgt i 1=Hgt (parent i) (right i))
     (hU : FirstOrderField F parent left right Lay Hgt U)
-    -- identification of the tree's faces with CON's facets (labels and orientation)
+    -- identification of the tree's faces with the constructed facets (labels and orientation)
     (hfac : ∀ i, i<F → fac i ∈ o.facets)
     (hzL : ∀ i, i<F → HasRatio (Lay i) (refZ fac i))
     (hzB : ∀ i, i<F → HasRatio (Bod i) (bodZ (tSched H x) fac i))
     (hhv : ∀ i, i<F → hingeVec Lay i=PropW.faceU ((fac i).value 0))
     (hHa : ∀ i, i<F → PropW.faceA ((fac i).value 0)=Hgt i 1-Hgt i 0 ∧ PropW.faceB ((fac i).value 0)=Hgt i 2-Hgt i 0)
-    -- W3's per-face reference constants
+    -- The per-face reference constants
     (P Smin Dmin : Rat) (hP : 1 ≤ P)
     (hu : ∀ i, i<F → n1 (PropW.faceU ((fac i).value 0)) ≤ P) (hv : ∀ i, i<F → n1 (PropW.faceV ((fac i).value 0)) ≤ P)
     (ha : ∀ i, i<F → (PropW.faceA ((fac i).value 0)).abs ≤ P) (hb : ∀ i, i<F → (PropW.faceB ((fac i).value 0)).abs ≤ P)
@@ -181,7 +181,7 @@ theorem corT_con_body (H : Interface.W → Nat) (x : Interface.W) (src : BinaryS
   generalize hs2 : s2C P Smin Dmin o.certificate.error=s2 at *
   have hs20 : 0 ≤ s2 := by
     rw [← hs2]; unfold s2C; exact Rat.mul_nonneg hg3 (by have := power_nonneg o.certificate.error; grind)
-  -- the G3 remainder (W3)
+  -- the G3 remainder
   have hσ : ∀ i, i<F → n1 (bodSigma t fac i) ≤ s2*(t*t) := by
     intro i hi
     have h3 := PropW.final_face_expansion_tt H x src hx o hr (fac i) (hfac i hi) P Smin Dmin hP (hu i hi) (hv i hi)

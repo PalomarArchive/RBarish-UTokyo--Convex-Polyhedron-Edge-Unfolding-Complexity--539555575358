@@ -8,27 +8,27 @@ public import ConvexUnfolding.Nets.Fibers.H2Witness
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# FHT Theorem H1 per guard, with its geometric inputs as explicit hypotheses (`H1GuardSpec`)
+# Theorem H1 per guard, with its geometric inputs as explicit hypotheses (`H1GuardSpec`)
 
 Vocabulary (mesh labels of the `ExteriorMesh`, mask bits in the sorted label order
-`fullLabels N`, as in FIB's `MaskCuts.Kmask`):
+`fullLabels N`, as in `MaskCuts.Kmask`):
 * `KeptM N m u v`: the label `(min u v, max u v)` is an edge label at some position `p` and the bit of
-  `m` at `p` is `1` (retained hinge); `keptM_iff`: this is "is a label and not `Kmask`" (FIB's cut
+  `m` at `p` is `1` (retained hinge); `keptM_iff`: this is "is a label and not `Kmask`" (the cut
   relation);
 * `GuardConnected N m j` / `GuardAcyclic N m j`: the retained hinges inside guard `j` connect its 137
   faces / contain no cycle (`Dual.Conn` / `Dual.Forest` on `guardFaces N j`);
 * `GuardCut N m j par`: the interior cut edges of guard `j` are exactly the parent edges of `par`
-  (read through `guardLabel N j`); `EdgeFires`, `HubFires`: a frozen tag fires for `par`;
-* `CutWitness mesh X`: the hypotheses of FIB's `H2W.cut_check_false` (the cut-edge midpoint witness,
-  which is also the edge witness of FHT Theorem H1), i.e. Theorem T in corollary form (`H2W.CorT`,
-  TT's `corT_con_body` / `corT_of_corTF` supply it), the two cut rows `Γ < D1` and four side reserves
+  (read through `guardLabel N j`); `EdgeFires`, `HubFires`: a fixed tag fires for `par`;
+* `CutWitness mesh X`: the hypotheses of `H2W.cut_check_false` (the cut-edge midpoint witness,
+  which is also the edge witness of Theorem H1), i.e. Theorem T in corollary form (`H2W.CorT`,
+  `corT_con_body` / `corT_of_corTF` supply it), the two cut rows `Γ < D1` and four side reserves
   `C < D0` at a cut edge.
 
 Proved here (axioms `propext`, `Classical.choice`, `Quot.sound` only):
 * `guard_fires`: a connected acyclic guard has a rim forest `par` with `GuardCut` that fires a tag;
-* `cutWitness_reject`: a `CutWitness` of a `MaskUnfolding` rejects the mask (FIB's `cut_check_false`,
-  TT's `mask_check_false_of_overlap`);
-* **`h1_guard`** (FHT Theorem H1 for one guard, conditional): if the mask is accepted, `X` is a
+* `cutWitness_reject`: a `CutWitness` of a `MaskUnfolding` rejects the mask (`cut_check_false`,
+  `mask_check_false_of_overlap`);
+* **`h1_guard`** (Theorem H1 for one guard, conditional): if the mask is accepted, `X` is a
   `MaskUnfolding`, the guard is acyclic, every fired edge tag yields a `CutWitness` (Lemma H1.2
   geometric half + Lemma H1.3 + Theorem T) and every fired hub tag yields an `OverlapWitness` (hub
   witness `q = r + t c₁`), then the guard is **not** connected;
@@ -54,7 +54,7 @@ theorem keptM_symm (N : Nat) (m : List Bool) : Symm (KeptM N m) := by
   rintro u v ⟨p, hp, hl, hb⟩
   exact ⟨p, hp, by rw [hl, Nat.min_comm, Nat.max_comm], hb⟩
 
-/-- On mesh labels, retained = not cut (FIB's `Kmask`). -/
+/-- On mesh labels, retained = not cut (`Kmask`). -/
 theorem keptM_iff (N : Nat) (m : List Bool) (u v : Nat) :
     KeptM N m u v ↔ (∃ p, p < (ExteriorMesh.fullLabels N).length ∧
       (ExteriorMesh.fullLabels N).getD p (0, 0) = (min u v, max u v)) ∧ ¬ MC.Kmask N m u v := by
@@ -91,7 +91,7 @@ def EdgeFires (par : Nat → Nat) (t : Nat × Nat × Nat × Nat) : Prop :=
 def HubFires (par : Nat → Nat) (t : Nat × Nat × Nat) : Prop :=
   arcB (par 3) = !(t.1 == 1) ∧ (∀ z ∈ members t.2.1 3, Sec par t.1 z) ∧ (∀ z ∈ members t.2.2 3, ¬ Sec par t.1 z)
 
-/-- **A connected acyclic guard fires a frozen tag of its cut forest.** -/
+/-- **A connected acyclic guard fires a fixed tag of its cut forest.** -/
 theorem guard_fires (N : Nat) (m : List Bool) (j : Nat) (hj : j < 13) (hc : GuardConnected N m j)
     (hF : GuardAcyclic N m j) :
     ∃ par : Nat → Nat, IsRimForest par ∧ GuardCut N m j par ∧
@@ -99,7 +99,7 @@ theorem guard_fires (N : Nat) (m : List Bool) (j : Nat) (hj : j < 13) (hc : Guar
   obtain ⟨par, hR, hcut, htag⟩ := guard_rimForest N j hj (KeptM N m) (keptM_symm N m) hc hF
   exact ⟨par, hR, hcut, htag⟩
 
-/-- The hypotheses of FIB's `H2W.cut_check_false` at some cut edge of the unfolding `X`. -/
+/-- The hypotheses of `H2W.cut_check_false` at some cut edge of the unfolding `X`. -/
 def CutWitness (mesh : MaskAdapter.Mesh) (X : Nat → Triangle Rat) : Prop :=
   ∃ (Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat) (Adm : Rat × Rat × Rat → Prop)
     (C Γ : Rat) (L Rt : Nat) (lam : Rat),
@@ -120,7 +120,7 @@ theorem cutWitness_reject (mesh : MaskAdapter.Mesh) (mask : List Bool) (X : Nat 
   exact H2W.cut_check_false mesh mask X Lay hu V Adm C Γ hT L Rt hL hR hLR lam hl0 hl1 hA0 hA1 hA2 hAL hAR
     hgl hccwL hccwR hcutL hcutR hsL1 hsL2 hsR1 hsR2
 
-/-- **FHT Theorem H1 for one guard (conditional).** An accepted mask whose unfolding `X` turns every
+/-- **Theorem H1 for one guard (conditional).** An accepted mask whose unfolding `X` turns every
 fired edge tag into a cut-edge witness and every fired hub tag into an overlap does not connect
 the guard through its own retained hinges (if these are acyclic). -/
 theorem h1_guard (mesh : MaskAdapter.Mesh) (m : List Bool) (N j : Nat) (hj : j < 13)
@@ -140,7 +140,7 @@ theorem h1_guard (mesh : MaskAdapter.Mesh) (m : List Bool) (N j : Nat) (hj : j <
   rw [hcheck] at hfalse
   exact Bool.noConfusion hfalse
 
-/-- **H1 for the accepted masks of a family of meshes** (the design notes §3): no guard of an accepted
+/-- **H1 for the accepted masks of a family of meshes**: no guard of an accepted
 mask is connected through its own retained hinges. `srcN x` is the number of sources of input `x`,
 `Acc x` the inputs considered (e.g. `parse x = some src`). -/
 def H1GuardSpec (meshOf : List Bool → MaskAdapter.Mesh) (srcN : List Bool → Nat)

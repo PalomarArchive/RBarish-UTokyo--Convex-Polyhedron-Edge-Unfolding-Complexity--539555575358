@@ -244,7 +244,7 @@ theorem target_owner_word (ws : List Nat) (T Q : Nat) (hQ : 3*T<Q) (hsum : ws.su
   obtain ⟨a,_,_,he⟩ := target_solution_representation ws T Q hQ hsum b.val b.property.1 b.property.2
   rw [he,recover_liftBits,owners_liftBits]
 
-/-- The default radix agrees with the former explicit power convention. -/
+/-- The default radix, an explicit power of four. -/
 def defaultRadix (ws : List Nat) : Nat := 4^(ws.length+1)
 
 theorem defaultRadix_large (ws : List Nat) (T : Nat) (hT : T<4^ws.length) :

@@ -41,7 +41,7 @@ Theorem B⁺ (`CanonicalSpec extW⁺`), `hUa⁺` (strongly accepted masks have
 * `strong_classification_from_contract … : NPComplete StrongTarget.language ∧
   BinaryMetricSharpPComplete StrongTarget.count`.
 
-None of the geometric hypotheses is discharged here.
+The geometric hypotheses are parameters of this module.
 -/
 
 @[expose] public section
@@ -422,7 +422,7 @@ theorem strong_classification_from_contract (bodyW : Complexity.Word → Complex
     (strong_reduction_from_contract bodyW enc bodyData extWS geo hbody hext hEnc hMean hV hDec hB
       hCheck hUa hH2a hH2b hUb)
 
-/-- The strong analogue of `Reduction.Geometry.reduction_from_geometry`. -/
+/-- The strong analog of `Reduction.Geometry.reduction_from_geometry`. -/
 theorem strong_reduction_from_geometry (body : Complexity.Word → Complexity.Word)
     (extWS : Complexity.Word → Complexity.Word) (K : Nat)
     (mesh : Complexity.Word → MaskAdapter.Mesh) (L : Complexity.Word → Layout)

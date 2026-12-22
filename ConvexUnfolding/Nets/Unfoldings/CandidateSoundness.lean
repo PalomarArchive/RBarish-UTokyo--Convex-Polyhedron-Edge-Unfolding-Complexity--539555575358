@@ -10,7 +10,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 The proof follows the actual canonicalPrefix computation. It does not assume
 nonoverlap or checker acceptance. Thus it is usable in the forward direction
-before the geometric separation obligations have been proved.
+without the geometric separation statements.
 -/
 
 @[expose] public section

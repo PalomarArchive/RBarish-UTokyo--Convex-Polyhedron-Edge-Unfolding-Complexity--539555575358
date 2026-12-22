@@ -9,7 +9,7 @@ public import ConvexUnfolding.Machines.RegisteredSelection
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# EXT of the interface: `x2`, `acc`, `extWOf` (with `x1` as a parameter)
+# The exterior decider of the interface: `x2`, `acc`, `extWOf` (with `x1` as a parameter)
 
 Defined and proved here:
 
@@ -31,20 +31,20 @@ Defined and proved here:
   `candidate` layout, `checkTree`, metrics, `checkLayout`);
 * `accP x1`, `extWOfP x1W x2W bodyW` with `extWOfP_polyTime`, `extWOfP_meaning`,
   `extWOfP_decodes`: the Interface names `acc`, `extWOf`, `extWOf_polyTime`,
-  `extWOf_meaning`, `extWOf_decodes`, with the not-yet-available ingredients as explicit
-  parameters (see below).
+  `extWOf_meaning`, `extWOf_decodes`, with the ingredients listed below as explicit
+  parameters.
 
 Not done here (explicit parameters):
 
 * **X1** (`cross_assembly_acceptance`: reflected flat layout, contact classification,
   `nominal_values` at the selected reliefs of `Con.reference coeffHeight x`,
-  `classify_first_order`) has **no Lean definition** in this module; it enters as the
+  `classify_first_order`) is not defined in this module; it enters as the
   parameter `x1 : W → W → Bool` and its registered program `x1W` with hypotheses
   `PolyTime x1W` and `(x1W (pairWords x e)).headD false = x1 x e`;
 * the registered program `x2W` for `x2` is a parameter with `PolyTime x2W` and
   `(x2W (pairWords x (pairWords bits e))).headD false = (match parseMesh bits with
   | some m => x2 m (srcN x) e | none => false)`;
-* `coeffHeight`, `heightW` (Interface EXT names) are not provided.
+* `coeffHeight`, `heightW` (Interface names) are defined in other modules.
 -/
 
 @[expose] public section

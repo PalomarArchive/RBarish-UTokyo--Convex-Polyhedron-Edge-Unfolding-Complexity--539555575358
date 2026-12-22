@@ -10,7 +10,7 @@ Released under Apache-2.0.
 
 Generated.
 Definitions: the clause generator `genAll` (structural clauses of Lemma H1.1, then the
-geometric clauses), over names. Proved: `adj_spec` (neighbour lists = face adjacency, by
+geometric clauses), over names. Proved: `adj_spec` (neighbor lists = face adjacency, by
 `decide +kernel`). Nothing about satisfiability is stated here.
 -/
 
@@ -18,7 +18,7 @@ geometric clauses), over names. Proved: `adj_spec` (neighbour lists = face adjac
 namespace ConvexUnfolding.SectionI.H1Cert
 open ConvexUnfolding.SectionI.Fib.Rup
 
-/-- The 137 faces of the frozen 71-vertex template (vertex triples, counterclockwise). -/
+/-- The 137 faces of the fixed 71-vertex template (vertex triples, counterclockwise). -/
 def templateFaces : List (Nat × Nat × Nat) :=
   [(0, 1, 8), (0, 3, 2), (0, 4, 3), (0, 7, 4), (0, 8, 9), (0, 9, 29), (0, 29, 30), (0, 30, 7),
    (1, 2, 12), (1, 3, 5), (1, 4, 7), (1, 5, 6), (1, 6, 26), (1, 7, 39), (1, 10, 8), (1, 11, 3),
@@ -49,7 +49,7 @@ theorem edgeBits_spec : edgeBits = templateFaces.foldl (fun acc f =>
       (1 <<< (71 * f.2.2 + f.2.1)) ||| (1 <<< (71 * f.2.2 + f.1)) ||| (1 <<< (71 * f.1 + f.2.2))) 0 := by
   decide +kernel
 
-/-- Neighbour lists of the template vertices `0 … 70`. -/
+/-- Neighbor lists of the template vertices `0 … 70`. -/
 def adjData : List (List Nat) :=
   [[1, 2, 3, 4, 7, 8, 9, 29, 30],
    [0, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 26, 27, 38, 39],
@@ -963,10 +963,10 @@ def hubTags : List (Nat × Nat × Nat) :=
 /-- `u v` is an edge of a template face (bit `71 u + v` of `edgeBits`). -/
 def nbrB (u v : Nat) : Bool := Nat.testBit edgeBits (71 * u + v)
 
-/-- Sorted neighbour list of template vertex `v` (stored; `adj_spec` checks it against the faces). -/
+/-- Sorted neighbor list of template vertex `v` (stored; `adj_spec` checks it against the faces). -/
 def adj (v : Nat) : List Nat := adjData.getD v []
 
-/-- The stored neighbour lists are exactly the face-adjacency lists. -/
+/-- The stored neighbor lists are exactly the face-adjacency lists. -/
 theorem adj_spec : ∀ v, v < 71 → adj v = (List.range 71).filter (nbrB v) := by decide +kernel
 
 /-! ## Names and literal codes
@@ -1015,7 +1015,7 @@ def genW (z w : Nat) : List (List Nat) :=
     else if w == 3 then [[ln (nP z w), if arcB z == (s == 1) then lp (nA s z) else ln (nA s z)]]
     else [[ln (nP z w), ln (nA s z), lp (nA s w)], [ln (nP z w), lp (nA s z), ln (nA s w)]])
 
-/-- All structural clauses of helper `z`, in the frozen order. -/
+/-- All structural clauses of helper `z`, in the fixed order. -/
 def genZ (z : Nat) : List (List Nat) :=
   [(adj z).map (fun w => lp (nP z w))] ++ amo z [] (adj z) ++ (adj z).flatMap (genW z)
 
@@ -1025,7 +1025,7 @@ def genTail : List (List Nat) := [[ln (nA 1 3)], [ln (nA 2 3)]]
 /-- The 52,274 structural clauses. -/
 def genStruct : List (List Nat) := helpers.flatMap genZ ++ genTail
 
-/-! ## The geometric clauses (the 820 frozen tags) -/
+/-! ## The geometric clauses (the 820 fixed tags) -/
 
 /-- Members of a vertex bitset, increasing, except `e`. -/
 def members (I e : Nat) : List Nat := (List.range 71).filter (fun z => Nat.testBit I z && z != e)
@@ -1046,7 +1046,7 @@ def edgeTags : List (Nat × Nat × Nat × Nat) := edgeTags0 ++ edgeTags1 ++ edge
 /-- The 820 geometric clauses. -/
 def genGeo : List (List Nat) := edgeTags.map edgeClause ++ hubTags.map hubClause
 
-/-- The whole frozen formula over names: 52,274 structural and 820 geometric clauses. -/
+/-- The whole fixed formula over names: 52,274 structural and 820 geometric clauses. -/
 def genAll : List (List Nat) := genStruct ++ genGeo
 
 /-! Unfolding equations, generated here once so that every importing module reuses the stored

@@ -20,12 +20,11 @@ Proved (every `PolyTime` is the unchanged `Complexity.PolyTime`, on every input 
   word of the first facet word whose label triple contains `value vw` (zip semantics, exactly
   `List.findSome?` of `Con.cornerOf`): `scan_pointRep`;
 * `vertWOf labelsW` with `vertWOf_polyTime` (given `PolyTime labelsW`) and `vertWOf_spec`: the
-  variant `VertexWSpec'` of the design notes §1 — the binding
-  `VertexWSpec` plus the side condition `value nw ≤ nw.length + 901`, given REG3's
-  `LabelsSpecU labelsW`. (`VertexWSpec` itself cannot hold for a `PolyTime` program, see
-  the design notes §1.)
+  variant `VertexWSpec'`, which is `VertexWSpec` plus the side condition
+  `value nw ≤ nw.length + 901`, given `LabelsSpecU labelsW`. (No `PolyTime` program satisfies
+  `VertexWSpec` itself on all inputs.)
 
-Nothing geometric is claimed; `vertexExpr o v = some e` for actual outputs is CON's lemma.
+Nothing geometric is claimed; `vertexExpr o v = some e` for actual outputs is proved with the constructor.
 -/
 
 @[expose] public section
@@ -312,7 +311,7 @@ def nUW : W → W := fun a => unaryClampW (pairWords (firstWord a) (vB (firstWor
 /-- Unary `N + 901`. -/
 def mW : W → W := fun a => appendWord (pairWith nUW (constWord (List.replicate 901 true)) a)
 
-/-- **Registered vertex lookup**, parametric in REG3's registered `fullLabels` on unary `N`. -/
+/-- **Registered vertex lookup**, parametric in the registered `fullLabels` on unary `N`. -/
 def vertWOf (labelsW : W → W) : W → W := fun a =>
   mapWith scanG (pairWords (pairWords (labelsW (nUW a)) (secondWord (secondWord a))) (rangeW (mW a)))
 
@@ -339,7 +338,7 @@ theorem vertexExpr_eq (o : SectionD.BinarySourceAssembly.Output) (v : Nat) :
 theorem vertexCount_eq (o : SectionD.BinarySourceAssembly.Output) : Con.vertexCount o=901+Con.nOf o := rfl
 
 /-- **`VertexWSpec'`**: `VertexWSpec` with `value nw ≤ |nw| + 901`,
-for any `labelsW` satisfying REG3's `LabelsSpecU`. -/
+for any `labelsW` satisfying `LabelsSpecU`. -/
 theorem vertWOf_spec (labelsW : W → W) (hL : LabelsSpecU labelsW) :
     ∀(o : SectionD.BinarySourceAssembly.Output) (nw w : W) nodes, value nw=Con.nOf o →
       value nw≤nw.length+901 → CircuitsRep w nodes o.facets →

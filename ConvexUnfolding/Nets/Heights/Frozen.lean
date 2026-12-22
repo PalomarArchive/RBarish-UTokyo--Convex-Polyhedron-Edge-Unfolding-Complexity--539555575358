@@ -5,7 +5,7 @@ public import ConvexUnfolding.Nets.Body.Interface
 
 /-! Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
-# The relief rule and the schedule rule under the names of the design notes §3
+# The relief rule and the schedule rule
 
 They live in namespace
 `ConvexUnfolding.SectionI.Con`, module `ConvexUnfolding.Nets.Heights.Frozen`.
@@ -19,12 +19,12 @@ They live in namespace
 * `Con.relief_spec : Interface.ReliefSpec relief` (every valid word, every `0 ≤ ξ ≤ 1`).
 * `Con.scheduleWith CpOf CvOf H x : Interface.Schedule`: the Python schedule of `reduce_word`, read
   off the reference `Interface.referenceOf relief x L ξ` (`L = compressionBits (H x)`,
-  `ξ = 2^-(2 H x + 12)`, i.e. CON's `reference H x` verbatim): `A = certificate.error`,
+  `ξ = 2^-(2 H x + 12)`, i.e. `reference H x` verbatim): `A = certificate.error`,
   `A0 = certificate.domain`, `Cp = CpOf o`, `Cv = CvOf o`, `k = squeezePower (scheduleInputs x s)`.
-  The coordinate-bit functions `Cp`, `Cv` of the design notes are CON's; `Con.schedule H` is
-  `scheduleWith Con.Cp Con.Cv H` (one line, added once CON's `Cp`/`Cv` exist).
+  The coordinate-bit functions `Cp`, `Cv` are those of the constructor; `Con.schedule H` is
+  `scheduleWith Con.Cp Con.Cv H`.
 * `Con.schedule_rule_with`: `Interface.ScheduleRule` and the three field equations of
-  the design notes's `schedule_rule`, for any `CpOf ≤ CvOf`.
+  `schedule_rule`, for any `CpOf ≤ CvOf`.
 
 -/
 
@@ -98,7 +98,7 @@ theorem relief_spec : Interface.ReliefSpec relief := by
   · exact relief_box _ _ xi
 
 /-- The schedule of `reduce_word`, read off the reference at `(L, ξ)` determined by `H x`
-(CON's `reference H x` verbatim), for coordinate-bit functions `CpOf`, `CvOf`. On a word whose
+(`reference H x` verbatim), for coordinate-bit functions `CpOf`, `CvOf`. On a word whose
 reference is `none` (malformed source, or a failed construction) the analytic fields are `0`. -/
 def scheduleWith (CpOf CvOf : SectionD.BinarySourceAssembly.Output → Nat) (H : W → Nat) (x : W) :
     Interface.Schedule :=
@@ -114,7 +114,7 @@ def scheduleWith (CpOf CvOf : SectionD.BinarySourceAssembly.Output → Nat) (H :
     { H := H x, L := L, xi := xi, A := 0, A0 := 0, Cp := 0, Cv := 0,
       k := squeezePower (withDefaults (srcN x) (srcT x) (H x) 0 0 0 (some 0)) }
 
-/-- The design notes `schedule_rule`, for any coordinate-bit functions with `CpOf ≤ CvOf`. -/
+/-- `schedule_rule`, for any coordinate-bit functions with `CpOf ≤ CvOf`. -/
 theorem schedule_rule_with (CpOf CvOf : SectionD.BinarySourceAssembly.Output → Nat)
     (hCpv : ∀ o, CpOf o≤CvOf o) (H : W → Nat) (hH : ∀ x, 1≤H x) :
     ∀ x src o, BinarySource.parse x=some src →

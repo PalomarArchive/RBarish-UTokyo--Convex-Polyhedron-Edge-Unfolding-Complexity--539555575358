@@ -118,13 +118,13 @@ theorem strictTri_of_signedSide (vs : List Q3) (a b c : Nat) (ha : a<vs.length) 
       (Rat.le_of_lt hnpos)
     grind
 
-/-- **Theorem V reduced to the reference rows in F's form** (for every `H`). It suffices that,
+/-- **Theorem V reduced to the reference rows, in signed-side form** (for every `H`). It suffices that,
 on every valid word, the reference vertex map `v ↦ refPoint o v` is injective on
 `v < 901 + N`, and every constructed face `f` has a reference facet `F` with
 * its corners at the labels of `f`, non-collinear;
 * `signedSide F ≤ 0` at every vertex, with equality exactly at its corners.
 
-This is the form of F's `FixedSupports`, the source support and F's
+This is the form of `FixedSupports`, the source support and
 `fixed_source_cross_supports`, once they are transported to `refList o`. -/
 theorem theoremV_of_signedSide (H : Interface.W → Nat)
     (hinj : ∀ x src o, BinarySource.parse x=some src → Con.reference H x=some o →

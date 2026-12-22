@@ -502,7 +502,7 @@ theorem facetBound_of_LA (fs : List EFacet) (cert : Certificate) (hc : checkBody
       exact Nat.le_trans (signDomain_le B _ a hcov) (ev_le_joinAll B _ _ (List.mem_append_right _
         (List.mem_cons_of_mem _ List.mem_cons_self)))
 
-/-! ## Register-level bounds (every subcircuit; for REG2's `NodesFit0` / `AnnFit`) -/
+/-! ## Register-level bounds (every subcircuit; for `NodesFit0` / `AnnFit`) -/
 
 /-- Values at `u = 0` follow the same height rules (no annotation needed; `1/0 = 0`). -/
 theorem absLA_value0 (B : Nat) : ∀ e : Expr, Leaves B e →

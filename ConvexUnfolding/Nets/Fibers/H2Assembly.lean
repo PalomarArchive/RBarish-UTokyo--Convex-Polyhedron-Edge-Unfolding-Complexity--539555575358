@@ -8,11 +8,11 @@ public import ConvexUnfolding.Nets.Body.Interface
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Assembling FHT Theorem H2 from its parts, and `H2aSpec`/`H2bSpec` from root rejections
+# Assembling Theorem H2 from its parts, and `H2aSpec`/`H2bSpec` from root rejections
 
 This module composes the proved pieces of the H2 chain:
-`CutHolonomy` (FHT Lemma H2.1, `D1val = −q(p)`), `H2Witness` (FHT Theorem H2 midpoint witness with
-Theorem T as parameter `CorT`, and TT's proved overlap link), `H2Scores.h2_step` (the shift from
+`CutHolonomy` (Lemma H2.1, `D1val = −q(p)`), `H2Witness` (Theorem H2 midpoint witness with
+Theorem T as parameter `CorT`, and the proved overlap link), `H2Scores.h2_step` (the shift from
 `q(x)` to `q(p)`), and `L43` (descendant sets).
 
 Proved:
@@ -20,7 +20,7 @@ Proved:
 * `hinge_of_desc`: if the list `S` is exactly `Desc K x y` and the fields of the two faces agree at
   both ends of every non-cut edge (the field is glued along hinges), then the hinge hypothesis of
   `Hol.cut_holonomy` holds;
-* `root_reject`: **FHT Theorem H2 for one cut edge, all parts composed.** Under `CorT`, a
+* `root_reject`: **Theorem H2 for one cut edge, all parts composed.** Under `CorT`, a
   `MaskUnfolding`, the disk/star hypotheses of `Hol.h21_cut`, the layout and field corner bindings
   of the two cut faces, positive orientation, the side reserves and the score bound
   `q(p_x) ≤ −μ` with `|e|² < 32`, `Σκ ≤ 24F`, `λ·1536F ≤ μ`, `2Γ < μ`:
@@ -77,7 +77,7 @@ theorem sqr_nonneg (a : Rat) : 0 ≤ a * a := by
     have := Rat.mul_nonneg h' h'
     grind
 
-/-- **FHT Theorem H2 for one cut edge, composed.** -/
+/-- **Theorem H2 for one cut edge, composed.** -/
 theorem root_reject (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Rat)
     (hu : MaskUnfolding m mask X) (V : Nat → Fin 3 → Point Rat)
     (Adm : Rat × Rat × Rat → Prop) (C Γ μ Fb : Rat) (hT : H2W.CorT X Lay V Adm C Γ)
@@ -107,7 +107,7 @@ theorem root_reject (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → T
     (hsL2 : C < Dval Lay (lf x y) (lf y x) H2W.e2 H2W.e0 (lam, 1 - lam, 0))
     (hsR1 : C < Dval Lay (lf y x) (lf x y) H2W.e1 H2W.e2 (1 - lam, lam, 0))
     (hsR2 : C < Dval Lay (lf y x) (lf x y) H2W.e2 H2W.e0 (1 - lam, lam, 0))
-    -- the score at the root and the curvature bound of FHT Theorem H2
+    -- the score at the root and the curvature bound of Theorem H2
     (hqx : qS pos u lf nb S (sub (pos y) (pos x)) (pos x) ≤ -μ)
     (hK : lsum S (fun z => kap pos u lf z (nb z)) ≤ 24 * Fb) :
     MaskAdapter.check m mask = false := by
@@ -137,7 +137,7 @@ open ConvexUnfolding.SectionG.SourcePatchCuts ConvexUnfolding.SectionG.DoubletCl
 open ConvexUnfolding.SectionG.LabelGluing ConvexUnfolding.CountingSimplePadding
 open ConvexUnfolding.SectionG.AllMaskCount Complexity
 
-/-- **`H2aSpec` from the three root rejections** (FHT Theorem H2 case (a) at `X_0`, `X_1`, `X_2`). -/
+/-- **`H2aSpec` from the three root rejections** (Theorem H2 case (a) at `X_0`, `X_1`, `X_2`). -/
 theorem h2a_of_rejections (mesh : W → MaskAdapter.Mesh)
     (hR0 : ∀ x src, BinarySource.parse x = some src → ∀ m : W, m.length = (mesh x).edges.length → ∀ o,
       IsOwnerWord (3*(BinarySource.compileSource src).triples) (srcOf src (layoutOf x) m) o →
@@ -163,7 +163,7 @@ theorem h2a_of_rejections (mesh : W → MaskAdapter.Mesh)
   · intro i hi h
     rw [hR2 x src hp m hm o ho i hi h] at hc; exact Bool.false_ne_true hc
 
-/-- **`H2bSpec` from the block rejection** (FHT Theorem H2 case (b), AMB Lemma 4.8). -/
+/-- **`H2bSpec` from the block rejection** (Theorem H2 case (b), Lemma 4.8). -/
 theorem h2b_of_rejections (mesh : W → MaskAdapter.Mesh)
     (hRb : ∀ x src, BinarySource.parse x = some src → ∀ m : W, m.length = (mesh x).edges.length →
       ∀ ss : List Bool, ss.length = (BinarySource.compileSource src).triples →

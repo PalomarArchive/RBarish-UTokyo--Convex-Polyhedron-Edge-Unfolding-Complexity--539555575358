@@ -6,26 +6,26 @@ public import ConvexUnfolding.Nets.TheoremT.NumSplit
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Corollary T for CON's body with fewer hypotheses: `corT_con_body2`
+# Corollary T for the constructed body with fewer hypotheses: `corT_con_body2`
 
 Module `ConvexUnfolding.Nets.TheoremT.Discharge`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
-**`corT_con_body2`** is `corT_con_body` (module `ConvexUnfolding.Nets.TheoremT.ConInst`, kept unchanged) with the following hypotheses
+**`corT_con_body2`** is `corT_con_body` (module `ConvexUnfolding.Nets.TheoremT.ConInst`) with the following hypotheses
 **discharged** (proved inside):
 
-* W3's constants `Smin := 2^-(8 Cp)`, `Dmin := 2^-(6 Cp)` with `hS0, hS, hD0, hDm` — planar (R-bits) from the
+* the constants `Smin := 2^-(8 Cp)`, `Dmin := 2^-(6 Cp)` with `hS0, hS, hD0, hDm` — planar (R-bits) from the
   projected bits `Cp` (`ConvexUnfolding.Nets.TheoremT.RBits.facet_rbits`), given only the orientation `hpos : 0 < det(u_i, v_i)`;
-* `hg3` (`g3Const_nonneg`); W3's smallness conditions `he1`, `hsm3` (from the schedule rows, `small_sched`,
+* `hg3` (`g3Const_nonneg`); the smallness conditions `he1`, `hsm3` (from the schedule rows, `small_sched`,
   given `60·P ≤ 2^100`);
-* the layout bounds `Wi, hWi, hw` (`wf_cinv_le` through W's `hinge_recurrence`), `Zc, hZc`, `Hη, hη`,
+* the layout bounds `Wi, hWi, hw` (`wf_cinv_le` through `hinge_recurrence`), `Zc, hZc`, `Hη, hη`,
 `Hh, hHh` (`Hh := P` via `hhv`), `hsmall`;
-* the numerical conditions `hK, hMrow, hX` are **replaced** (the old pair `hK`+`hMrow` is unsatisfiable for large
+* the numerical conditions `hK, hMrow, hX` are **replaced** (the pair `hK`+`hMrow` is unsatisfiable for large
   `A`, see `ConvexUnfolding.Nets.TheoremT.NumSplit`) by `hK1 : K1O ≤ 2^M1` with the `A`-free row `hrow1`, and
   `hK2 : 10·g3·(K2O+1) ≤ 2^M2` with `M2 ≤ ell` (`hrow2`); `hX` is dropped by the **fallback**: the Corollary T (i)
-  threshold is `C = t·(XCO + Γ)` (instead of `2^(25+2LF)·t`); `corT_con_body2_fht` recovers the FHT form under
+  threshold is `C = t·(XCO + Γ)` (instead of `2^(25+2LF)·t`); `corT_con_body2_fht` recovers that form under
   `XCO + Γ ≤ 2^(25+2LF)`.
 
-Remaining hypotheses: the identification of the tree with CON's facets and its layout (`hfac, hzL, hzB, hhv, hHa`,
+Remaining hypotheses: the identification of the tree with the constructed facets and its layout (`hfac, hzL, hzB, hhv, hHa`,
 `htL, htB, hnd, hHg, hc0, hc0pos, hh0, hU`), the footprint orientation `hpos`, the box `P` (`hu, hv, ha, hb`,
 `60 P ≤ 2^100`), the layout radius `Rr`, depth `D`, weight mass `Bw`, and `hK1/hrow1`, `hK2/hrow2`.
 `row1_of_det`, `row1_of_ref_guard` give `hrow1` from `M1 ≤ A + ell` or from `M1 ≤ 64000 + 296 Cv + 4L`.
@@ -40,7 +40,7 @@ open Lean.Grind Std ConvexUnfolding.TriangleSemantics ConvexUnfolding.PlaneRigid
   ConvexUnfolding.RationalDevelopmentCertificate ConvexUnfolding.SectionC.DyadicBounds
   ConvexUnfolding.SectionB.FiniteSchedule ConvexUnfolding.SectionC ConvexUnfolding.SectionI.PropW
 
-/-! ## Constants of CON's reference -/
+/-! ## Constants of the reference -/
 
 /-- `Smin := 2^-(8 Cp)`. -/
 def SminC (o : SectionD.BinarySourceAssembly.Output) : Rat := 1/power (8*Con.Cp o)
@@ -51,13 +51,13 @@ def ZcO (P : Rat) (o : SectionD.BinarySourceAssembly.Output) : Rat := ZcC P (Smi
 def HηO (P : Rat) (o : SectionD.BinarySourceAssembly.Output) : Rat := HetaC P (SminC o) (DminC o)
 def g3O (P : Rat) (o : SectionD.BinarySourceAssembly.Output) : Rat := g3Const P (SminC o) (DminC o)
 def VbO (P : Rat) (D : Nat) (o : SectionD.BinarySourceAssembly.Output) : Rat := VbC (WiO P o) P (ZcO P o) (HηO P o) D
-/-- `t`-coefficient (Theorem T remainder / t), CON instance. -/
+/-- `t`-coefficient (Theorem T remainder / t), for the constructed body. -/
 def K1O (P Bw Rr : Rat) (D : Nat) (o : SectionD.BinarySourceAssembly.Output) : Rat :=
   K1C (WiO P o*HηO P o) (WiO P o) P (ZcO P o) (HηO P o) Bw (2*Bw*Rr) (2*Bw*VbO P D o) (2*Bw*Rr) (2*Bw*VbO P D o) D
-/-- `ρ`-coefficient, CON instance. -/
+/-- `ρ`-coefficient, for the constructed body. -/
 def K2O (P Bw Rr : Rat) (D : Nat) (o : SectionD.BinarySourceAssembly.Output) : Rat :=
   K2C (WiO P o) P (ZcO P o) Bw (2*Bw*Rr) (2*Bw*Rr) D
-/-- First-order part of Corollary T (i), CON instance. -/
+/-- First-order part of Corollary T (i), for the constructed body. -/
 def XCO (P Bw Rr : Rat) (D : Nat) (o : SectionD.BinarySourceAssembly.Output) : Rat :=
   XC (WiO P o) P (ZcO P o) (HηO P o) Bw Rr D
 
@@ -120,7 +120,7 @@ theorem row1_of_ref_guard (H : Interface.W → Nat) (x : Interface.W) (o : Secti
 
 /-! ## The theorem -/
 
-/-- **Corollary T (FIB's `CorT` form) for CON's body, every `H`, with the reference constants discharged.** -/
+/-- **Corollary T (`CorT` form) for the constructed body, every `H`, with the reference constants discharged.** -/
 theorem corT_con_body2 (H : Interface.W → Nat) (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o)
     (F : Nat) (parent : Nat → Nat) (left right : Nat → Fin 3) (Lay Bod : Nat → Triangle Rat) (c0 : Point Rat)
@@ -131,7 +131,7 @@ theorem corT_con_body2 (H : Interface.W → Nat) (x : Interface.W) (src : Binary
     (hc0 : cmul c0 (hingeVec Bod 0)=hingeVec Lay 0) (hc0pos : 0<sq c0) (hh0 : 0<n1 (hingeVec Lay 0))
     (hHg : ∀ i, 0<i → i<F → Hgt i 0=Hgt (parent i) (left i) ∧ Hgt i 1=Hgt (parent i) (right i))
     (hU : FirstOrderField F parent left right Lay Hgt U)
-    -- identification of the tree's faces with CON's facets (labels and orientation)
+    -- identification of the tree's faces with the constructed facets (labels and orientation)
     (hfac : ∀ i, i<F → fac i ∈ o.facets)
     (hzL : ∀ i, i<F → HasRatio (Lay i) (refZ fac i))
     (hzB : ∀ i, i<F → HasRatio (Bod i) (bodZ (tSched H x) fac i))
@@ -168,11 +168,11 @@ theorem corT_con_body2 (H : Interface.W → Nat) (x : Interface.W) (src : Binary
   have hDm : ∀ i, i<F → DminC o ≤ det (PropW.faceU ((fac i).value 0)) (PropW.faceV ((fac i).value 0)) :=
     fun i hi => (hRB i hi).1
   have hg3 : 0 ≤ g3O P o := g3Const_nonneg P _ _ hP0 hS0 hD0
-  -- W3's smallness conditions from the schedule
+  -- The smallness conditions from the schedule
   have hsf := Val.schedule_facts H x o hr
   have hsm := small_sched o.certificate.error (Con.schedule H x).k (Con.Cp o) P hsf.1
     (Nat.le_trans (Nat.mul_le_mul_left 296 (Con.Cp_le_Cv o)) hsf.2) hP0 hP100 (tSched H x) (PropW.squeeze_sq _)
-  -- the G3 remainder (W3)
+  -- the G3 remainder
   have hσ : ∀ i, i<F → n1 (bodSigma (tSched H x) fac i) ≤
       s2C P (SminC o) (DminC o) o.certificate.error*(tSched H x*tSched H x) := by
     intro i hi
@@ -396,7 +396,7 @@ theorem corT_con_body2 (H : Interface.W → Nat) (x : Interface.W) (src : Binary
   rw [hXC]
   grind
 
-/-- FHT's threshold `2^(25+2LF)·t` under `XCO + Γ ≤ 2^(25+2LF)`. -/
+/-- The threshold `2^(25+2LF)·t` under `XCO + Γ ≤ 2^(25+2LF)`. -/
 theorem corT_con_body2_fht (H : Interface.W → Nat) (x : Interface.W) (o : SectionD.BinarySourceAssembly.Output)
     (F : Nat) (Bod Lay : Nat → Triangle Rat) (U : Nat → Fin 3 → Point Rat) (P Bw Rr : Rat) (D : Nat)
     (h : CorTF F Bod Lay U (AdmW Bw)

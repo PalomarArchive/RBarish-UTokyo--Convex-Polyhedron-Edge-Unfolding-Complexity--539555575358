@@ -13,8 +13,8 @@ Module `ConvexUnfolding.Nets.Registered.Gradients`.
 `SourceReferenceGradients.referenceGradients prev ps` (literal `reference_gradients`: one
 `solve2` edge gradient per consecutive pair of samples `(Y,H)`, then the terminal gradient
 `(0, -H/Y)` of the last sample) equals `firstGradient prev ps :: tailGradients prev ps`
-(`referenceGradients_decomposition`, inherited). Requested by REG's `constructW` design
-(the design notes §11 item 4: gradient constants as template slots).
+(`referenceGradients_decomposition`, inherited). `constructW` uses these gradient constants
+as template slots.
 
 `gradW` on `pairWords prevSample (encodeList samples)`:
 * a counter loop writes the consecutive pairs (`zstep`, `iterateWord_polyTime_of_counter`);
@@ -28,8 +28,8 @@ Proved (every `PolyTime` on all input words):
   `ListRel GradRep gws (referenceGradients prev ps)`; in particular its head represents
   `firstGradient prev ps` and its tail `tailGradients prev ps` (`gradW_first_tail`).
 
-Not provided: a registered `SourceConstructor.sourceHeights` (the samples themselves: backward
-target pass, first-success integer-root rounding search, affine heights). See the design notes.
+The samples themselves (`SourceConstructor.sourceHeights`: backward target pass, first-success
+integer-root rounding search, affine heights) are not computed in this module.
 -/
 
 @[expose] public section

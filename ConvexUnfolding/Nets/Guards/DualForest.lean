@@ -26,8 +26,8 @@ Proved here (axioms `propext`, `Classical.choice`, `Quot.sound` only):
   kept spokes (three: a cycle; two: contract; one: delete the leaf, contract, re-route the cut edge
   through `n`; none: delete two leaves, re-route the two cut edges as a star at `n`);
 * `base_good`, `base_claim`: the single face `{0,1,2}`;
-* `transfer_claim`: `Claim` transfers along a vertex relabelling that is injective on the vertices,
-  between two face predicates whose faces correspond with relabelled vertex sets.
+* `transfer_claim`: `Claim` transfers along a vertex relabeling that is injective on the vertices,
+  between two face predicates whose faces correspond with relabeled vertex sets.
 
 Nothing about the concrete template, guards, masks or geometry is stated here.
 -/
@@ -133,7 +133,7 @@ theorem reach_map {Kp Kq : Nat → Nat → Prop} {T U : α → Prop} (φ : α �
     · rw [← e]; exact ih
     · exact Reach.tail ih ha'
 
-/-- Leaf deletion: a face with at most one neighbour is avoided by paths between other faces. -/
+/-- Leaf deletion: a face with at most one neighbor is avoided by paths between other faces. -/
 theorem reach_leaf {Kp : Nat → Nat → Prop} {T : α → Prop} (fl : α)
     (hu : ∀ h h', Adj mem Kp T fl h → Adj mem Kp T fl h' → h = h') {p q : α}
     (hr : Reach mem Kp T p q) (hp : p ≠ fl) :
@@ -1149,7 +1149,7 @@ theorem step_claim (H : StepGeom mem T T' f f1 f2 f3 a b c n) (hC : Claim mem n 
 
 end Step
 
-/-! ## The single face, and transfer along a relabelling -/
+/-! ## The single face, and transfer along a relabeling -/
 
 section Base
 variable {α : Type} {mem : α → Nat → Prop}
@@ -1172,11 +1172,11 @@ end Base
 section Transfer
 variable {α β : Type} {mem : α → Nat → Prop} {mem' : β → Nat → Prop}
 
-/-- `s` is the face `t` relabelled by `σ`. -/
+/-- `s` is the face `t` relabeled by `σ`. -/
 def Corr (mem : α → Nat → Prop) (mem' : β → Nat → Prop) (σ : Nat → Nat) (t : α) (s : β) : Prop :=
   ∀ w, mem' s w ↔ ∃ u, mem t u ∧ σ u = w
 
-/-- Hypotheses of a relabelling: `σ` injective on the vertices, faces correspond both ways, faces
+/-- Hypotheses of a relabeling: `σ` injective on the vertices, faces correspond both ways, faces
 of `U` determined by their vertex sets. -/
 def Relabel (mem : α → Nat → Prop) (mem' : β → Nat → Prop) (n : Nat) (σ : Nat → Nat)
     (T : α → Prop) (U : β → Prop) : Prop :=
@@ -1288,7 +1288,7 @@ theorem relabel_vert (hG : Good mem n T) (hR : Relabel mem mem' n σ T U) {s : �
   obtain ⟨u, hu, e⟩ := (hc w).1 hw
   exact ⟨u, hG.1 t u ht hu, e⟩
 
-/-- **Transfer of the rim-forest conclusion along a relabelling.** -/
+/-- **Transfer of the rim-forest conclusion along a relabeling.** -/
 theorem transfer_rim (hG : Good mem n T) (hC : Claim mem n T) (hR : Relabel mem mem' n σ T U)
     {Kp' : Nat → Nat → Prop} (hS : Symm Kp') (hc : Conn mem' Kp' U) (hF : Forest mem' Kp' U) :
     RimRes mem n (fun u v => Kp' (σ u) (σ v)) T :=

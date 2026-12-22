@@ -5,7 +5,7 @@ public import ConvexUnfolding.Nets.TheoremT.ExteriorPhysicalRows
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
-# The labelled raw source and exterior placement orders
+# The labeled raw source and exterior placement orders
 
 All corners of the source patch and the reflected exterior appear in one
 rigid frame. Their actual traversal corner orders identify both the shared hinge

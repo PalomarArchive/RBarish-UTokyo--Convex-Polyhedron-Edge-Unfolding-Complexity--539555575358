@@ -67,7 +67,7 @@ theorem all_b_contains (q : Nat) (hq : q < 1797) :
   apply Bool.eq_iff_iff.mpr
   simp [List.mem_filter, List.mem_range, hq]
 
-/-- The formerly open closed three-tree Boolean is now proved. -/
+/-- The closed three-tree check `PartsOK` holds. -/
 theorem parts_ok : PartsOK := by
   obtain ⟨hb0, hb1, hb2, hl0, hl1, hl2⟩ := all_bridge_labels
   have h0 := all_partIdx (I0 (portIdx 0)).1 hb0

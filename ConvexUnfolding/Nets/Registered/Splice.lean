@@ -12,7 +12,7 @@ Module `ConvexUnfolding.Nets.Registered.Splice`.
 
 `splice fixed source = source.take 1 ++ (fixed.drop 1).take 561 ++ source.drop 1 ++ fixed.drop 562`
 is the emission order of `fullLabels` and of the facet list of the reference constructor
-(requested by REG's `constructW` design, the design notes §11 item 4).
+(used by `constructW`).
 
 Proved (every `PolyTime` on all input words):
 * `takeW k`, `dropW k` (fixed `k`): `takeW_spec : takeW k (encodeList xs) = encodeList (xs.take k)`,

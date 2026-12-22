@@ -10,12 +10,12 @@ Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.PropW.LocalCert`, namespace `ConvexUnfolding.SectionI.PropW.LocalComb`.
 
-The fixed faces of X2 are input-independent up to the source shift: EXT's `asmData_local`
+The fixed faces of X2 are input-independent up to the source shift: `asmData_local`
 relabels `fixedL N`/`retainedPairs N e` to the 1800 local faces through the strictly increasing
 `phiN N`. On the local side one kernel certificate (`certE`, `certR k`, `certC`: linear passes with
 64-block lookups; data in `ConvexUnfolding.Nets.PropW.LocalData`) fixes Python `tree_parts` at the canonical mask `e0`:
 
-* `localPairs_fast`, `localFast_eq`: EXT's `localPairs e0` is the literal `Ec.flatten`
+* `localPairs_fast`, `localFast_eq`: `localPairs e0` is the literal `Ec.flatten`
   (`bit e0 x` read as `e0Mask.testBit x`, `E0`/`I0` as block lookups);
 * `certE_true`, `certR0`–`certR5`, `certC_true`: the certificate passes (`decide +kernel`, in eight
   separate declarations to bound the kernel's memory);

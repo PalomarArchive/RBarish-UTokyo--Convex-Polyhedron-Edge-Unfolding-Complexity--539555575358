@@ -214,7 +214,7 @@ theorem squeeze_sq_height (k : Nat) : Height (2*k) (Con.squeezeOf k*Con.squeezeO
   have := height_mul hs hs
   rwa [show k+k=2*k by omega] at this
 
-/-- **SB's register-level obligation `RegBitsSource`**: every register of every
+/-- **The register-level bound `RegBitsSource`**: every register of every
 source-fan facet circuit of `reference H x` has `ratBits` of its value at `u = 4^-k` at most
 `2159394272·(k + n²) + 30950745`, `n = |x| + H x`. -/
 theorem source_reg_bits : Con.RegBitsSource 2159394272 30950745 := by

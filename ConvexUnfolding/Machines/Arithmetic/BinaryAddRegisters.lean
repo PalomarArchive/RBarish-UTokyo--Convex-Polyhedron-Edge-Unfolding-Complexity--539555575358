@@ -7,7 +7,7 @@ public import ConvexUnfolding.Machines.GammaLift
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-A proved register permutation reuses the frozen binary adder in a
+A proved register permutation reuses the binary adder in a
 shift-and-add multiplier. The imported lift theorem is generic exact-time
 instruction simulation; no gamma-decoder instruction is executed here.
 -/

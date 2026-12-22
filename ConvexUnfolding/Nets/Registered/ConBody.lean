@@ -8,13 +8,13 @@ public import ConvexUnfolding.Nets.Body.SizeBounds
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# REG composition on the frozen CON definitions
+# The registered constructor on the constructed body
 
 Module `ConvexUnfolding.Nets.Registered.ConBody`.
 
-Instantiates the generic constructor of `ConvexUnfolding.Nets.Registered.Composition` at CON's frozen
-`Con.physicalBody` / `Con.bodyData`, and gives
-the registered pieces of `Con.physicalPoint` and `Con.facetRecord` for a fixed circuit.
+Instantiates the generic constructor of `ConvexUnfolding.Nets.Registered.Composition` at
+`Con.physicalBody` / `Con.bodyData`, and gives the registered pieces of `Con.physicalPoint` and
+`Con.facetRecord` for a fixed circuit.
 
 Proved:
 * `squeezeW`, `paramW`: from a unary word of length `k`, words representing `Con.squeezeOf k`
@@ -24,13 +24,12 @@ Proved:
   whenever `sw` represents `s`; hence `pointW (vertexE3 o v)` represents `Con.physicalPoint o s v`
   (`pointW_physicalPoint`);
 * `areaW f`: represents the area field `2 * value (s*s) (physicalArea f)` of `Con.facetRecord`;
-* `CoreSpec coreW H`: the remaining obligation, stated on the frozen `Con.physicalBody`;
+* `CoreSpec coreW H`: the obligation on the core program, stated on `Con.physicalBody`;
 * `bodyW_meaning_con`: `CoreSpec` + `heightW` value/bound ⇒
   `Interface.BodyMeaning (bodyWOf c d heightW coreW) encodeData (Con.bodyData H)`;
 * `bodyW_polyTime_con`: `PolyTime heightW`, and `PolyTime coreW` under `Con.SizeBoundsStatement`,
-  give `PolyTime (bodyWOf c d heightW coreW)` under `Con.SizeBoundsStatement`
-;
-* `reg_contract_con`: the three REG obligations of `Interface.reduction_from_contract` at
+  give `PolyTime (bodyWOf c d heightW coreW)` under `Con.SizeBoundsStatement`;
+* `reg_contract_con`: the three constructor obligations of `Interface.reduction_from_contract` at
   `bodyData = Con.bodyData H`, from the above hypotheses.
 
 The fixed-circuit programs here do not cover the input-dependent source circuits.
@@ -102,7 +101,7 @@ theorem pointW_represents (e : E3) {sw : W} {s : Rat} (h : Represents sw s) :
   · simpa [pointW] using evalW_represents e.y hu
   · simpa [pointW] using Represents.mul h (evalW_represents e.z hu)
 
-/-- The fixed-circuit program of vertex `v` represents CON's physical point. -/
+/-- The fixed-circuit program of vertex `v` represents the physical point. -/
 theorem pointW_physicalPoint (o : SectionD.BinarySourceAssembly.Output) (v : Nat) {sw : W} {s : Rat}
     (h : Represents sw s) : RepresentsPoint (pointW (Con.vertexE3 o v) sw) (Con.physicalPoint o s v) :=
   pointW_represents _ h
@@ -118,9 +117,9 @@ theorem areaW_facetRecord (q : SectionC.HistoryPlan.Labels) (f : SectionC.Litera
     {sw : W} {s : Rat} (h : Represents sw s) : Represents (areaW f sw) (Con.facetRecord s (q,f)).2 :=
   evalW_represents _ (squareW_represents h)
 
-/-! ## Composition on the frozen CON body -/
+/-! ## Composition on the constructed body -/
 
-/-- **The remaining core obligation**, on CON's frozen `physicalBody`: on every valid word, the
+/-- **The core obligation**, on `physicalBody`: on every valid word, the
 core program fed with the word and the coefficient height in unary represents the physical body. -/
 def CoreSpec (coreW : W → W) (H : W → Nat) : Prop :=
   ∀x src, BinarySource.parse x=some src →
@@ -138,7 +137,7 @@ theorem bodyW_polyTime_con (c d : Nat) (heightW coreW : W → W) (hh : PolyTime 
     PolyTime (bodyWOf c d heightW coreW) :=
   bodyWOf_polyTime c d heightW coreW hh (hc hs)
 
-/-- **REG's three obligations of `Interface.reduction_from_contract`** at `bodyData = Con.bodyData H`,
+/-- **The three constructor obligations of `Interface.reduction_from_contract`** at `bodyData = Con.bodyData H`,
 for the constructor `bodyWOf c d heightW coreW`. -/
 theorem reg_contract_con (c d : Nat) (heightW coreW : W → W) (H : W → Nat)
     (hs : Con.SizeBoundsStatement) (hh : PolyTime heightW)

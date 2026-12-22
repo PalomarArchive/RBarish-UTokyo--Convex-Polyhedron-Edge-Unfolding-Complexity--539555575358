@@ -12,7 +12,7 @@ The fixed roots, layout boxes, genuine common-corner indices, and signed edge
 directions are discharged from the literal classifier. The only source-data
 premises are the mass and centered-moment estimates proved separately for the
 scanned source constructor. Binding the aggregate model to the actual whole
-tree field is still the distinct port-holonomy theorem.
+tree field is the distinct port-holonomy theorem.
 -/
 
 @[expose] public section

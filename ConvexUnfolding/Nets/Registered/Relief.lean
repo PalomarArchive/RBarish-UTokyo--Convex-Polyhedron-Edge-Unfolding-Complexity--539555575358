@@ -18,7 +18,7 @@ and `-ρ_L` otherwise, and `corr_k = ε·ξ^(k+1)` for the two active guards `g 
 perturbed reliefs) and `0` otherwise; the last three entries are the `floor_sqrt` baselines.
 
 `reliefW` evaluates this vector on the input `pairWords x (1^H)`:
-* a context word with the seven ingredients is computed once from S's registered programs
+* a context word with the seven ingredients is computed once from the registered programs
   (`upperW`, `lowerW`, `epsW`, `xiW`, `baselineW i`) at `T = targetW x` (`ConvexUnfolding.Nets.Registered.Target`),
   `N = nW x` and the unary `H`;
 * for every fixed index `k` a fixed registered rational expression `entryW k` of the context

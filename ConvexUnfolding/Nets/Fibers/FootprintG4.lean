@@ -7,7 +7,7 @@ public import ConvexUnfolding.Nets.Exterior.ExteriorMesh
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Footprint constants of AMB Lemma 4.4, checked by the kernel
+# Footprint constants of Lemma 4.4, checked by the kernel
 
 Data (all inherited, none new): the footprint `x, y` of every fixed vertex label from the certificate table `Cert.vtab` (`x = X/glob.dx`; bound to the actual inherited geometry by
 `Cert.macro_ok`/`births_ok` through `FacetRel`), the 1,797 source-free faces
@@ -16,8 +16,8 @@ Data (all inherited, none new): the footprint `x, y` of every fixed vertex label
 helpers `vertexStart .. vertexStart+67`).
 
 For root `X_c` (`c = 0, 1, 2`, own guard `guards[c]`) the **candidates** are the helpers of the
-own guard that share an upper guard face with `X_c` (the possible parents `y` of `X_c`, AMB
-Lemma 4.3). `D_c = O − X_c`, `O = (1/2, δ(1+δ)/(1+2δ))` the circumcentre of the roots. Proved by
+own guard that share an upper guard face with `X_c` (the possible parents `y` of `X_c`,
+Lemma 4.3). `D_c = O − X_c`, `O = (1/2, δ(1+δ)/(1+2δ))` the circumcenter of the roots. Proved by
 `decide +kernel` (`g4_ok`) and unpacked (`g4_spec`): for every candidate `y`, with `e = p_y − X_c`,
 
 * `e·D_c > 1/32` (`c = 0, 1`), `e·D_2 > 1/16` (`c = 2`);
@@ -46,7 +46,7 @@ def pt (v : Nat) : Rat × Rat :=
 
 /-- `δ = 2^-120`. -/
 def delta : Rat := 1/(2:Rat)^120
-/-- The circumcentre of the three roots. -/
+/-- The circumcenter of the three roots. -/
 def O : Rat × Rat := (1/2, delta*(1+delta)/(1+2*delta))
 
 /-- The active guard of root `c`. -/

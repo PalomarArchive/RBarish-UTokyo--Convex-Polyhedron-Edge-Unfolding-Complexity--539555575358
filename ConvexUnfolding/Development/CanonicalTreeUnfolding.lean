@@ -42,7 +42,7 @@ theorem interior_frontSwap (a b c p : Point K) :
     · rw [hp]
       apply Prod.ext <;> unfold combination <;> grind
 
-/-- Cyclic corner relabelling preserves the positive barycentric interior. -/
+/-- Cyclic corner relabeling preserves the positive barycentric interior. -/
 theorem interior_cycle (a b c p : Point K) :
     Interior (⟨b,c,a⟩ : Triangle K) p ↔ Interior ⟨a,b,c⟩ p := by
   constructor
@@ -265,7 +265,7 @@ theorem hingeView_nondegenerate (q : Triangle K) (i j : Fin 3) (hij : i≠j)
   all_goals simp [hingeView,remaining,corner,Nondegenerate,orient] at *
   all_goals grind
 
-/-- Relabelling just the parent by a genuine edge view preserves disjointness. -/
+/-- Relabeling just the parent by a genuine edge view preserves disjointness. -/
 theorem hingeView_disjoint (q r : Triangle K) (i j : Fin 3) (hij : i≠j)
     (hdis : InteriorsDisjoint q r) : InteriorsDisjoint (hingeView q i j) r := by
   intro p ⟨hq,hr⟩

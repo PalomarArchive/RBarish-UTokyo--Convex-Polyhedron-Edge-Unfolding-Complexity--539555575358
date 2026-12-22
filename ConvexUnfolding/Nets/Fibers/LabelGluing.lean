@@ -8,7 +8,7 @@ Released under Apache-2.0.
 
 # Label partition and gluing (Lemmas 3.4 and 3.7)
 
-The design notes, Lemmas 3.4 and 3.7, on an
+Lemmas 3.4 and 3.7 of the design notes, on an
 abstract full dual graph whose source part is the actual source patch of
 `ConvexUnfolding.Nets.Fibers.SourcePatchDual` and whose exterior part is arbitrary data.
 

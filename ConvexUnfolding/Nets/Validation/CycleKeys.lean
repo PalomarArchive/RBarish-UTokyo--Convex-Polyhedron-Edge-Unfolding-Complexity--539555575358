@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.Validation.CycleData
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# (C) data: the required face keys, materialised
+# (C) data: the required face keys, materialized
 
 Module `ConvexUnfolding.Nets.Validation.CycleKeys`. One kernel check: `reqKeys_eq`, which says
 the keys of all cycle and path triangles equal the literal `reqKeysLit`.

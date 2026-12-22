@@ -22,15 +22,15 @@ Proved (no hypothesis beyond Theorem V's specification `TheoremVSpec (Con.bodyDa
   numbering;
 * `src_fixed`: for `N ≥ 2`, the only source-internal label whose two faces are both fixed is
   `srcEdge 0 = (2,285)`, with faces `0, 1` (= `hinge20 N`); this is false for `N = 1`
-  (script check the reference program), and the body has `N = srcN x = 3·triples ≥ 3`;
+  (checked by the reference program), and the body has `N = srcN x = 3·triples ≥ 3`;
 * `srcWord_bit0`: the forward source word always retains the rung `X2A_0`;
 * `facet_two_labels`: two distinct facets of a body mesh share at most one edge label;
 * **`asmMatch_body`**: `NGForward.AsmMatchSpec (fun x => meshOf (Con.bodyData H x))`, i.e. every
   assembly of a decoded `e` is duplicate-free, inside the mesh, and its view's retained pairs are
   exactly the forward-mask-retained body edges inside it (`ViewMatches`). The weak-acceptance
   hypothesis of `AsmMatchSpec` is not used;
-* **`ngForward_body`**: `Hyp.NGForwardSpec` for the body mesh from EXT's `h1`, `hasm`, the
-  contract's `hParse`, FIB's weak `UaForwardSpec` and `TheoremVSpec` (via SL3's
+* **`ngForward_body`**: `Hyp.NGForwardSpec` for the body mesh from `h1`, `hasm`, the
+  contract's `hParse`, the weak `UaForwardSpec` and `TheoremVSpec` (via
   `ngForward_of_matches` and `body_cornersDistinct`).
 
 -/
@@ -167,7 +167,7 @@ theorem body_edgeLabels : edgeLabels (faceLabels (Con.bodyData H x))=fullLabels 
     rw [ConvexUnfolding.SectionI.Interface.srcN_of_parse hx]; exact ExteriorCount.nSrc_pos x src hx
   obtain ⟨hhull, _, _, _⟩ := ConvexUnfolding.HullEdgeIncidence.meshFromData_decomposition _ m hmd
   exact ConvexUnfolding.SectionI.CanB.edgeLabels_eq _ m hmd _ hN
-    (ConvexUnfolding.SectionI.CanB.facesRealise_of_perm _ _
+    (ConvexUnfolding.SectionI.CanB.facesRealize_of_perm _ _
       (ConvexUnfolding.HullFacetUniqueness.hullFacets_nodup _ _ hhull)
       (ConvexUnfolding.SectionI.CanB.faceLabels_bodyData_perm H x src hx))
 

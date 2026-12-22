@@ -12,17 +12,17 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.TheoremT.Lower`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
 **Why.** The hypothesis `hpos` of `corT_con_body2 … 6` (every tree face has `det(u, v) > 0` at `t = 0` in its
-stored corner order) cannot hold for a spanning tree of CON's mesh: by exact evaluation,
+stored corner order) cannot hold for a spanning tree of the constructed mesh: by exact evaluation,
 1236 of the 1798 `labels14` triples have negative footprint determinant in the
-vtab footprint, and the fixed facets of `o.facets` are cyclic rotations of them (VAL's `FixCell`).
+vtab footprint, and the fixed facets of `o.facets` are cyclic rotations of them (`FixCell`).
 These are the lower faces of the nearly flat body; in a development they appear reflected, so their
 layout ratio (in stored order) is the **conjugate** footprint ratio. This module provides the algebra
-for the repair:
+for these faces:
 
 * `footRatio_neg`, `firstRatio_neg`: `footRatio u v (−D) = conj (footRatio u v D)`, same for `firstRatio`;
-* **`final_face_expansion_lower`**: W3's G3 for a facet with `det(u, v) ≤ −Dmin < 0`:
+* **`final_face_expansion_lower`**: estimate G3 for a facet with `det(u, v) ≤ −Dmin < 0`:
   `n1 (finalRatio … − conj (zOf u v) − t·conj (etaOf u v a b)) ≤ g3Const P Smin Dmin·(4·2^A t² + t²)`
-  (W3's `final_face_expansion` at `D = −det u v`; no new analysis);
+  (`final_face_expansion` at `D = −det u v`);
 * `ratioEqs_conj`: `RatioEqs` is invariant under conjugating `z, η` and replacing the hinge by any `h'` with
   `sq h' = sq h`;
 * `n1_le_16_of_sq`: a hinge with `sq h = sq u`, `n1 u ≤ 8` has `n1 h ≤ 16` (so `Hh = 16` survives rotation).
@@ -55,7 +55,7 @@ theorem firstRatio_neg (u v : Point Rat) (a b D : Rat) :
 
 theorem footRatio_det (u v : Point Rat) : footRatio u v (det u v)=zOf u v := rfl
 
-/-- **W3's G3 for a negatively oriented facet** (conjugated reference ratio and first-order term). -/
+/-- **Estimate G3 for a negatively oriented facet** (conjugated reference ratio and first-order term). -/
 theorem final_face_expansion_lower (H : Interface.W → Nat) (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o)
     (f : LiteralStellarBirth.EFacet) (hf : f∈o.facets) (P Smin Dmin : Rat)

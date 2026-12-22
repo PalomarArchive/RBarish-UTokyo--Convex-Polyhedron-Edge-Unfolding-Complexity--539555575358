@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.Exterior.CrossAssembly
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# X1 modelling point: Python's integer rescaling in `classify_pair` is harmless
+# X1 modeling point: Python's integer rescaling in `classify_pair` is harmless
 
 Python `classify_pair` evaluates the box gaps on the integer
 points `D·p` (`integer_points`, `common_denominator = D`) and every axis gap as

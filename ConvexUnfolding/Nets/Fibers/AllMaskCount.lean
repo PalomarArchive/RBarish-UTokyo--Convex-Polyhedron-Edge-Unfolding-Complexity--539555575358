@@ -10,7 +10,7 @@ Released under Apache-2.0.
 
 # The all-mask count identity, conditional on named geometric hypotheses
 
-Formal counterpart of the design notes Sections 3 and 8 (addendum, Gap C) for the actual compiled CNS source (`BinarySource.parse`,
+Formal counterpart of the counting argument of the design notes for the actual compiled CNS source (`BinarySource.parse`,
 `BinarySource.compileSource`, unchanged `BinarySource.count`).
 
 Proved here (all combinatorics unconditional, for every input):
@@ -148,7 +148,7 @@ end Source
 
 /-! ### The all-mask theorem -/
 
-/-- Combinatorial data of the scheduled body's labelled mesh (data only; every
+/-- Combinatorial data of the scheduled body's labeled mesh (data only; every
 property is a named hypothesis of the theorems below). `nE` labels in sorted
 order, of which `nX` exterior labels and `9r` source-internal labels; `nQ`
 source-free faces; `extEnds` the faces of each exterior label; the three ports

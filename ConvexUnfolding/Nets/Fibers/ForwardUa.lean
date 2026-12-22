@@ -10,7 +10,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 # Forward rejection with actual reference provenance
 
-This additive interface restricts the row obligation to the actual reference
+This interface restricts the row obligation to the actual reference
 geometry and field supplied by S6. The inherited unrestricted TData2 row
 specifications are unchanged. The separating row and class-1 geometry remain
 explicit hypotheses; this module proves their consumer, not those hypotheses.

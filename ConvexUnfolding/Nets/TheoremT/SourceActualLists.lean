@@ -8,7 +8,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 # Capped source lists are the actual constructor lists
 
-The port holonomy aggregates and the scanned mass/moment estimates now use
+The port holonomy aggregates and the scanned mass/moment estimates use
 literally identical curvature and sample lists of the same reference output.
 -/
 

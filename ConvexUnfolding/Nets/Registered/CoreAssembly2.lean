@@ -8,13 +8,13 @@ public import ConvexUnfolding.Nets.Heights.HeightW
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Revised core assembly (bounded piece specifications)
+# Core assembly with bounded piece specifications
 
-Module `ConvexUnfolding.Nets.Registered.CoreAssembly2`. The second-pass module
-`ConvexUnfolding.Nets.Registered.CoreAssembly` is kept unchanged. Its hypotheses `LabelsSpec` and
+Module `ConvexUnfolding.Nets.Registered.CoreAssembly2`. In
+`ConvexUnfolding.Nets.Registered.CoreAssembly`, the hypotheses `LabelsSpec` and
 `PointsValSpec`/`RecordsValSpec` are not jointly satisfiable with `PolyTime`: the label list of
 a binary `N` is exponentially long, and an unbudgeted exact evaluator has no polynomial bound.
-This module replaces them with:
+This module uses instead:
 
 * `LabelsSpecU labelsW`: input **unary** `N` (`List.replicate n true`). The core feeds
   `unaryClampW (pairWords N (budgetW 12 0 x))`, exact because `srcN x ≤ 12|x|` on valid words
@@ -23,25 +23,21 @@ This module replaces them with:
   component. The meaning is required only when the squeeze and every register value have
   canonical size `ratSize ≤ |B|` (`NodesFit`).
 * `EvalFit P cE dE H`: on valid words, the actual registers of `constructW`'s program fit the
-  budget `budgetW cE dE (pairWords x 1^H)`. This is REG's obligation, to be discharged from
-  `Con.SizeBoundsStatement`.
+  budget `budgetW cE dE (pairWords x 1^H)`. It is an explicit hypothesis of this
+  module.
 
 Proved: `srcN_le`, `coreWOf'_polyTime`, **`coreWOf_spec'`**, `bodyWWith'`, `bodyWWith'_polyTime`,
-`bodyWWith'_meaning`, `reg_contract'`. These have the design notes types once the pieces are given.
+`bodyWWith'_meaning`, `reg_contract'`.
 
-Why the revised hypotheses are compatible with `PolyTime` (argued, not machine-checked):
+Remarks on these hypotheses and `PolyTime` (not part of the proof):
 * `LabelsSpecU` asks, for an input of length `n`, for `1798+2n` label triples with labels `< 901+n`
   (`fullLabels`); its output length is `O(n log n)`.
 * `PointsValSpec'` and `RecordsValSpec'` constrain the output only when every value involved has
   size `≤ |B|`, and `B` is part of the input. A budgeted evaluator (`budgetedW`) is polynomial on
   every input and correct on fitting inputs.
-* The REG2 specs `CpCvWSpec` and `VertexWSpec` constrain only inputs with `value nw = nOf o`, and
-  `CircuitsRep` forces the circuit word to be at least as long as the facet list (`1798+2N` entries).
-  So their outputs are polynomial in the input length.
-* `CertWSpec` and `SqueezeWSpec` have binary outputs of the exact values. `SqueezeWSpec` is
-  arithmetic on binary inputs (sums and maxima of linear terms).
-* `CertWSpec` needs the certificate exponents to be computable within the budget implied by
-  `Con.SizeBoundsStatement`. This is REG2's concern and is flagged in the design notes.
+* `SqueezeWSpec` is arithmetic on binary inputs (sums and maxima of linear terms).
+* `ConvexUnfolding.Nets.Registered.CoreAssembly4` replaces `VertexWSpec`, `CpCvWSpec` and
+  `CertWSpec` by bounded variants, and the final constructor uses its program `coreW4`.
 -/
 
 @[expose] public section
@@ -58,7 +54,7 @@ open ConvexUnfolding.SectionF.SupportingPlaneProgram (Represents RepresentsPoint
 open ConvexUnfolding.SectionC.ExprSafety (E3)
 open ConvexUnfolding.SectionC.CircuitProgram (Node)
 
-/-! ## Revised piece specifications -/
+/-! ## Piece specifications -/
 
 /-- Canonical binary size of a rational (sign-free): numerator and denominator digits. -/
 def ratSize (q : Rat) : Nat := (natBits q.num.natAbs).length+(natBits q.den).length
@@ -88,7 +84,7 @@ def RecordsValSpec' (recordsValW : W → W) : Prop :=
       ∃rws, recordsValW (pairWords B (pairWords cw (pairWords sw (encodeList lws))))=encodeList rws ∧
         ListRel RepresentsFace rws ((qs.zip fs).map (Con.facetRecord s))
 
-/-- The actual registers of `constructW`'s program fit the evaluation budget (REG obligation). -/
+/-- The actual registers of `constructW`'s program fit the evaluation budget. -/
 def EvalFit (constructW : W → W) (cE dE : Nat) (H : W → Nat) : Prop :=
   ∀x src, BinarySource.parse x=some src → ∀o, Con.reference H x=some o → ∀nodes : List Node,
     CircuitsRep (constructW (pairWords x (List.replicate (H x) true))) nodes o.facets →
@@ -98,13 +94,13 @@ def EvalFit (constructW : W → W) (cE dE : Nat) (H : W → Nat) : Prop :=
         (Con.squeezeOf (Con.schedule H x).k*Con.squeezeOf (Con.schedule H x).k) n.expression)≤
         cE*(pairWords x (List.replicate (H x) true)).length+dE
 
-/-- All revised piece specifications at height `H`. -/
+/-- All piece specifications at height `H`. -/
 def CorePieces.AllSpecs' (P : CorePieces) (H : W → Nat) : Prop :=
   NTSpec P.ntW ∧ ConstructSpec P.constructW H ∧ LabelsSpecU P.labelsW ∧ PointsValSpec' P.pointsValW ∧
     RecordsValSpec' P.recordsValW ∧ CertWSpec P.certW ∧ CpCvWSpec P.cpcvW ∧ SqueezeWSpec P.sqW ∧
     VertexWSpec P.vertW ∧ SortWSpec P.sortW
 
-/-! ## The revised core program -/
+/-! ## The core program -/
 
 namespace CorePieces
 
@@ -121,7 +117,7 @@ def faces' (a : W) : W :=
 
 end CorePieces
 
-/-- **The revised registered core program**. -/
+/-- **The registered core program**. -/
 def coreWOf' (P : CorePieces) (cB dB cE dE : Nat) (a : W) : W :=
   pairWords (P.verts' cB dB cE dE a) (P.faces' cB dB cE dE a)
 
@@ -167,13 +163,13 @@ theorem srcN_le {x : W} {src : BinarySource.Source} (hx : BinarySource.parse x=s
   obtain ⟨p,_,_,_,_,_,_,_,hflen,hfle,_⟩ := Con.construct_spec x src hx 0 0
   omega
 
-/-- **`CoreSpec` of the revised core program**, from the revised piece specifications. -/
+/-- **`CoreSpec` of the core program**, from the piece specifications. -/
 theorem coreWOf_spec' (P : CorePieces) (cB dB cE dE : Nat) (H : W → Nat) (hs : P.AllSpecs' H)
     (hk : KBound cB dB H) (hfit : EvalFit P.constructW cE dE H) : CoreSpec (coreWOf' P cB dB cE dE) H := by
   obtain ⟨hnt,hcon,hlab,hpts,hrec,hcert,hcpcv,hsq,hvert,hsort⟩ := hs
   intro x src hx
   obtain ⟨o,ho⟩ := reference_some H hx
-  -- CON facts about o
+  -- Constructor facts about o
   obtain ⟨p,hp,_,hn,_,_,_,_,hflen,_,hcheck,_,hdom,hstore,_⟩ :=
     Con.construct_spec x src hx (SectionB.FiniteSchedule.compressionBits (H x))
       (1/SectionC.DyadicBounds.power (SectionB.FiniteSchedule.reliefExponent (H x)))
@@ -265,9 +261,9 @@ theorem coreWOf_spec' (P : CorePieces) (cB dB cE dE : Nat) (H : W → Nat) (hs :
   · simpa [Con.physicalBodyAt,Con.records] using hsrel
 
 
-/-! ## The revised constructor at HGT's height -/
+/-! ## The constructor at the coefficient height -/
 
-/-- The registered constructor (revised assembly). -/
+/-- The registered constructor (bounded piece specifications). -/
 def bodyWWith' (P : CorePieces) (cB dB cE dE : Nat) : W → W :=
   bodyWOf 528 1413866 Ext.heightW (coreWOf' P cB dB cE dE)
 
@@ -282,7 +278,7 @@ theorem bodyWWith'_meaning (P : CorePieces) (cB dB cE dE : Nat) (hs : P.AllSpecs
     (fun x _ _ => Ext.heightW_value_all x) (fun x _ _ => Ext.coeffHeight_le_linear x)
     (coreWOf_spec' P cB dB cE dE Ext.coeffHeight hs hk hfit)
 
-/-- **REG's three obligations of `Interface.reduction_from_contract`** (revised assembly). -/
+/-- **The three constructor obligations of `Interface.reduction_from_contract`** (bounded piece specifications). -/
 theorem reg_contract' (P : CorePieces) (cB dB cE dE : Nat) (hp : P.AllPolyTime)
     (hs : P.AllSpecs' Ext.coeffHeight) (hk : KBound cB dB Ext.coeffHeight)
     (hfit : EvalFit P.constructW cE dE Ext.coeffHeight) :

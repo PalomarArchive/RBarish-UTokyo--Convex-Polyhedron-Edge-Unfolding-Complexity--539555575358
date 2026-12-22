@@ -12,31 +12,31 @@ Released under Apache-2.0.
 
 **Indexing.** `trIn m mask = records m (traversal m mask)` is the input of the deterministic
 checker; `trF m mask` is its length (number of tree faces). Faces are named by their tree index and
-corners by the checker's stored order — exactly the setting of TT's `corT_con_body` /
-`corT_con_body2` (`TreeGlued F parent left right Bod`). So TT's `F` is `trF m mask`; nothing has to
+corners by the checker's stored order — exactly the setting of `corT_con_body` /
+`corT_con_body2` (`TreeGlued F parent left right Bod`). So `F` is `trF m mask`; nothing has to
 be related to `m.faces.length` (the module `ConvexUnfolding.Nets.Fibers.CutPerm` explains why the mesh-numbered bundles
 `HR.CutData`/`HR.RootGeom` cannot be instantiated: sorted facet corners).
 
 Definitions (hypothesis bundles, `Prop`):
-* `DevData m mask X Lay V Bw C Γ`: TT's side, `Unfolding (trIn m mask) X` and
+* `DevData m mask X Lay V Bw C Γ`: the development side, `Unfolding (trIn m mask) X` and
   `CorTF (trF m mask) X Lay V (AdmW Bw) C Γ`;
-* `CutCore m mask X Lay V Bw C Γ`: FIB's side of one cut edge (disk data, Lemma H2.1 inputs, the two
+* `CutCore m mask X Lay V Bw C Γ`: the core data of one cut edge (disk data, Lemma H2.1 inputs, the two
   cut faces with arbitrary corner positions `sL`, `sR`, side reserves with threshold `C`, the score
   and `Σκ ≤ 24F`);
 * `RootCoreT N mask c m X Lay V Bw C Γ`: the same at the root `X_c` of a decoded mask (descendant
   list, gluing across retained labels, score conditional on Lemma 4.3);
 * `CutDataT`, `RootDataT`: `∃` development data and core;
-* `C1`, `C2`, `G`: the thresholds of `corT_con_body` (`power(25+2·LF)·tSched`) and of TT2's
+* `C1`, `C2`, `G`: the thresholds of `corT_con_body` (`power(25+2·LF)·tSched`) and of
   `corT_con_body2` (`tSched·(XCO P Bw Rr D o + Γ)`), and `Γ = GammaFHT …`;
   `CutDataT1/2`, `RootDataT1/2`: the bundles with these thresholds.
 
 Proved:
-* `cut_reject_tree`, `check_false_of_core`, `check_false_of_cutDataT` (FHT Theorem H2, tree indexing);
+* `cut_reject_tree`, `check_false_of_core`, `check_false_of_cutDataT` (Theorem H2, tree indexing);
 * `root_reject_tree`, `check_false_of_rootDataT` (Theorem H2 at a root of a decoded mask);
 * `h2a_of_rootDataT`, `h2b_of_cutDataT`: **`H2aSpec`/`H2bSpec`** from the tree-indexed bundles;
 * `cutDataT_of_1`, `cutDataT_of_2`, `rootDataT_of_1`, `rootDataT_of_2`; `devData_of_tt`
-  (TT's conclusion at `F = trF m mask` plus TT's S6 unfolding is `DevData`);
-* labelled translations: `uOf_corner`, `edgeCompat_of_strain`, `glue_of_hinge`, `cyclic_comp`.
+  (the conclusion of Corollary T at `F = trF m mask` plus the S6 unfolding is `DevData`);
+* labeled translations: `uOf_corner`, `edgeCompat_of_strain`, `glue_of_hinge`, `cyclic_comp`.
 
 -/
 
@@ -64,12 +64,12 @@ def trIn (m : MaskAdapter.Mesh) (mask : List Bool) : DeterministicTreeChecker.In
 
 def trF (m : MaskAdapter.Mesh) (mask : List Bool) : Nat := (trIn m mask).length
 
-/-- **TT's side**: an unfolding of the checker records and Corollary T for it. -/
+/-- **The development side**: an unfolding of the checker records and Corollary T for it. -/
 def DevData (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Rat)
     (V : Nat → Fin 3 → Point Rat) (Bw C Γ : Rat) : Prop :=
   Unfolding (trIn m mask) X ∧ CorTF (trF m mask) X Lay V (AdmW Bw) C Γ
 
-/-- **FIB's side of one cut edge** `x → y` (tree-indexed faces, any corner positions). -/
+/-- **The core data of one cut edge** `x → y` (tree-indexed faces, any corner positions). -/
 def CutCore (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Rat)
     (V : Nat → Fin 3 → Point Rat) (Bw C Γ : Rat) : Prop :=
   ∃ (μ Fb : Rat) (pos : Nat → Point Rat) (u : Nat → Nat → Point Rat) (lf : Nat → Nat → Nat)
@@ -109,7 +109,7 @@ theorem admW_e (Bw : Rat) (hB : 1 ≤ Bw) :
   have o : (1 : Rat).abs = 1 := Rat.abs_of_nonneg (by decide)
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> simp only [Bary, bmass, H2W.e0, H2W.e1, H2W.e2, z, o] <;> grind
 
-/-- **FHT Theorem H2 in the tree indexing** (Lemma H2.1, the H2 step, Theorem T as `CorTF`, the cut
+/-- **Theorem H2 in the tree indexing** (Lemma H2.1, the H2 step, Theorem T as `CorTF`, the cut
 edge at any two corners of either face). -/
 theorem cut_reject_tree (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Rat)
     (V : Nat → Fin 3 → Point Rat) (Bw C Γ : Rat) (hD : DevData m mask X Lay V Bw C Γ)
@@ -204,7 +204,7 @@ theorem check_false_of_core (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : N
     hxy hhinge hint hsq hE hL hR hLR sL sR hpL hpR hLa hLb hRa hRb hV0 hV1 hW0 hW1 lam hl0 hl1 hlμ hB
     hccwL hccwR hsL1 hsL2 hsR1 hsR2 hqx hK
 
-/-- Cut data in the tree indexing: development data (TT) and the core (FIB). -/
+/-- Cut data in the tree indexing: development data and the core. -/
 def CutDataT (m : MaskAdapter.Mesh) (mask : List Bool) : Prop :=
   ∃ (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat) (Bw C Γ : Rat),
     DevData m mask X Lay V Bw C Γ ∧ CutCore m mask X Lay V Bw C Γ
@@ -216,7 +216,7 @@ theorem check_false_of_cutDataT (m : MaskAdapter.Mesh) (mask : List Bool) (h : C
 
 /-! ## 2. Theorem H2 at a root of a decoded mask -/
 
-/-- FIB's side at the root `X_c` with parent `y` (descendant list, gluing across retained labels). -/
+/-- The core data at the root `X_c` with parent `y` (descendant list, gluing across retained labels). -/
 def RootCoreT (N : Nat) (mask : List Bool) (c y : Nat) (m : MaskAdapter.Mesh) (X Lay : Nat → Triangle Rat)
     (V : Nat → Fin 3 → Point Rat) (Bw C Γ : Rat) : Prop :=
   ∃ (μ Fb : Rat) (S : List Nat) (pos : Nat → Point Rat) (u : Nat → Nat → Point Rat)
@@ -321,7 +321,7 @@ theorem h2a_of_rootDataT (mesh : W → MaskAdapter.Mesh) (geo : W → W → Bool
   · intro x src hp m hm o ho i hi h2
     exact key x src hp m hm o ho 2 (Or.inr (Or.inr rfl)) (fun hck => hD2 x src hp m hm hck o ho i hi h2)
 
-/-- **`H2bSpec` from tree-indexed cut data** (FHT Theorem H2 case (b), AMB Lemma 4.8). -/
+/-- **`H2bSpec` from tree-indexed cut data** (Theorem H2 case (b), Lemma 4.8). -/
 theorem h2b_of_cutDataT (mesh : W → MaskAdapter.Mesh)
     (hDb : ∀ x src, BinarySource.parse x = some src → ∀ m : W, m.length = (mesh x).edges.length →
       MaskAdapter.check (mesh x) m = true →
@@ -339,32 +339,32 @@ theorem h2b_of_cutDataT (mesh : W → MaskAdapter.Mesh)
   · have h := check_false_of_cutDataT (mesh x) m (hDb x src hp m hm hck ss hss ho t ht hb)
     rw [hck] at h; exact h
 
-/-! ## 4. The thresholds of TT's two published Corollary T statements -/
+/-! ## 4. The thresholds of the two Corollary T statements -/
 
-/-- `Γ` of Corollary T (ii) (both TT statements). -/
+/-- `Γ` of Corollary T (ii) (both statements). -/
 def G (H : W → Nat) (x : W) (o : SectionD.BinarySourceAssembly.Output) : Rat :=
   GammaFHT (gammaExponent (schedP H x o)) (schedP H x o).N (schedP H x o).T
 
-/-- Threshold of Corollary T (i) in `corT_con_body` (§4; numerically unsatisfiable for large `A`). -/
+/-- Threshold of Corollary T (i) in `corT_con_body` (numerically unsatisfiable for large `A`). -/
 def C1 (H : W → Nat) (x : W) (o : SectionD.BinarySourceAssembly.Output) : Rat :=
   power (25+2*bitLength (1799+2*(schedP H x o).N))*tSched H x
 
-/-- Threshold of Corollary T (i) in TT2's `corT_con_body2` (§5). -/
+/-- Threshold of Corollary T (i) in `corT_con_body2`. -/
 def C2 (H : W → Nat) (x : W) (o : SectionD.BinarySourceAssembly.Output) (P Bw Rr : Rat) (D : Nat) : Rat :=
   tSched H x*(XCO P Bw Rr D o+G H x o)
 
-/-- **What TT supplies, form 2:** an unfolding of the checker records (TT S6) and the conclusion of
+/-- **Development data, form 2:** an unfolding of the checker records (S6) and the conclusion of
 `corT_con_body2` at `F = trF m mask`. -/
 def DevData2 (H : W → Nat) (x : W) (o : SectionD.BinarySourceAssembly.Output) (P Bw Rr : Rat) (D : Nat)
     (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat) :
     Prop := DevData m mask X Lay V Bw (C2 H x o P Bw Rr D) (G H x o)
 
-/-- **What TT supplies, form 1** (`corT_con_body`, kept alongside). -/
+/-- **Development data, form 1** (`corT_con_body`). -/
 def DevData1 (H : W → Nat) (x : W) (o : SectionD.BinarySourceAssembly.Output) (Bw : Rat)
     (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat) :
     Prop := DevData m mask X Lay V Bw (C1 H x o) (G H x o)
 
-/-- TT's two conclusions (each at `F = trF m mask`) are exactly `DevData` with their thresholds. -/
+/-- The two conclusions (each at `F = trF m mask`) are exactly `DevData` with their thresholds. -/
 theorem devData_of_tt2 (H : W → Nat) (x : W) (o : SectionD.BinarySourceAssembly.Output) (P Bw Rr : Rat)
     (D : Nat) (m : MaskAdapter.Mesh) (mask : List Bool) (Bod Lay : Nat → Triangle Rat)
     (U : Nat → Fin 3 → Point Rat) (hu : Unfolding (trIn m mask) Bod)
@@ -380,7 +380,7 @@ theorem devData_of_tt1 (H : W → Nat) (x : W) (o : SectionD.BinarySourceAssembl
       (GammaFHT (gammaExponent (schedP H x o)) (schedP H x o).N (schedP H x o).T)) :
     DevData1 H x o Bw m mask Bod Lay U := ⟨hu, hT⟩
 
-/-- Cut data with TT2's threshold: the side reserves read `tSched·(XCO + Γ) < D0`. -/
+/-- Cut data with the second threshold: the side reserves read `tSched·(XCO + Γ) < D0`. -/
 def CutDataT2 (H : W → Nat) (x : W) (o : SectionD.BinarySourceAssembly.Output) (P Bw Rr : Rat) (D : Nat)
     (m : MaskAdapter.Mesh) (mask : List Bool) : Prop :=
   ∃ (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat),
@@ -419,10 +419,10 @@ theorem rootDataT_of_1 (H : W → Nat) (x : W) (o : SectionD.BinarySourceAssembl
     (h : RootDataT1 H x o Bw N mask c m) : RootDataT N mask c m := by
   obtain ⟨y, h1, h2, X, Lay, V, hD, hc⟩ := h; exact ⟨y, h1, h2, X, Lay, V, _, _, _, hD, hc⟩
 
-/-! ## 5. Labelled translations of the disk hypotheses from TT's first-order field -/
+/-! ## 5. Labeled translations of the disk hypotheses from the first-order field -/
 
 /-- The vertex form of a corner-value field: `u i v = V i k` for the corner `k` of tree face `i`
-labelled `v` (`lab i k`). -/
+labeled `v` (`lab i k`). -/
 def uOf (lab : Nat → Fin 3 → Nat) (V : Nat → Fin 3 → Point Rat) (i v : Nat) : Point Rat :=
   V i (if lab i 0 = v then 0 else if lab i 1 = v then 1 else 2)
 
@@ -435,8 +435,8 @@ theorem uOf_corner (lab : Nat → Fin 3 → Nat) (V : Nat → Fin 3 → Point Ra
   · simp [hd.1]
   · simp [hd.2.1, hd.2.2]
 
-/-- **`EdgeCompat` from TT's `FieldStrain`** with vertex heights `Hgt i k = h (lab i k)` and the
-labelled layout `Lay i k = pos (lab i k)`: at an edge `zw` whose two faces are tree faces carrying
+/-- **`EdgeCompat` from `FieldStrain`** with vertex heights `Hgt i k = h (lab i k)` and the
+labeled layout `Lay i k = pos (lab i k)`: at an edge `zw` whose two faces are tree faces carrying
 `z, w` at corners `kz, kw` (resp. `kz', kw'`). -/
 theorem edgeCompat_of_strain (F : Nat) (Lay : Nat → Triangle Rat) (lab : Nat → Fin 3 → Nat)
     (V : Nat → Fin 3 → Point Rat) (pos : Nat → Point Rat) (h : Nat → Rat) (lf : Nat → Nat → Nat)
@@ -461,7 +461,7 @@ theorem edgeCompat_of_strain (F : Nat) (Lay : Nat → Triangle Rat) (lab : Nat �
   · rw [a1, a2]; exact sA
   · rw [b1, b2]; exact sB
 
-/-- **Hinge equalities from TT's `FieldGlued`** at a tree hinge: if `{lf z w, lf w z}` is a tree
+/-- **Hinge equalities from `FieldGlued`** at a tree hinge: if `{lf z w, lf w z}` is a tree
 child `i` and its parent, and the child's hinge corners `0, 1` carry the labels of the parent's
 corners `left i`, `right i`, the two faces' fields agree at both ends. -/
 theorem glue_of_hinge (F : Nat) (parent : Nat → Nat) (left right : Nat → Fin 3)

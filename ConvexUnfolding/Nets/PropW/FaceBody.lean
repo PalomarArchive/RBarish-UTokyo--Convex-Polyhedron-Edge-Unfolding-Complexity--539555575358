@@ -16,7 +16,7 @@ For every valid word `x`, every `H`, `o` with `Con.reference H x = some o`, the 
 `s = squeezeOf (schedule H x).k`, `t = s²`, and every facet `f ∈ o.facets`:
 
 * `corner_near`: each coordinate of each corner of `f` at `t` is within `M = 2^A t²` of its reference
-  value (`f.value 0`), from `checkBody`'s `SemanticBounds` (CON's `construct_spec`);
+  value (`f.value 0`), from `checkBody`'s `SemanticBounds` (`construct_spec`);
 * `area_identity`: the record area `δ = 2·value t (physicalArea f)` satisfies `δ ≥ 0` and
   `δ² = det(U,V)² + t·|αV − βU|²` (from the inherited `IsSpatialArea`);
 * **`final_face_expansion : FinalFaceStatement`** (G3c): with `e = 4M + t²`,

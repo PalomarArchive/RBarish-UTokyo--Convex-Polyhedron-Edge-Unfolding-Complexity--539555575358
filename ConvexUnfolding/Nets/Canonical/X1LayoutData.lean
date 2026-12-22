@@ -11,7 +11,7 @@ Released under Apache-2.0.
 Generated; do not edit.
 
 `lowPrs`: for each of the six lower trees of `e0`, in Python's order: its faces (local indices), its
-rim hinge and its sorted vertex labels (one-source labelling). Data only; checked in `X1Layout`.
+rim hinge and its sorted vertex labels (one-source labeling). Data only; checked in `X1Layout`.
 -/
 
 @[expose] public section

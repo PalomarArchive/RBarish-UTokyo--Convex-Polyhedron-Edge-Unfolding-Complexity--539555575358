@@ -10,7 +10,7 @@ Released under Apache-2.0.
 
 # The owner-load form of the constructor assertion (4.1) for the Lean reference
 
-AMB Lemma 4.4 uses the constructor's run-time assertion (4.1)
+Lemma 4.4 uses the constructor's run-time assertion (4.1)
 `Σ_i |κ_i − ν w_i/T| < 2ν 2^-L/(10^6 T)` in its owner-load form: for the sources owned by a root
 with load `W`, `Σ κ_i` is within that tolerance of `νW/T`. The Lean reference (source compiler) has no such assertion; it has the inherited bound
 `SourceMassBounds.source_mass_error`: `Σ_i |κ_i − mass_i| < massBudget T L = ν/(10^6 T 2^L)`
@@ -22,7 +22,7 @@ with `mass_i = ν w_i/T`. This module proves:
   compression `L` and every selector `sel` (an owner class),
   `−massBudget T L < Σ_sel κ_i − ν·choose(weights, sel)/T < massBudget T L` — the owner-load
   form of (4.1), with the stronger constant `1` instead of `2`;
-* `owner_load_mass_scanned`: the same for the curvature list read off the actual labelled mesh
+* `owner_load_mass_scanned`: the same for the curvature list read off the actual labeled mesh
   (`ActualSourceCurvatures.curvatureList`), via `actual_source_curvatures`;
 * `load_lower`: if the owner class has load `≥ τT + 1` then `Σ_sel κ_i > ντ + w − w/10^6`,
   `w = ν/T` — the hypothesis `hS` of `Scores.lemma44_root` (which allows `2w/10^6`);
@@ -137,7 +137,7 @@ theorem owner_load_mass (T L : Nat) (weights : List Nat) (hN : 0 < weights.lengt
   unfold Bounded at hg
   constructor <;> grind
 
-/-- The same for the curvature list scanned from the actual labelled mesh. -/
+/-- The same for the curvature list scanned from the actual labeled mesh. -/
 theorem owner_load_mass_scanned (env : List Node)
     (hrun : run [] MacroCircuitData.program = some env) (T L : Nat) (weights : List Nat)
     (relief : Nat → Rat) (last : State)
@@ -282,7 +282,7 @@ theorem nu_eq : Scores.nu = nu := rfl
 /-- `Scores.delta` and the constructor's `delta` coincide. -/
 theorem delta_eq : Scores.delta = delta := rfl
 
-/-- **AMB Lemma 4.4 (roots `X_0`, `X_1`) for the Lean reference, every `L`.** If the owner class
+/-- **Lemma 4.4 (roots `X_0`, `X_1`) for the Lean reference, every `L`.** If the owner class
 `sel` of the root has load `≥ τT+1`, the score `q` satisfies the decomposition
 `q ≤ (ντ + η − Σ_sel κ)·eD − e_y·Σ_sel κ_i(y_i − O_y)` (baseline term `≤ (ντ+η)eD`, helpers
 `≤ 0`: Lemma 4.3 and Cor. 6.3(b)), `eD > 1/32` and `|e_y| ≤ 1` (footprint constants G4),

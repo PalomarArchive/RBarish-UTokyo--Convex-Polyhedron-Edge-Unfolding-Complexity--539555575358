@@ -9,18 +9,18 @@ public import ConvexUnfolding.Nets.TheoremT.CorTBridge
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# FHT Theorem H2 at a root of a decoded mask, with Theorem T in TT's `CorTF` form
+# Theorem H2 at a root of a decoded mask, with Theorem T in `CorTF` form
 
 Proved:
-* `root_reject_F`: `Asm.root_reject` with Theorem T as TT's `CorTF m.faces.length …` (faces of the
-  tree only; the form of TT's `corT_con_body`), routed through TT's `cut_check_false_F`.
+* `root_reject_F`: `Asm.root_reject` with Theorem T as `CorTF m.faces.length …` (faces of the
+  tree only; the form of `corT_con_body`), routed through `cut_check_false_F`.
   `Asm.root_reject` is unchanged;
 * `descList`, `mem_descList`, `descList_nodup`: for any relation `K` and any bound `n` on the
   descendants, the descendant set `Desc K x y` as a duplicate-free list (`Classical` decidability;
   only membership is used);
 * `desc_lt`: for a decoded mask (`ExteriorDecode.decode`, three-root cut, owner word) and the H1
   consequences `hfree`, `hreach`, every descendant of `X_c` is `< 285 + N`;
-* `root_reject_mask`: **FHT Theorem H2 at root `X_c` of a decoded mask.** The list `S` is the
+* `root_reject_mask`: **Theorem H2 at root `X_c` of a decoded mask.** The list `S` is the
   descendant set of `X_c` through its parent edge `X_c y` in the cut relation `Kmask N mask`; the
   hinge hypothesis of Lemma H2.1 is derived from the gluing of the field across retained labels;
   `x = X_c ∈ S` is proved; `y ∉ S` is the H1 acyclicity `¬ Desc K c y y`; the parent `y` is a G4
@@ -40,7 +40,7 @@ open ConvexUnfolding.SectionG.LabelGluing
 open ConvexUnfolding.SectionH.CountingExterior ConvexUnfolding.SectionH.CountingExterior.ExteriorMesh
 open ConvexUnfolding.SectionI.Fib.L43 ConvexUnfolding.SectionI.Fib.MC
 
-/-- **FHT Theorem H2 for one cut edge, with `CorTF`** (faces of the tree only). -/
+/-- **Theorem H2 for one cut edge, with `CorTF`** (faces of the tree only). -/
 theorem root_reject_F (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Rat)
     (hu : MaskUnfolding m mask X) (V : Nat → Fin 3 → Point Rat)
     (Adm : Rat × Rat × Rat → Prop) (C Γ μ Fb : Rat) (hT : CorTF m.faces.length X Lay V Adm C Γ)
@@ -126,7 +126,7 @@ theorem desc_lt (N : Nat) (m : List Bool) (o : List Nat) (c y : Nat) (hc : c = 0
 
 /-! ## Theorem H2 at a root of a decoded mask -/
 
-/-- **FHT Theorem H2 at root `X_c` of a decoded mask.** `S` is any duplicate-free list with
+/-- **Theorem H2 at root `X_c` of a decoded mask.** `S` is any duplicate-free list with
 `w ∈ S ↔ Desc (Kmask N mask) c y w` (e.g. `descList … (285+N)`, see `desc_lt`). -/
 theorem root_reject_mask (N : Nat) (o : List Nat) (c y : Nat) (hc : c = 0 ∨ c = 1 ∨ c = 2)
     (m : MaskAdapter.Mesh) (mask : List Bool)

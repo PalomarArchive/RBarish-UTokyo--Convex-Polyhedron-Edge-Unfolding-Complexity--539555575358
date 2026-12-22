@@ -1,7 +1,7 @@
 module
 
 public import ConvexUnfolding.Nets.Tables.H1CurvatureData
-public import ConvexUnfolding.Nets.Heights.Localise
+public import ConvexUnfolding.Nets.Heights.Localize
 public import ConvexUnfolding.Nets.PropW.Expansion
 
 /-!

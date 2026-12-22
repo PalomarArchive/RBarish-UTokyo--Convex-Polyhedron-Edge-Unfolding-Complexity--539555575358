@@ -15,12 +15,12 @@ Module `ConvexUnfolding.Nets.TheoremT.SharpBits`, namespace `ConvexUnfolding.Sec
   `2^-(4C) ≤ (x1−x0)²` (the difference has denominator at most `2^(2C)`).
 * `sq2_gap4`: a positive squared edge length `(x1−x0)² + (y1−y0)²` of two points with `C`-bit coordinates is
   `≥ 2^-(4C)`. This replaces `ConvexUnfolding.Nets.TheoremT.RBits.sq2_gap` (`2^-(8C)`, integrality of the whole sum) by the
-  coordinatewise bound FHT's (R-bits) uses ("two distinct footprint points are at distance at least
+  coordinatewise bound that (R-bits) uses ("two distinct footprint points are at distance at least
   `2^(-2 C_p)`").
 * **`facet_rbits4`**: for every facet `f ∈ o.facets` of `Con.reference H x` with positively oriented
   reference footprint, `2^-(4 Cp) ≤ sq (faceU (f.value 0))`.
 
-**Why it matters.** The binding schedule row `hrow2` of `corT_con_body2` needs
+**Why it matters.** The critical schedule row `hrow2` of `corT_con_body2` needs
 `log2 (10·g3·(K2+1)) ≤ ell = 100 + 4 LF + 10 db` with only `db ≥ 3 Cp` guaranteed. `g3` has the term
 `(1/Dmin)³ (1/Smin)` and `K2` the factor `(1/Smin)²`; with `Smin = 2^-(8Cp)` the `Cp`-degree is `46 > 30`,
 with `Smin = 2^-(4Cp)` it is `18 + 4 + 8 = 30 ≤ 30` (see `ConvexUnfolding.Nets.TheoremT.Row2`).
@@ -83,7 +83,7 @@ theorem sq2_gap4 (x0 x1 y0 y1 : Rat) (C : Nat) (hx0 : Con.ratBits x0 ≤ C) (hx1
   · have := sub_sq_gap x0 x1 C hx0 hx1 hx
     grind
 
-/-- **(R-bits) for the hinge vectors of CON's facets, sharp form**: `2^-(4 Cp) ≤ |u|²`. -/
+/-- **(R-bits) for the hinge vectors of the constructed facets, sharp form**: `2^-(4 Cp) ≤ |u|²`. -/
 theorem facet_rbits4 (H : Interface.W → Nat) (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o)
     (f : LiteralStellarBirth.EFacet) (hf : f∈o.facets) (hpos : 0<det (faceU (f.value 0)) (faceV (f.value 0))) :

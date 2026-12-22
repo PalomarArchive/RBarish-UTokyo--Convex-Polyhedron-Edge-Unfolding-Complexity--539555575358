@@ -11,7 +11,7 @@ Copyright (c) 2026 Robert D. Barish. Apache-2.0.
 The input is a finite list of rational spatial face records, including a
 parent-before-child retained tree. Areas, spatial hinges, planar gluing,
 physical metrics, and nonoverlap are checked, not assumed. The checker guesses
-no coordinates, paths, signs, denominators, or traversal. This does not yet
+no coordinates, paths, signs, denominators, or traversal. This does not
 parse a convex polyhedron or extract this order from its genuine-edge mask.
 -/
 

@@ -9,7 +9,7 @@ public import ConvexUnfolding.Nets.PropW.LocalComb
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Proposition W, item 1: binding of the flat layouts to the reference footprints and to W2's local faces
+# Proposition W, item 1: binding of the flat layouts to the reference footprints and to the local faces
 
 Module `ConvexUnfolding.Nets.PropW.FlatBind`, namespace `ConvexUnfolding.SectionI.PropW.FlatBind`.
 
@@ -20,7 +20,7 @@ by kernel checks on fixed tables, that they are exactly what the Lean reference 
 * `fpT_ok`: the footprint numerators in `BindData.fpT` are the table `Cert.vtab`
   (so `RefSem.footTable j = fpT[j]/dx`, `footTable_lk`);
 * `bindA`, `bindB`: every source-free face `i` of A (`i < 1748`) and of B (`i < 49`) is
-  - the local face `locA i` (resp. `locB i`) of W2's part `partR 0` (resp. `partR 2`), `3 ≤ locA i < 1800`,
+  - the local face `locA i` (resp. `locB i`) of the part `partR 0` (resp. `partR 2`), `3 ≤ locA i < 1800`,
   - with corner labels `labA i` (unshifted, `< 901`) whose sorted triple is the sorted triple of the
     source-free reference face `ExteriorMesh.F0 (locA i - 3)`,
   - and every corner's flat point `flatQ (pt c) = pt c / den` equals `pieceMap k (footTable j)`: the footprint
@@ -29,7 +29,7 @@ by kernel checks on fixed tables, that they are exactly what the Lean reference 
 * `locA_mono`, `locB_mono`: the face maps are strictly increasing (hence injective);
 * `bindA_reference`, `bindB_reference`: the same with `footTable j` replaced by the footprint
   `Ext.refP o (sourceShift N j)` of the actual reference `o = Con.reference H x` of every valid input
-  (REF's `footprint_reference`).
+  (`footprint_reference`).
 
 -/
 
@@ -170,7 +170,7 @@ theorem cornerOK_sound (k : Nat) (V : IPt) (j : Nat) (h : cornerOK k V j=true) :
 
 /-! ### The face check -/
 
-/-- One face: local id in W2's part `r`, label triple = the reference face, corners = placed footprints. -/
+/-- One face: local id in the part `r`, label triple = the reference face, corners = placed footprints. -/
 def faceBindOK (r : Nat) (fs : List Nat) (face : Nat → Tri3) (info : Nat → Nat × Nat) (loc : Nat → Nat)
     (lab : Nat → Tri3) : Bool :=
   fs.all fun i =>

@@ -12,21 +12,21 @@ The body is built at the closed-form height `H̄ = Ext.coeffHeight x`, not at Py
 with the wrapper's margin `marginLossBits = 2` and a projected bound `Cp = some Cp` (the form
 `Interface.scheduleInputs` produces, for any `H`, so in particular for `H̄`):
 
-* `rows`: the five schedule rows (K-dom), (K-sup), (K-frame), (K-det), (K-ref) of FHT §1.1;
-* `bookkeeping`: every exponent line of FHT §7 (V1–V4, T1–T8, T10, H2-side, H1-edge,
+* `rows`: the five schedule rows (K-dom), (K-sup), (K-frame), (K-det), (K-ref);
+* `bookkeeping`: every exponent line (V1–V4, T1–T8, T10, H2-side, H1-edge,
   H1-hub), with `LF = bitLength (1799 + 2N)`, `ell = determinantBits p`, `gamma = gammaExponent p`;
 * `gamma_lines`: the threshold comparisons with `Γ = 2^-gamma/(N T²)` stated as exponent
   inequalities: `J + 2 < gamma` (T9, part `2^(-J-2)`), `864 + L < gamma` (H2-first in the
-  repaired form `(1/2)·2^(-863-L)/(NT²) > Γ`, P1 C2), `1838 < gamma` (T9, part `2^-1837/T²`),
+  form `(1/2)·2^(-863-L)/(NT²) > Γ`), `1838 < gamma` (T9, part `2^-1837/T²`),
   `2037 < gamma` (H1-edge), `2337 ≤ gamma` (H1-hub);
-* `corollaryT_lines`: `J < L` and `J + H < 16 L` (used in FHT Corollary T);
-* `selector_and_source_error_lines`: `H + 1 + 272(2H+12) = J` (AMB Lemma 6.8) and
-  `J + 2 < 606 + L` (AMB Lemma 6.10).
+* `corollaryT_lines`: `J < L` and `J + H < 16 L` (used in Corollary T);
+* `selector_and_source_error_lines`: `H + 1 + 272(2H+12) = J` (Lemma 6.8) and
+  `J + 2 < 606 + L` (Lemma 6.10).
 
 Hence the exponent side of T, H1, H2 holds at every `H`, with no monotonicity assumption: each
 line is implied by the schedule rows of the same `H`. Nothing geometric is proved here
 (Theorem T itself, H-ANALYTIC, (R-bits) etc. are not touched). The translation of
-`a < gamma` into `2^-a/(N T^2) > Γ` (for `N, T ≥ 1`) is elementary and not formalised here.
+`a < gamma` into `2^-a/(N T^2) > Γ` (for `N, T ≥ 1`) is elementary and not formalized here.
 -/
 
 @[expose] public section
@@ -74,7 +74,7 @@ theorem referenceRequirement_def (p : Inputs) :
 theorem compressionBits_def (H : Nat) : compressionBits H = rowGapExponent H + 64 := rfl
 theorem rowGapExponent_def (H : Nat) : rowGapExponent H = H + 272 * (2 * H + 12) + 1 := rfl
 
-/-- The five schedule rows of FHT §1.1, for every input (every `H`). -/
+/-- The five schedule rows, for every input (every `H`). -/
 theorem rows (p : Inputs) (hm : p.marginLossBits = 2) :
     p.A0 ≤ 2 * squeezePower p ∧
     p.A + 12 * p.Cv + 21 ≤ 3 * squeezePower p ∧
@@ -88,7 +88,7 @@ theorem rows (p : Inputs) (hm : p.marginLossBits = 2) :
   rw [referenceRequirement_def, hm] at h5
   exact ⟨h1, h4, h2, h3, h5⟩
 
-/-- **FHT §7, all exponent lines, for every `H`.** Here `k = squeezePower p`,
+/-- **All exponent lines, for every `H`.** Here `k = squeezePower p`,
 `L = compressionBits p.H`, `LN, LT, LF` the bit lengths of `N`, `T`, `1799+2N`,
 `ell = determinantBits p`, `gamma = gammaExponent p`. -/
 theorem bookkeeping (p : Inputs) (hm : p.marginLossBits = 2) (Cp : Nat) (hCp : p.Cp = some Cp) :
@@ -141,15 +141,15 @@ theorem gamma_lines (p : Inputs) (hm : p.marginLossBits = 2) :
   have hL := compressionBits_def p.H
   omega
 
-/-- The two inequalities between `L`, `J`, `H` used in FHT Corollary T, every `H`. -/
+/-- The two inequalities between `L`, `J`, `H` used in Corollary T, every `H`. -/
 theorem corollaryT_lines (H : Nat) :
     rowGapExponent H < compressionBits H ∧ rowGapExponent H + H < 16 * compressionBits H := by
   have hL := compressionBits_def H
   have hJ := rowGapExponent_def H
   omega
 
-/-- AMB Lemma 6.8: the selector bound `ξ^272/(2U)` with `U = 2^H`, `ξ = 2^-(2H+12)` is exactly
-`2^-J`, every `H`; and AMB Lemma 6.10: the source error `2^13·ν 2^-L/(10^6 T) < 2^(-606-L)` is
+/-- Lemma 6.8: the selector bound `ξ^272/(2U)` with `U = 2^H`, `ξ = 2^-(2H+12)` is exactly
+`2^-J`, every `H`; and Lemma 6.10: the source error `2^13·ν 2^-L/(10^6 T) < 2^(-606-L)` is
 below `2^-J/4`, i.e. `J + 2 < 606 + L`, every `H`. -/
 theorem selector_and_source_error_lines (H : Nat) :
     H + 1 + 272 * (2 * H + 12) = rowGapExponent H ∧ rowGapExponent H + 2 < 606 + compressionBits H := by

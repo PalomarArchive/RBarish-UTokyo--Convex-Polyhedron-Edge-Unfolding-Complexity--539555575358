@@ -6,12 +6,12 @@ public import ConvexUnfolding.Nets.Fibers.Lemma43
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# AMB Lemma 4.3, revised baseline hypothesis (covers the root `X_2`)
+# Lemma 4.3, general baseline hypothesis (covers the root `X_2`)
 
 `L43.lemma43` / `L43.lemma43_mesh` assume `hC`: the only cut edge at the baseline vertex `C_c` is
 `X_cC_c`. For `c = 0, 1` this is D2 + D4 of `ExteriorDecode.decode`; for `c = 2` D2 does not apply
 (the baseline of root 2 is inactive), and D4 alone only says that exactly one of the three spokes
-at `C_2 = 148` is cut. The neighbours of `C_2` in the upper disk are `X_2 = 2` and the rim
+at `C_2 = 148` is cut. The neighbors of `C_2` in the upper disk are `X_2 = 2` and the rim
 vertices `6, 7`; for `C_0 = 78` they are `0, 9, 3` and for `C_1 = 79` they are `1, 5, 6`
 (`dataC`, `decide +kernel`). This module replaces `hC` by
 
@@ -23,12 +23,12 @@ that exactly one is cut (D4) (`hC2_of_D4`). D2 is not needed.
 
 Proved:
 * `lemma43_rev`: the conclusion of `L43.lemma43` under `hC2` (and symmetry of `K`);
-* `dataC`, `dataC_spec`: the upper neighbours of `C_c` other than `X_c` are stop vertices;
+* `dataC`, `dataC_spec`: the upper neighbors of `C_c` other than `X_c` are stop vertices;
 * `hC2_of_D4`: `hC2` from "cut edges at `C_c` are upper edges" and "at most one cut edge at `C_c`";
 * `lemma43_mesh_rev`: `L43.lemma43_mesh` with `hC` replaced by these two D4-type hypotheses, for
   `c ∈ {0, 1, 2}`; the parent is a G4 candidate.
 
-The old statements are kept unchanged in `ConvexUnfolding.Nets.Fibers.Lemma43`.
+The statements with the hypothesis `hC` are in `ConvexUnfolding.Nets.Fibers.Lemma43`.
 -/
 
 @[expose] public section
@@ -38,7 +38,7 @@ open ConvexUnfolding.ConnectedDevelopment ConvexUnfolding.SectionG.ReachTools
 open ConvexUnfolding.SectionH.CountingExterior
 open ConvexUnfolding.SectionI.Fib.G4 ConvexUnfolding.SectionI.Fib.L43
 
-/-- **AMB Lemma 4.3 (abstract), revised baseline hypothesis.** -/
+/-- **Lemma 4.3 (abstract), general baseline hypothesis.** -/
 theorem lemma43_rev (K : Nat → Nat → Prop) (hsymK : ∀ u v, K u v → K v u)
     (c Cc y : Nat) (Src : Nat → Prop) (own : Nat → Nat) (Help Stop : Nat → Prop)
     (hX : ∀ v, K c v → (Src v ∧ own v = c) ∨ v = Cc ∨ Help v)
@@ -100,7 +100,7 @@ theorem lemma43_rev (K : Nat → Nat → Prop) (hsymK : ∀ u v, K u v → K v u
     · exact Or.inl (Or.inl h)
     · exact Or.inr h
 
-/-! ## The neighbours of the baseline vertices -/
+/-! ## The neighbors of the baseline vertices -/
 
 /-- Every upper source-free face at `C_c` has its other corners in `{X_c}` ∪ stop vertices. -/
 def dataC (c : Nat) : Bool :=
@@ -142,9 +142,9 @@ theorem hC2_of_D4 (K : Nat → Nat → Prop) (c : Nat) (hc : c = 0 ∨ c = 1 ∨
   · exact Or.inl h
   · exact Or.inr ⟨h, fun v' hv' => huniq v v' hv hv'⟩
 
-/-! ## Lemma 4.3 on the actual footprint, revised -/
+/-! ## Lemma 4.3 on the actual footprint, general form -/
 
-/-- **AMB Lemma 4.3 on the actual upper footprint, revised**, `c ∈ {0, 1, 2}`: as
+/-- **Lemma 4.3 on the actual upper footprint, general form**, `c ∈ {0, 1, 2}`: as
 `L43.lemma43_mesh`, with `hC` replaced by `hKC` (cut edges at `C_c` are upper edges) and `huniq`
 (at most one cut edge at `C_c`, from D4), and with `K` symmetric. -/
 theorem lemma43_mesh_rev (K : Nat → Nat → Prop) (hsymK : ∀ u v, K u v → K v u)

@@ -55,7 +55,7 @@ theorem labels_gen (p q n : Nat) :
 /-- The vertex labels used by the constructor: roots `0,1,2`, source `A_j = 285+j`. -/
 def act (u : Nat) : Nat := if u<3 then u else 282+u
 
-/-- The labelled source faces of the model, in the model's face numbering. -/
+/-- The labeled source faces of the model, in the model's face numbering. -/
 def faceLabel (N f : Nat) : Nat × Nat × Nat := gen 2 285 N f
 
 /-- **Grounding.** The model's faces `0..2N` are, in order, exactly the source

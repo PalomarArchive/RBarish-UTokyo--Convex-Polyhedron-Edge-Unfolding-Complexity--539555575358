@@ -7,27 +7,27 @@ public import ConvexUnfolding.Nets.PropW.Expansion
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The hub witness of FHT Theorem H1 (Theorem T as a parameter), and `H1GuardSpec` from named witnesses
+# The hub witness of Theorem H1 (Theorem T as a parameter), and `H1GuardSpec` from named witnesses
 
-FHT §6.2, hub case: a point `q` carried by the face `f = (3,0,4)` with positive barycentric weights `wq`
-(FHT: `(1 − tη − tβ, tη, tβ)`) develops to `Yp = carry (X f) wq`, interior to the developed `f`; the
+Hub case: a point `q` carried by the face `f = (3,0,4)` with positive barycentric weights `wq`
+(`(1 − tη − tβ, tη, tβ)`) develops to `Yp = carry (X f) wq`, interior to the developed `f`; the
 three determinants of `Yp` against the directed edges of the developed `f' = (3,14,15)` are positive by
 Theorem T in its first-order form, once the first-order rows `s·D0 + t·D1 > Γ·t` hold.
 
-**Theorem T is a parameter**, in the first-order form of TT's `theoremT_FHT` conclusion:
+**Theorem T is a parameter**, in the first-order form of the conclusion of `theoremT_FHT`:
 `ThmTF F X Lay V Adm s t Γ` says `|Dval X f g wa wb wc − s·Dval Lay f g wa wb wc − t·D1val Lay V f g wa wb wc| ≤ Γ·t`
-for faces `< F` and admissible weights (`s = 1 − t·κ_root` in TT). FIB's `CorT` (Corollary T (i)/(ii))
+for faces `< F` and admissible weights (`s = 1 − t·κ_root` in Theorem T). `CorT` (Corollary T (i)/(ii))
 does not suffice for the hub: there the layout determinant at the edges through `r = P_3` is `O(t)`, neither
 `0` nor above the Corollary T (i) threshold.
 
 Proved (axioms `propext`, `Classical.choice`, `Quot.sound` only):
 * `orient_carry_ab/bc/ca`, `interior_of_orient`;
-* **`hub_witness`** (shape of FIB's `H2W.cut_witness`): under `ThmTF`, `0 < wq` componentwise with
+* **`hub_witness`** (shape of `H2W.cut_witness`): under `ThmTF`, `0 < wq` componentwise with
   `Bary wq`, admissibility of `e0, e1, e2, wq`, positive orientation of the developed `f`, and the three
   hub rows `Γ·t < s·Dval Lay f' f e_k e_{k+1} wq + t·D1val Lay V f' f e_k e_{k+1} wq`, the developed `f`
   and `f'` have a common interior point (`OverlapWitness`);
-* `HubWitness`, `hubWitness_overlap`, `hubWitness_reject` (with TT's `mask_check_false_of_overlap`);
-* **`h1GuardSpec_of_witnesses`**: `H1GuardSpec` from `RealisesLayout` (gives `hacyc`, `ConvexUnfolding.Nets.Guards.AcycGuard`),
+* `HubWitness`, `hubWitness_overlap`, `hubWitness_reject` (with `mask_check_false_of_overlap`);
+* **`h1GuardSpec_of_witnesses`**: `H1GuardSpec` from `RealizesLayout` (gives `hacyc`, `ConvexUnfolding.Nets.Guards.AcycGuard`),
   `UnfoldSpec` (`hU`), fired edge tags ⇒ `CutWitness` (`hE`), fired hub tags ⇒ `HubWitness` (`hH`).
 
 -/
@@ -39,7 +39,7 @@ open ConvexUnfolding.SectionI.TheoremT
 open ConvexUnfolding.SectionI.Fib
 open ConvexUnfolding.SectionI.H1Cert
 
-/-- **Theorem T, first-order form (parameter; shape of TT's `theoremT_FHT` conclusion).** -/
+/-- **Theorem T, first-order form (parameter; shape of the conclusion of `theoremT_FHT`).** -/
 def ThmTF (F : Nat) (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat)
     (Adm : Rat × Rat × Rat → Prop) (s t Γ : Rat) : Prop :=
   ∀ f g wa wb wc, f < F → g < F → Adm wa → Adm wb → Adm wc →
@@ -125,7 +125,7 @@ def UnfoldSpec (meshOf : List Bool → MaskAdapter.Mesh) (Acc : List Bool → Pr
 /-- **`H1GuardSpec` from the layout contract and the three named witness inputs.** -/
 theorem h1GuardSpec_of_witnesses (meshOf : List Bool → MaskAdapter.Mesh) (srcN : List Bool → Nat)
     (Acc : List Bool → Prop)
-    (hR : ∀ x, Acc x → ConvexUnfolding.SectionI.CanB.RealisesLayout (meshOf x) (srcN x)
+    (hR : ∀ x, Acc x → ConvexUnfolding.SectionI.CanB.RealizesLayout (meshOf x) (srcN x)
       (ConvexUnfolding.SectionH.CountingExterior.ExteriorCount.layout (srcN x)))
     (hU : UnfoldSpec meshOf Acc)
     (hE : ∀ x, Acc x → ∀ m (X : Nat → Triangle Rat), MaskAdapter.check (meshOf x) m = true →

@@ -36,7 +36,7 @@ Conditional (one hypothesis, an explicit argument):
   NPComplete StrongTarget.language ∧ BinaryMetricSharpPComplete StrongTarget.count`,
   by the same route as `SectionG.TargetClassificationFromReduction`.
 
-The reduction hypothesis is **not** discharged here.
+The reduction hypothesis is `strong_reduction` in `ConvexUnfolding.Nets.Assembly.Classification`.
 -/
 
 @[expose] public section

@@ -9,8 +9,8 @@ Released under Apache-2.0.
 
 # Proposition W, item G1: uniform (hierarchical) separations and their robustness
 
-The generic lemmas behind the uniform reference-level argument of the design notes /
-the design notes §7 (no per-pair table for the 1,525,000+ non-touching pairs). For a pair of
+The generic lemmas behind the uniform reference-level argument of the design notes
+(no per-pair table for the 1,525,000+ non-touching pairs). For a pair of
 faces the separator is taken at the highest level of the hierarchy piece / coarse cell / template
 face where they differ, and is made robust by a shift or a rotation; robust separators survive any
 perturbation of the corners that is small compared with the margin.
@@ -20,7 +20,7 @@ Proved (over `ℚ`):
 * `side_sub_le`: `|side E o p' − side E o p| ≤ n1 E · n1 (p' − p)` (fixed line, moved point);
 * `robust_perturb`: corners `≤ −m` / `≥ m` on a line, corners moved by `n1 ≤ δ` with
   `n1 E · δ < m` ⇒ strictly `< 0` / `> 0` (the perturbation step: no first-order term needed for a
-  separator that is fixed in the normalised frame);
+  separator that is fixed in the normalized frame);
 * `side_of_closed`: a point of a closed triangle whose corners satisfy `side ≤ c` satisfies `side ≤ c`
   (cell containment: a face inside a coarse cell inherits the coarse separator);
 * `side_affine`: for an affine map `p ↦ M p + b` (`M` given by its columns), the separator

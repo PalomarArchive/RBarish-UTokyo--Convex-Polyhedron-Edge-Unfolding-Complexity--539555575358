@@ -57,7 +57,7 @@ theorem edge_right (i : Nat) : srcEdge (3*i+2)=(1,285+i) := by
   simp only [show ¬(3*i+2)%3=0 by omega,show ¬(3*i+2)%3=1 by omega,ite_false,
     show (3*i+2)/3=i by omega]
 
-theorem hinge_labelled (N : Nat) (P : Nat → Point Rat)
+theorem hinge_labeled (N : Nat) (P : Nat → Point Rat)
     (h0 : P 0=(0,0)) (h1 : P 1=(1,0))
     (hd : ∀ i, i<N → ∃ u v : Rat, P (prevLabel i)=(1/2,u) ∧
       P (285+i)=(1/2,v) ∧ 0<v ∧ v<u)
@@ -123,5 +123,5 @@ theorem hinge_labelled (N : Nat) (P : Nat → Point Rat)
       unfold Opposite orient
       grind
 
-#print axioms hinge_labelled
+#print axioms hinge_labeled
 end ConvexUnfolding.SectionJ.Development.SourceFlat

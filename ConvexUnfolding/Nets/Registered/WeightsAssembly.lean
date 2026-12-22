@@ -27,8 +27,7 @@ Everything except the `2V` truth weights `pairWeights (truthRows (range V) F)` d
 
 Proved (all `PolyTime` on every input word):
 * `weightsWOf_polyTime : PolyTime truthW → PolyTime (weightsWOf truthW)`;
-* **`weightsWOf_spec : TruthSpec truthW → Reg.WeightsSpec (weightsWOf truthW)`**
-.
+* **`weightsWOf_spec : TruthSpec truthW → Reg.WeightsSpec (weightsWOf truthW)`**.
 -/
 
 @[expose] public section
@@ -46,8 +45,7 @@ open ConvexUnfolding.SectionF.SignedRationalField (total total_value total_lengt
 open ConvexUnfolding.SectionH.Reduction.SourceShape (catW_spec)
 open ConvexUnfolding.SectionI.Reg (ListRel natBits natBits_value shiftW shiftW_spec shiftW_polyTime)
 
-/-- The truth weights of the padded compiled CNF, as an encoded list of binary words
-. -/
+/-- The truth weights of the padded compiled CNF, as an encoded list of binary words. -/
 def TruthSpec (truthW : Word → Word) : Prop :=
   ∀x src, BinarySource.parse x=some src → ∃tws : List Word, truthW x=encodeList tws ∧
     ListRel (fun w n => value w=n) tws (SATWeights.pairWeights (SATWeights.truthRows

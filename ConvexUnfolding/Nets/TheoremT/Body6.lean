@@ -15,7 +15,7 @@ Module `ConvexUnfolding.Nets.TheoremT.Body6`, namespace `ConvexUnfolding.Section
 * `anc_length_le`: the ancestor list with fuel `n` has length `≤ n` (so `D := F − 1` bounds every depth);
 * `inj_length_le`: an injective map of `[0, F)` into a list `l` gives `F ≤ l.length`;
 * `tree_count`: if the tree's faces are pairwise distinct facets of `o.facets` (`hfac`, `hinj`) then
-  `F ≤ 1798 + 2N` (CON's facet count), hence `F − 1 < 2^bitLength (1799 + 2N)`;
+  `F ≤ 1798 + 2N` (the number of constructed facets), hence `F − 1 < 2^bitLength (1799 + 2N)`;
 * **`corT_con_body6`**: `corT_con_body5`'s conclusion with `D = F − 1`, **without** the hypotheses
   `hu hv ha hb` (box, from `RefBox.facet_box16`), `D`, `hD`, `hDL` (from `anc_length_le` and `tree_count`),
   and with the new elementary hypothesis `hinj` (distinct tree faces are distinct facets — true for any dual
@@ -63,7 +63,7 @@ theorem inj_length_le {α : Type} (g : Nat → α) (l : List α) :
     simp only [List.length_append, List.length_cons] at h ⊢
     omega
 
-/-- **The tree has at most CON's facet count of faces.** -/
+/-- **The tree has at most as many faces as the constructed body.** -/
 theorem tree_count (H : Interface.W → Nat) (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o)
     (F : Nat) (fac : Nat → LiteralStellarBirth.EFacet) (hfac : ∀ i, i<F → fac i∈o.facets)
@@ -81,7 +81,7 @@ theorem tree_count (H : Interface.W → Nat) (x : Interface.W) (src : BinarySour
   rw [hN] at h2 ⊢
   omega
 
-/-- **Corollary T for CON's body, sixth form.** `corT_con_body5` with `D = F − 1` and without
+/-- **Corollary T for the constructed body, sixth form.** `corT_con_body5` with `D = F − 1` and without
 `hu hv ha hb D hD hDL`; new hypothesis `hinj`. -/
 theorem corT_con_body6 (H : Interface.W → Nat) (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o)

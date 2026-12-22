@@ -7,12 +7,14 @@ public import ConvexUnfolding.Nets.Assembly.TargetMembership
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The target classification from one remaining object
+# The target classification from the reduction
 
-This module instantiates it.
+This module instantiates `SectionF.TargetMembership.target_classification`
+with the registered verifier `VerifierFinal.V`.
 
-The single remaining hypothesis is `MultiplicativePolyReduction
-BinarySource.count BinaryTarget.count`. It contains the whole geometric
+The single hypothesis is `MultiplicativePolyReduction
+BinarySource.count BinaryTarget.count`, which is `weak_reduction` in
+`ConvexUnfolding.Nets.Assembly.Classification`. It contains the whole geometric
 construction, its validity, the all-mask fiber equation, the positive factor
 and the registered running time of the query and factor programs. The
 statements concern the executable rational target predicate.

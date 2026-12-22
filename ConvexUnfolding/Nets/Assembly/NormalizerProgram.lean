@@ -19,7 +19,7 @@ length `K`, `normalizerW D K x` is the binary count of the words `e` of length
 The program is the complete binary enumeration of `CountingBridge.sumWords`
 unrolled `K` times: `2^K` copies of `D` joined by registered additions. For the
 construction `K = 2697` is a constant, so this is a polynomial-time program
-with an astronomically large constant, like the prose factor program, which
+with an astronomically large constant, like the factor program of the design notes, which
 loops over `2^2661` exterior states. The proofs are by induction on `K`; no
 enumeration is executed, by the kernel or otherwise.
 -/

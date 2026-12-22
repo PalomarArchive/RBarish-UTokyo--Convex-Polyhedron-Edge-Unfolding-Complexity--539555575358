@@ -13,7 +13,7 @@ PropW.vtab_dm_le. No numerical field or all-state evaluation.
 
 The exact slot family is bound to actual preliminary rows. The final reference
 height is its base value plus the selected profile, with profile in [0,7].
-This does not yet estimate the resulting nominal row perturbation.
+This does not estimate the resulting nominal row perturbation.
 -/
 
 @[expose] public section

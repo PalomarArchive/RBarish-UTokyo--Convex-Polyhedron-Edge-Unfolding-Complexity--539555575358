@@ -7,16 +7,16 @@ public import ConvexUnfolding.Polyhedron.DyadicBounds
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Theorem T: numerical instantiation (remainders are `O(t²)`; comparison with FHT's `Γ`)
+# Theorem T: numerical instantiation (remainders are `O(t²)`; comparison with `Γ`)
 
 Module `ConvexUnfolding.Nets.TheoremT.Numeric`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
 Proved (over `ℚ`):
 
-* `cornerE_le`: if `0 ≤ t ≤ 1`, `B ≤ b₂ t²` and `Hσ ≤ s₂ t²` (W3's G3 gives `Hσ = g3Const·(4·2^A + 1)·t²`), then
+* `cornerE_le`: if `0 ≤ t ≤ 1`, `B ≤ b₂ t²` and `Hσ ≤ s₂ t²` (estimate G3 gives `Hσ = g3Const·(4·2^A + 1)·t²`), then
   `cornerE ≤ t²·cornerE2` with the explicit `t`-free `cornerE2`;
 * `remT_le`: if moreover `E ≤ e₂ t²` then `remT ≤ t²·remK` with the explicit `t`-free `remK`;
-* `remT_gamma`: `t·remK ≤ Γ` ⇒ `remT ≤ Γ·t` (first inequality of FHT Theorem T);
+* `remT_gamma`: `t·remK ≤ Γ` ⇒ `remT ≤ Γ·t` (first inequality of Theorem T);
 * `T0_le`: `t·X + remT ≤ t·(X + t·remK)` (second inequality, with `X = A1 B0 + A0 B1`);
 * **`gamma_row`**: with `t = 1/2^(2k)`, `remK ≤ 2^M`, `0 < N ≤ 2^LN`, `0 < T ≤ 2^LT` and the exponent row
   `M + γ + LN + 2 LT ≤ 2k`: `t·remK ≤ GammaFHT γ N T = 2^-γ/(N T²)`;
@@ -117,7 +117,7 @@ theorem remT_gamma (t E e2 Bw A0 A1 B0 B1 Γ : Rat) (ht0 : 0 ≤ t)
 
 theorem T0_le (t X R K : Rat) (hR : R ≤ t*t*K) : t*X+R ≤ t*(X+t*K) := by grind
 
-/-- FHT's threshold `Γ = 2^-γ/(N T²)`. -/
+/-- The threshold `Γ = 2^-γ/(N T²)`. -/
 def GammaFHT (g N T : Nat) : Rat := 1/(power g*((N : Rat)*((T : Rat)*(T : Rat))))
 
 theorem one_div_anti (x y : Rat) (hx : 0<x) (h : x ≤ y) : 1/y ≤ 1/x := by

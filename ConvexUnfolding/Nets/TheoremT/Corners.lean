@@ -12,10 +12,10 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.TheoremT.Corners`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
 Two glued developments of one tree: the flat layout `Lay` (ratios `z i`) and a development `X` of the body
-(ratios `z' i`), normalised so that the root corner and the root hinge vector coincide (`X` is the image of
-the candidate under W's similarity, `normal_*`). The per-face **additive ratio expansion**
+(ratios `z' i`), normalized so that the root corner and the root hinge vector coincide (`X` is the image of
+the candidate under the similarity, `normal_*`). The per-face **additive ratio expansion**
 `z' i = z i + t·η i + σ i` is the only analytic input. Everything is rational and square-root free; it
-uses W's `hinge_taylor` and `corner_position`.
+uses `hinge_taylor` and `corner_position`.
 
 Defined: `ind`, `cinv`, edge factors `wf`, first-order edge factors `zetaF`, remainders `rhoF`,
 hinge first-order sums `Sf`, the **explicit first-order field** `tfield` (corner values; a sum over
@@ -25,17 +25,17 @@ Proved:
 
 * `tfield_glued`: `tfield` is continuous across every hinge (`FieldGlued`), exactly;
 * `piece_bound`: one developed edge piece `cornerZ(z') h'` against `cornerZ(z) h + t·(first order)`;
-* `hinge_err`: `n1 (h' i − h i − t h i S i) ≤ 2 n1(h i)·R` (from W's `hinge_taylor` after cancelling the
+* `hinge_err`: `n1 (h' i − h i − t h i S i) ≤ 2 n1(h i)·R` (from `hinge_taylor` after canceling the
   root hinge, `n1_mul_ge`);
 * **`corner_expansion`**: `CornerExp X Lay tfield t E i` for every face `i < F`, with the explicit
   `E = (D+1)·(Zc·Eh + (t Hη + Hσ)(t Hh D Z + Eh) + Hσ Hh)`, `Eh = 2 Hh ((D(tZ+B))² + D B)`, where
   `D` bounds the depth, `Hh` the layout hinge vectors, `Zc` the corner offsets, `Hη, Hσ` the ratio
   expansion, `Z, B` the first-order / remainder edge factors;
-W's similarity normalisation (`normal_tree`, `normal_ratio`, `normal_root_a`, `normal_root_h`) is in
+the similarity normalization (`normal_tree`, `normal_ratio`, `normal_root_a`, `normal_root_h`) is in
 `ConvexUnfolding.Nets.TheoremT.TheoremT`; the strain property of `tfield` (`tfield_strain`) is in `ConvexUnfolding.Nets.TheoremT.Strain`.
 
-Combined with `ConvexUnfolding.Nets.TheoremT.Transfer.transfer_T` this is FHT Theorem T's first inequality for the
-normalised candidate, with `D1` computed from `tfield` (`TheoremT.theoremT_normalised`).
+Combined with `ConvexUnfolding.Nets.TheoremT.Transfer.transfer_T` this is Theorem T's first inequality for the
+normalized candidate, with `D1` computed from `tfield` (`TheoremT.theoremT_normalized`).
 -/
 
 @[expose] public section
@@ -429,7 +429,7 @@ def cornerE (t Z B Hh Zc Hη Hσ : Rat) (D : Nat) : Rat :=
   ((D : Rat)+1)*(Zc*(2*(Hh*(((D : Rat)*(t*Z+B))*((D : Rat)*(t*Z+B))+(D : Rat)*B)))+
     (t*Hη+Hσ)*(t*(Hh*((D : Rat)*Z))+2*(Hh*(((D : Rat)*(t*Z+B))*((D : Rat)*(t*Z+B))+(D : Rat)*B)))+Hσ*Hh)
 
-/-- **Lemmas T1 + T3 (shape-ratio form): the corner expansion of a normalised development.** -/
+/-- **Lemmas T1 + T3 (shape-ratio form): the corner expansion of a normalized development.** -/
 theorem corner_expansion (hp : ∀ i, 0<i → parent i<i)
     (htL : TreeGlued F parent left right Lay) (htX : TreeGlued F parent left right X)
     (hzL : ∀ i, i<F → HasRatio (Lay i) (z i)) (hzX : ∀ i, i<F → HasRatio (X i) (z' i))

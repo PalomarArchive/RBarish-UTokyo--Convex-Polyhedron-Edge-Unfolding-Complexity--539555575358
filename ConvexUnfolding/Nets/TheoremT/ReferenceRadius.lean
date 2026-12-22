@@ -8,7 +8,7 @@ Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
 # A linear radius bound for the reference development
-Actual labelled footprint edges have norm at most 8. Their developed copies
+Actual labeled footprint edges have norm at most 8. Their developed copies
 have norm at most 16, and a centered tree has radius at most 16 times its face
 count. This supplies the radius premise of body7.
 -/
@@ -21,7 +21,7 @@ open Lean.Grind Std ConvexUnfolding.TriangleSemantics ConvexUnfolding.PlaneRigid
   ConvexUnfolding.SectionC.DyadicBounds ConvexUnfolding.SectionB.FiniteSchedule
   ConvexUnfolding.SectionI.PropW ConvexUnfolding.SectionI.TheoremT ConvexUnfolding.SectionI
 
-/-- Every labelled reference edge remains in the fixed footprint box. -/
+/-- Every labeled reference edge remains in the fixed footprint box. -/
 theorem recordPoint_edge_bound (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output)
     (hr : Con.reference Ext.coeffHeight x=some o) (mask : Interface.W) (i : Nat) (k l : Fin 3) :

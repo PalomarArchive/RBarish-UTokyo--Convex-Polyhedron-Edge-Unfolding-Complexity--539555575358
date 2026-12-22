@@ -8,29 +8,30 @@ public import ConvexUnfolding.Nets.TheoremT.Row1
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# `C < δ_ref` for TT3's Corollary T (i) threshold `C5 = tSched·(XCO4 16 Bw Rr D o + Γ)`
+# `C < δ_ref` for the Corollary T (i) threshold `C5 = tSched·(XCO4 16 Bw Rr D o + Γ)`
 
-AMB hypothesis T (the design notes §1.6) uses
+Hypothesis T uses
 `δ_ref = min(2^(-2·917-2L)/(N² T²), 2^-(J+H+1854))` as the type-(s) threshold of Definition 7.1.
-TT3's `corT_con_body5` (`ConvexUnfolding.Nets.TheoremT.Row1`) proves Corollary T (i) with threshold
-`C5 = tSched H x · (XCO4 16 Bw Rr D o + Γ)` (FIB4b's `CT.C5`). This module proves `C5 < δ_ref`
+`corT_con_body5` (`ConvexUnfolding.Nets.TheoremT.Row1`) proves Corollary T (i) with threshold
+`C5 = tSched H x · (XCO4 16 Bw Rr D o + Γ)` (`CT.C5`). This module proves `C5 < δ_ref`
 from the definitions and the **unchanged** schedule:
 * `xco4_le`: `XCO4 16 Bw Rr D o ≤ 2^(62 + 22·Cp + 2·LF)` for `0 ≤ Bw ≤ 4`, `0 ≤ Rr ≤ 16`,
-  `D + 1 ≤ 2^LF` (same box as `corT_con_body5`; `PB` closure rules of `ConvexUnfolding.Nets.TheoremT.Row1` on TT3's
+  `D + 1 ≤ 2^LF` (same box as `corT_con_body5`; `PB` closure rules of `ConvexUnfolding.Nets.TheoremT.Row1` on the
   bounds `WiC_16`, `ZcC_16`, `HetaC_16`);
 * `exp_lines`: the two exponent lines `63 + 22 Cp + 2 LF + 1834 + 2L + 2LN + 2LT < 2k` and
   `63 + 22 Cp + 2 LF + J + H + 1854 < 2k`, from (K-ref) (`HSchedule.rows`) and the guard row
   `k ≥ 65806 + 296·Cv + LT` (`default_guardRequirement`), with `Cp ≤ Cv` (`Con.Cp_le_Cv`) and
-  `LF ≤ LN + 11` (`HSchedule.lf_le`) — the check "`Cp` against `Cv`" asked for: only `22·Cp ≤ 296·Cv`
+  `LF ≤ LN + 11` (`HSchedule.lf_le`) — of the comparison of `Cp` with `Cv`, only `22·Cp ≤ 296·Cv`
   is used;
 * `c5_lt_deltaRef`: `CT.C5 H x o Bw Rr D < deltaRef …` (with `(schedule H x).k = squeezePower
   (schedP H x o)`, `Con.schedule_k`), for the reference output `o` of `x` and `D < 2^LF` exactly as in
   `corT_con_body5`;
 * `thresholds_con`: `C5 < δ_ref` and `Γ < μ_*` together (the latter `FwdN.gamma_lt_muStar_sched`).
 
-So the hypotheses `C < ds x`, `Γ < dr x` of `FwdA.TFwdSpec` / `FwdB2.TFwdSpec2` hold for TT3's
+So the hypotheses `C < ds x`, `Γ < dr x` of `FwdA.TFwdSpec` / `FwdB2.TFwdSpec2` hold for the
 thresholds with `ds x = δ_ref`, `dr x = μ_*`. Only `propext`, `Classical.choice`, `Quot.sound`.
-Nothing else of `TFwdSpec2` is proved here; the global classification is **not** proved.
+Nothing else of `TFwdSpec2` is proved here. The global NP/#P classification is proved in
+`ConvexUnfolding.Nets.Assembly.Classification`.
 -/
 
 @[expose] public section
@@ -41,11 +42,11 @@ open ConvexUnfolding.SectionI.TheoremT
 open ConvexUnfolding.SectionB.FiniteSchedule
 open ConvexUnfolding.SectionI.Interface
 
-/-- AMB's `δ_ref = min(2^(-2·917-2L)/(N² T²), 2^-(J+H+1854))`. -/
+/-- `δ_ref = min(2^(-2·917-2L)/(N² T²), 2^-(J+H+1854))`. -/
 def deltaRef (J L H N T : Nat) : Rat :=
   min (1/(power (1834+2*L)*(((N:Rat)*(N:Rat))*((T:Rat)*(T:Rat))))) (1/power (J+H+1854))
 
-/-- **Upper bound on TT3's first-order constant** at the box `P = 16`. -/
+/-- **Upper bound on the first-order constant** at the box `P = 16`. -/
 theorem xco4_le (o : SectionD.BinarySourceAssembly.Output) (Bw Rr : Rat) (D LF : Nat) (hBw0 : 0 ≤ Bw)
     (hBw4 : Bw ≤ 4) (hRr0 : 0 ≤ Rr) (hRr : Rr ≤ 16) (hD : (D : Rat)+1 ≤ power LF) :
     XCO4 16 Bw Rr D o ≤ power (62+22*Con.Cp o+2*LF) := by
@@ -204,7 +205,7 @@ theorem c5_lt_deltaRef (H : W → Nat) (x : W) (src : BinarySource.Source) (hx :
   unfold deltaRef
   grind
 
-/-- **Both thresholds for TT3's Corollary T**: `C5 < δ_ref` and `Γ < μ_*`. -/
+/-- **Both thresholds for Corollary T**: `C5 < δ_ref` and `Γ < μ_*`. -/
 theorem thresholds_con (H : W → Nat) (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x=some src)
     (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o) (Bw Rr : Rat) (D : Nat)
     (hBw0 : 0 ≤ Bw) (hBw4 : Bw ≤ 4) (hRr0 : 0 ≤ Rr) (hRr16 : Rr ≤ 16)

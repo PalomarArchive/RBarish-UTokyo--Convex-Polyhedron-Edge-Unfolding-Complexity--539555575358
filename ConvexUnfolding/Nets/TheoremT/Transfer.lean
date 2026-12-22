@@ -10,14 +10,14 @@ Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.TheoremT.Transfer`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
-Setting: a (normalised) development `X` of a tree, its flat layout `Lay`, and a corner-value field `V`.
+Setting: a (normalized) development `X` of a tree, its flat layout `Lay`, and a corner-value field `V`.
 The **corner expansion** hypothesis `CornerExp X Lay V t E f` says that every corner of face `f` satisfies
 `n1 (X_f(P) − P − t·V_f(P)) ≤ E`. (Module `ConvexUnfolding.Nets.TheoremT.Corners` derives it from shape-ratio expansions.)
 
 Proved (over `ℚ`):
 
 * `carry_exp`: carried points inherit the expansion with error `bmass w · E`;
-* **`transfer_T`** (FHT Lemma T2 / first inequality of Theorem T, exact rational form): for points
+* **`transfer_T`** (Lemma T2 / first inequality of Theorem T, exact rational form): for points
   `a, b` carried by `f` and `c` carried by `g` (barycentric `ℓ¹` mass `≤ Bw`), with
   `n1 (b − a) ≤ A0`, `n1 (U(b) − U(a)) ≤ A1`, `n1 (c − a) ≤ B0`, `n1 (U(c) − U(a)) ≤ B1`,
   `|D(X) − D0 − t·D1| ≤ t² A1 B1 + (A0 + t A1)·2BwE + 2BwE·(B0 + t B1 + 2BwE)`;
@@ -27,7 +27,7 @@ Proved (over `ℚ`):
 * **`corT_i`, `corT_ii`** (Corollary T): (i) `|D − D0| ≤ C < |D0|` ⇒ `D` has the sign of `D0`;
   (ii) `D0 = 0`, `|D − D0 − t D1| ≤ Γ t`, `Γ < |D1|`, `t > 0` ⇒ `D` has the sign of `D1`;
 * `D_simil`: `D` scales by `sq c` under the similarity `p ↦ d + c·(p − o)` (`cmul`), so signs of `D`
-  computed in W's normalised frame are the signs in the candidate frame.
+  computed in the normalized frame are the signs in the candidate frame.
 
 -/
 

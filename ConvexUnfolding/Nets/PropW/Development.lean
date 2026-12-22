@@ -12,7 +12,7 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.PropW.Development`, namespace `ConvexUnfolding.SectionI.PropW`.
 
 A rational, angle-free form of the Taylor lemma and of
-the comparison lemma for nearby triangle trees (Lemma 11 = FHT T3), for the inherited development `CanonicalTreeUnfolding.placeChild` / `canonicalPrefix` (the candidate of
+the comparison lemma for nearby triangle trees (Lemma 11), for the inherited development `CanonicalTreeUnfolding.placeChild` / `canonicalPrefix` (the candidate of
 `DeterministicTreeChecker.check`, hence of `MaskAdapter.check` and `Ext.x2`).
 
 Points of `ℚ²` are complex numbers (`cmul`, module `ConvexUnfolding.Nets.PropW.Expansion`). A planar triangle `t`
@@ -33,13 +33,13 @@ Proved:
   `h' i · h 0 = h i · h' 0 · Π_{j ∈ anc i} (1 + δ j)`;
 * **`hinge_expansion`**: hence, with `S = Σ_{j ∈ anc i} n1 (δ j) ≤ 1`,
   `n1 (h' i · h 0 − h i · h' 0 − h i · h' 0 · Σ δ j) ≤ n1 (h i · h' 0) · S²`;
-  i.e. after the root normalisation `p ↦ p · h 0 / h' 0` every developed hinge vector equals
+  i.e. after the root normalization `p ↦ p · h 0 / h' 0` every developed hinge vector equals
   its reference value times `1 + Σ δ` up to a relative error `S²` — additive, not multiplicative,
-  in the number of faces (the content of the prose's angle bookkeeping);
+  in the number of faces (the content of the angle bookkeeping);
 * **`hinge_taylor`**: the Taylor form: if `δ j = t ζ j + ρ j` with `n1 (ζ j) ≤ Z`, `n1 (ρ j) ≤ B`
   and face `i` has at most `D` ancestors with `D (t Z + B) ≤ 1`, then
   `n1 (h' i · h 0 − h i · h' 0 − t · h i · h' 0 · Σ ζ j) ≤ n1 (h i · h' 0) · ((D (t Z + B))² + D B)`
-  (with `B = O(t²)` this is the prose's `X_f = p + t U_f + O(t²)` for hinge vectors, the first-order
+  (with `B = O(t²)` this is `X_f = p + t U_f + O(t²)` for hinge vectors, the first-order
   field being `h i · Σ_{j ∈ anc i} ζ j`); helpers `nsum_map_le`, `csum_map_split`;
 * **`corner_position`**: every corner `a` of face `i` is `(q 0).a + Σ_{j ∈ anc i}
   cornerZ (z (parent j)) (left j) · h (parent j)`.
@@ -234,7 +234,7 @@ theorem csum_map_split (t : Rat) (ζ ρ : Nat → Point Rat) :
 
 /-- **Taylor form of `hinge_expansion`.** If every factor perturbation is `δ j = t ζ j + ρ j`
 with `n1 (ζ j) ≤ Z` and `n1 (ρ j) ≤ B`, and the face has at most `D` ancestors with
-`D (t Z + B) ≤ 1`, then (division-free, root-normalised)
+`D (t Z + B) ≤ 1`, then (division-free, root-normalized)
 `h' i · h 0 = h i · h' 0 · (1 + t Σ ζ j) + O(n1 (h i · h' 0) · ((D (t Z + B))² + D B))`. -/
 theorem hinge_taylor (F : Nat) (parent : Nat → Nat) (hp : ∀ i, 0<i → parent i<i)
     (h h' w w' ζ ρ : Nat → Point Rat) (t Z B : Rat) (D : Nat) (ht : 0 ≤ t)

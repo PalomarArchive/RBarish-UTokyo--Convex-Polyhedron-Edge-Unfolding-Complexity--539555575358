@@ -8,20 +8,21 @@ public import ConvexUnfolding.Nets.Body.Closed
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Bridges from REF: the footprint hypothesis and Lemma 6.7 are discharged
+# The footprint hypothesis and Lemma 6.7
 
 Module `ConvexUnfolding.Nets.Heights.Bridges`,
 namespace `ConvexUnfolding.SectionI.Ext`.
 
-Track REF (`ConvexUnfolding.Nets.Body.Stable`, `ConvexUnfolding.Nets.Body.Closed`) proved `PointsStable H x`, `HeightsSelected H x`
-(on the exact definitions of `ConvexUnfolding.Nets.Heights.Congruence`) and `FootprintPoints` (on the table
-`Cert.vtab`). This module turns them into the hypotheses used by HGT.
+The modules `ConvexUnfolding.Nets.Body.Stable` and `ConvexUnfolding.Nets.Body.Closed` prove
+`PointsStable H x`, `HeightsSelected H x` (on the exact definitions of
+`ConvexUnfolding.Nets.Heights.Congruence`) and `FootprintPoints` (on the table `Cert.vtab`).
+This module turns them into the hypotheses used by the height modules.
 
 Proved (no hypotheses beyond those displayed):
 * `footprintVtab`: `FootprintVtab x` for every valid word `x` (the M3b hypothesis);
 * `twoPasses`: `TwoPasses H x` for every `H`, `x` (Lemma 6.7);
 * `layout_det_pos_valid`: every layout triangle of a decoded state of a valid word is
-  nondegenerate (M3b, now unconditional);
+  nondegenerate (M3b, unconditional);
 * `x1_row_gap_ref`: Lemma 6.8 (the X1 row gap at `H̄ = coeffHeight`) with only the three
   hypotheses `StateRowBound` (all valid words), `DiagonalForm x` and `NoZeroRow x` left.
 
@@ -37,26 +38,26 @@ open ConvexUnfolding.SectionI.Interface (W srcN srcT)
 open ConvexUnfolding.SectionB.FiniteSchedule (bitLength rowGapExponent)
 open ConvexUnfolding.SectionC.DyadicBounds (radius)
 
-/-- REF's footprint table is HGT's `fpPt` on template labels. -/
+/-- The reference footprint table is `fpPt` on template labels. -/
 theorem footTable_eq_fpPt (w : Nat) (hw : w<901) : Con.RefSem.footTable w=fpPt w := by
   have hl : w<Cert.vtab.length := by rw [Con.RefSem.vtab_length]; exact hw
   unfold Con.RefSem.footTable fpPt fpX fpY
   rw [List.getElem?_eq_getElem hl, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hl]
   simp only [Option.getD_some, Rat.div_def, Rat.one_mul]
 
-/-- **The M3b footprint hypothesis holds for every valid word** (from REF's `footprintPoints`). -/
+/-- **The M3b footprint hypothesis holds for every valid word** (from `footprintPoints`). -/
 theorem footprintVtab (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x=some src) :
     FootprintVtab x := by
   intro o ho w hw
   rw [Con.RefSem.footprintPoints x src hx o ho _ (notSrc_shift _ _), Con.RefSem.unshift_shift]
   exact footTable_eq_fpPt w hw
 
-/-- **Lemma 6.7 holds for every `H` and `x`** (REF's `pointsStable`, `heightsSelected`). -/
+/-- **Lemma 6.7 holds for every `H` and `x`** (from `pointsStable`, `heightsSelected`). -/
 theorem twoPasses (H : W → Nat) (x : W) : TwoPasses H x :=
   twoPasses_of_con H x (Con.RefSem.pointsStable H x) (Con.RefSem.heightsSelected H x)
 
 /-- **M3b, unconditional:** every layout triangle of a decoded state of a valid word is
-nondegenerate (positive determinant, the triangle tested by X's `x1Of`). -/
+nondegenerate (positive determinant, the triangle tested by `x1Of`). -/
 theorem layout_det_pos_valid (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x=some src)
     (o : SectionD.BinarySourceAssembly.Output) (ho : Con.preliminary x=some o)
     (e : List Bool) (hd : decode (srcN x) e=true) (q : Nat) (hq : q<1797) :

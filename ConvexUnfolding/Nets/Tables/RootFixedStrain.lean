@@ -11,7 +11,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 # The actual field curvature at an upper fixed vertex
 
-Face numbers in the fixed star are local to the exterior table. Relabelling
+Face numbers in the fixed star are local to the exterior table. Relabeling
 them by the global tree visits leaves each edge rotation unchanged.
 -/
 @[expose] public section
@@ -99,7 +99,7 @@ theorem lsum_half (l : List Nat) (f : Nat → Rat) :
 theorem fixed_gram (N z : Nat) (hz0 : 10≤z) (hz1 : z<217) (P : Nat → Q2)
     (H : Nat → Rat) (hP : FootprintAt P N) (u : Nat → Nat → Q2) (hs : UpperStrain N P H u) :
     kap P u DF.lfE z (DF.nbF z)=gramCycle (upperGrad P H N) (fixedPairs z) := by
-  have hg := labelled_star_gram P H u DF.lfE z (DF.nbF z) (DF.fixed_disk z hz0 hz1).2.1
+  have hg := labeled_star_gram P H u DF.lfE z (DF.nbF z) (DF.fixed_disk z hz0 hz1).2.1
     561 (upperLabel N) (upperTriangle P N) (upperGrad P H N) (corner_upper P N)
     (upper_nondegenerate N P hP)
     (fun w hw q hq => fixed_incident_corners N z hz0 hz1 w hw q hq) hs

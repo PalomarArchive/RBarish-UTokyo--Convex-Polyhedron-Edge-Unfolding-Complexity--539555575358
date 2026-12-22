@@ -15,8 +15,8 @@ public import ConvexUnfolding.Nets.Heights.ReliefSelection
 with `n = len(weights)`, `target = T`, `H` the coefficient height of the exterior-row pass,
 `A = coordinate_error_power`, `A0 = u_domain_power` (analytic certificate), `cv = max(Cp, height bits)`
 and `Cp = projected_coordinate_bits` (reference constructor). The integer part of `build_schedule`
-is the inherited literal port `SectionB.FiniteSchedule` (checked line by line against
-the reference program by this component; `Bg` default `16Cv+16` = `withDefaults`).
+is the inherited literal port `SectionB.FiniteSchedule` (it agrees line by line with
+the reference program; `Bg` default `16Cv+16` = `withDefaults`).
 
 Here: `scheduleOf src H A A0 Cv Cp` (the exact `Inputs` record of that call, `N`, `T` from
 `compileSource`), `squeezeExp` (`k`), `squeeze = 2^-k`, `height = squeeze*squeeze = 2^-2k` (the `u`
@@ -31,7 +31,7 @@ Proved, for every valid source word:
 * bit sizes of every selected rational (`baselineRelief_dyadic`, `reliefEpsilon_size`,
   `upperRelief_size`, `precision_le_length`).
 
-The bounds above are therefore polynomial in `|x|` exactly when those are.
+These bounds are polynomial in `|x|` exactly when `H`, `A`, `A0`, `Cv` and `Cp` are.
 -/
 
 @[expose] public section

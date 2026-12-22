@@ -185,8 +185,8 @@ variable [LE K] [LT K] [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.O
 
 /-- Every enumerated facet is exactly a nondegenerate exposed triangle of the
 independently defined convex hull, including nonrational points over `K`.
-This does not assert that every real maximal facet has already been captured;
-that direction still needs the finite-generator/full-dimension hull theorem. -/
+This does not assert that every real maximal facet is captured;
+that direction is the completeness theorem of `BinaryHullCompleteness`. -/
 theorem hullFacets_exposed_triangle (vs : List Q3) (fs : List FacetLabel)
     (h : hullFacets vs=some fs) (f : FacetLabel) (hf : f∈fs) :
     ∃ n : Q3, sq3 n≠0 ∧ ∀p : SupportingFaces.Point3 K,

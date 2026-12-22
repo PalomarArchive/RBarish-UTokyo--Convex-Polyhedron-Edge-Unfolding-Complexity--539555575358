@@ -7,10 +7,10 @@ public import ConvexUnfolding.Nets.Fibers.ScoreRoot
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# `κ` of a source in FIB4b's disk data is the scanned source curvature; positions of a bad block
+# `κ` of a source in the disk data is the scanned source curvature; positions of a bad block
 
-FIB4b's source disk data use `nb = DS.nbS N` and `lf = gi ∘ DS.lfP N rest` (`gi`: full-mesh face
-index → tree index). FIB4a's `SSrc.kap_source` identifies `kap` with the scanned curvature
+The source disk data use `nb = DS.nbS N` and `lf = gi ∘ DS.lfP N rest` (`gi`: full-mesh face
+index → tree index). `SSrc.kap_source` identifies `kap` with the scanned curvature
 for any `lf` that agrees with a face-index map `fid` on the star faces.
 
 Proved (every `N`, every source `A_i`, `i < N`):
@@ -18,12 +18,12 @@ Proved (every `N`, every source `A_i`, `i < N`):
 * `faceIdx`, `lfP_star` (`hlf` of `kap_source`): on every face `f` of the scanned star of `A_i` and every
   directed edge of `f` at `A_i`, `DS.lfP N rest a b = faceIdx N f` (`faceIdx`: `(·,0,A_j) ↦ 2j`,
   `(1,·,A_j) ↦ 2j+1`, `(0,1,A_{N−1}) ↦ 2N`, the full-mesh source-face numbering);
-* `kap_scan`: **`kap … (285+i) (DS.nbS N (285+i)) = ks[i]`** for `lf = gi ∘ DS.lfP N rest`, given TT's
+* `kap_scan`: **`kap … (285+i) (DS.nbS N (285+i)) = ks[i]`** for `lf = gi ∘ DS.lfP N rest`, given the
   first-order field on the star (`hg`: gradient of tree face `gi (faceIdx N f)` is the dictionary
   gradient of `f`; `hsq`, `hdec`, `hgc` as in `Hol.kap_gradient`);
 * `hkappa`: **`halfMass T < κ_L`** (the hypothesis `hκ` of `CB.cutCore_badBlock`), from `kap_scan` and
   `actual_scanned_curvature_margin`;
-* `pos_badBlock`: from the two position hypotheses of FIB4a's root theorems (`hpos`: fixed labels at
+* `pos_badBlock`: from the two position hypotheses of the root theorems (`hpos`: fixed labels at
   `Ext.refP o`; `hposS`: `pos (285+i) = (1/2, literalSourceY N T L i)`), the positions assumed by
   `CB.cutCore_badBlock`: `hpU`, `hpL` with `O_x = 1/2`, `hpR` with `r_x ∈ {0, 1}` and `hrx`.
 
@@ -106,7 +106,7 @@ theorem lfP_star (N : Nat) (rest : Nat → Nat → Nat) (i : Nat) (hi : i < N) :
         | ((rw [h7'.1]; dsimp only; repeat' split) <;> omega)
         | ((rw [h7'.2]; dsimp only; repeat' split) <;> omega)
 
-/-- **`κ` of a source in FIB4b's disk data is the scanned curvature.** -/
+/-- **`κ` of a source in the disk data is the scanned curvature.** -/
 theorem kap_scan (pos : Nat → Point Rat) (u : Nat → Nat → Point Rat) (rest : Nat → Nat → Nat)
     (gi : Nat → Nat) (state : State) (N : Nat) (ks : List Rat)
     (hk : ActualSourceCurvatures.curvatureList state (fullLabels N) 285 N = some ks)
@@ -166,7 +166,7 @@ theorem pt0 : G4.pt 0 = (0, 0) ∧ G4.pt 1 = (1, 0) := by
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨h0, h1⟩, _⟩, _⟩, _⟩, _⟩, _⟩, _⟩, _⟩ := h
   exact ⟨h0, h1⟩
 
-/-- **The positions assumed by `CB.cutCore_badBlock`**, from FIB4a's two position hypotheses. -/
+/-- **The positions assumed by `CB.cutCore_badBlock`**, from the two position hypotheses. -/
 theorem pos_badBlock (H : W → Nat) (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x = some src)
     (o : ConvexUnfolding.SectionD.BinarySourceAssembly.Output) (href : Con.reference H x = some o)
     (pos : Nat → Point Rat) (hpos : ∀ v, v < 285 → pos v = Ext.refP o v) (N T L : Nat)

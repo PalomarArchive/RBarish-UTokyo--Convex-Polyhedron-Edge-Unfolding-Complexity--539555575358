@@ -9,17 +9,17 @@ Released under Apache-2.0.
 # Input-independent bounds on every register of the macro program (`macro_reg_facts`)
 
 Module `ConvexUnfolding.Nets.Body.MacroRegFacts`, namespace
-`ConvexUnfolding.SectionI.Con`. Requested by REG (the design notes §4, "To CON2").
+`ConvexUnfolding.SectionI.Con`.
 
 **Proved (no hypotheses), with explicit numerals `U = 104561105`, `c = 3251660959858021361178`:**
 * `macro_reg_facts_explicit`: for every register `n = env[i]` of `run [] MacroCircuitData.program`,
   `UB n.annotation 104561105`, `ratBits` of the jet value and of the jet slope `≤ c`, and
   `ratBits (value u n.expression) ≤ c·(W+1)` whenever `Height W u`.
-* `macro_reg_facts`: exactly the shape requested in the design notes (`∃ U c, …`).
+* `macro_reg_facts`: the same with existential constants (`∃ U c, …`).
 * `macro_reg_facts_prefix`: the same facts for the registers `i < MacroCircuitData.program.length` of any
-  run `run [] (MacroCircuitData.program ++ rest)` (the macro-prefix registers of REG's `fullProg`).
+  run `run [] (MacroCircuitData.program ++ rest)` (the macro-prefix registers of `fullProg`).
 
-Nothing is evaluated by the kernel here. Everything comes from CON2's `macro_regs_all`
+Nothing is evaluated by the kernel here. Everything comes from `macro_regs_all`
 (`ConvexUnfolding.Nets.Body.MacroHeights`: the 1,619-register annotation table check `macro_table_ub`, `U0C = 104561105`, and the
 literal height table `macroHTable`, `PM = 7541324813229314871`, `QM = 3251660959858021359002`,
 `Height (PM·W + QM + 2175)` for value, jet value and jet slope). Here `c = QM + 2176 ≥ PM`, and
@@ -70,7 +70,7 @@ theorem macro_reg_facts_explicit : ∀ env : List Node, run [] MacroCircuitData.
   unfold macroB PM QM at hv
   exact macro_value_arith W _ hv
 
-/-- **`macro_reg_facts`** in exactly the shape of the design notes §4. -/
+/-- **`macro_reg_facts`**: the register facts with existential constants. -/
 theorem macro_reg_facts : ∃ U c, ∀ env : List Node, run [] MacroCircuitData.program=some env →
     ∀ (i : Nat) (n : Node), env[i]?=some n → UB n.annotation U ∧ ratBits n.annotation.jet.value≤c ∧
       ratBits n.annotation.jet.slope≤c ∧ ∀ (u : Rat) (W : Nat), Height W u → ratBits (value u n.expression)≤c*(W+1) :=

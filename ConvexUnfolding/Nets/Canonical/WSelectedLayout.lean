@@ -56,7 +56,7 @@ structure WSelectedLayout (x : W) (o : SectionD.BinarySourceAssembly.Output) whe
     (re (sG s),re (sF s))∈Ext.retainedPairs (srcN x) CanB.e0 ∨
       (re (sF s),re (sG s))∈Ext.retainedPairs (srcN x) CanB.e0
   hinges : ∀ s∈steps, wListedHinge fc listed nh root idx s=true
-  labels : steps.all (wLabelledHinge fc)=true
+  labels : steps.all (wLabeledHinge fc)=true
   depth : Nat → Nat
   control : ∀ s∈steps, wBoundStep fc depth s=true
   rootEdge : psq (sub (cpt fc root 1) (cpt fc root 0))≠0

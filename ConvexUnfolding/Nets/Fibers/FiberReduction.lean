@@ -7,13 +7,11 @@ public import ConvexUnfolding.Nets.Body.Defs
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The fiber hypotheses `hUa`, `hUb` reduced to the prose propositions
+# The fiber hypotheses `hUa`, `hUb` reduced to the geometric propositions
 
 The interface specifications `Interface.UaSpec` and `Interface.UbSpec` quantify over *every*
-accepted mask, respectively over every accepted exterior word. The prose
-(the design notes, as repaired)
-proves them in two layers: a combinatorial layer and the
-geometric propositions
+accepted mask, respectively over every accepted exterior word. The design notes prove them in
+two layers: a combinatorial layer and the geometric propositions
 
 * **Proposition 4.6** (Lemmas 4.1, 4.2, 4.5; uses V, H1, H2'(a2)): the exterior part of an
   accepted mask passes `decode` — here `DecodedSpec`;
@@ -22,7 +20,7 @@ geometric propositions
   `UaForwardSpec`;
 * **Proposition U(b)** (uses V, T', R1): if `e` is accepted then `F(σ,β,e)` is accepted —
   here `UbForwardSpec`;
-* **H2'(a1), H2'(b)** (Lemmas 4.4, 4.8 with FHT Theorem H2): exactly `Interface.H2aSpec`,
+* **H2'(a1), H2'(b)** (Lemmas 4.4, 4.8 with Theorem H2): exactly `Interface.H2aSpec`,
   `Interface.H2bSpec` (no further reduction is made here).
 
 What is proved here (every statement compiles with only `propext`, `Classical.choice`,
@@ -32,16 +30,16 @@ What is proved here (every statement compiles with only `propext`, `Classical.ch
   `DecodedSpec`, `H2aSpec`, `H2bSpec` and `UaForwardSpec` imply `UaSpec`. This is the
   inverse direction of Theorem C (Lemma 4.8, Corollary 4.7, Lemma 3.6 and the gluing
   Lemma 3.7): an accepted mask *is* a forward mask `F(σ,β,e)` with `e` decoded, so U(a) need
-  only be proved for forward masks (T' case 1), as the prose says.
+  only be proved for forward masks (T' case 1).
 * `ub_of_forward`: `CheckSpec` and `UbForwardSpec` imply `UbSpec`.
-* `fib_of_parts`, `fib_con`: the four FIB specifications from the parts, for any mesh and
-  for the CON mesh `fun x => meshOf (Con.bodyData H x)` at any coefficient height `H`
-  (with VAL's `TheoremVSpec` supplying the edge count).
+* `fib_of_parts`, `fib_con`: the four fiber specifications from the parts, for any mesh and
+  for the constructed mesh `fun x => meshOf (Con.bodyData H x)` at any coefficient height `H`
+  (with `TheoremVSpec` supplying the edge count).
 
-What is **not** proved: `DecodedSpec`, `UaForwardSpec`, `UbForwardSpec`, `H2aSpec`,
+What is **not** proved here: `DecodedSpec`, `UaForwardSpec`, `UbForwardSpec`, `H2aSpec`,
 `H2bSpec` themselves — they are geometric (V, H1, H2, T, R1) and remain explicit hypotheses.
-`geo` and `extW` are parameters (CANB's `geo` and EXT's `extWOf Reg.bodyW` are not frozen).
-The global geometric NP/#P classification is **not** proved here.
+`geo` and `extW` are parameters.
+The global NP/#P classification is proved in `ConvexUnfolding.Nets.Assembly.Classification`.
 -/
 
 @[expose] public section
@@ -57,7 +55,7 @@ open ConvexUnfolding.SectionH.Reduction.Geometry
 open ConvexUnfolding.SectionH.CountingExterior
 open ConvexUnfolding.SectionI.Interface
 
-/-! ## The prose propositions as specifications -/
+/-! ## The geometric propositions as specifications -/
 
 /-- The mesh has the `2697 + 3N` edges of Theorem V (a conclusion of `TheoremVSpec`). -/
 def EdgeCountSpec (mesh : W → MaskAdapter.Mesh) : Prop :=
@@ -157,7 +155,7 @@ theorem ub_of_forward (mesh : W → MaskAdapter.Mesh) (extW : W → W) (geo : W 
   have hc := hUbF x src hp e σ β he hσl hσT hβ
   exact ((hCheck x src hp _ (by simp [glue])).mp hc).2
 
-/-- The four FIB specifications from the prose propositions, for any mesh function. -/
+/-- The four fiber specifications from the geometric propositions, for any mesh function. -/
 theorem fib_of_parts (mesh : W → MaskAdapter.Mesh) (extW : W → W) (geo : W → W → Bool)
     (hEdges : EdgeCountSpec mesh) (hCheck : CheckSpec mesh geo) (hDec : DecodedSpec mesh)
     (hH2a : H2aSpec mesh) (hH2b : H2bSpec mesh) (hUaF : UaForwardSpec mesh extW)
@@ -171,9 +169,9 @@ theorem edgeCount_of_theoremV (bodyData : W → BinaryTarget.Data) (hV : Theorem
     EdgeCountSpec (fun x => meshOf (bodyData x)) :=
   fun x src hp => (hV x src hp).2.2
 
-/-- **Instantiation against CON** (`ConvexUnfolding.Nets.Body.Defs`): for every coefficient height `H`, the
-mesh `fun x => meshOf (Con.bodyData H x)` of the frozen constructor, VAL's Theorem V and
-the prose propositions give the four FIB specifications in exactly the form consumed by
+/-- **Instantiation at the constructed body** (`ConvexUnfolding.Nets.Body.Defs`): for every coefficient height `H`, the
+mesh `fun x => meshOf (Con.bodyData H x)` of the constructor, Theorem V and
+the geometric propositions give the four fiber specifications in exactly the form consumed by
 `Interface.reduction_from_contract` (with `H := Ext.coeffHeight`, `extW := Ext.extWOf Reg.bodyW`,
 `geo := CanB.geo` once those exist). -/
 theorem fib_con (H : W → Nat) (extW : W → W) (geo : W → W → Bool)

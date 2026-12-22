@@ -10,7 +10,7 @@ Released under Apache-2.0.
 
 # Symbolic `classify_pair` / `classify_first_order` (Python order), as decision trees
 
-Planar points over expressions (`Q2E := Ex × Ex`) and symbolic versions of EXT's
+Planar points over expressions (`Q2E := Ex × Ex`) and symbolic versions of
 `Ext.closedContains`, `Ext.insideSeg`, `Ext.segInter`, `Ext.interVerts`, `Ext.minQ2`,
 `Ext.maxQ2`, `Ext.classifyPair` and `Ext.acceptFirstOrder` (`ConvexUnfolding.Nets.Exterior.CrossAssembly`).
 Every rational comparison that decides the *shape* of the result (list filters, `eraseDups`,

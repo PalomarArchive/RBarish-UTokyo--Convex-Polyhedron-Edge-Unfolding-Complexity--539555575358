@@ -6,13 +6,13 @@ public import ConvexUnfolding.Nets.Exterior.X2Program
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The assembly data of X2 is a fixed function of the mask, relabelled by `N`
+# The assembly data of X2 is a fixed function of the mask, relabeled by `N`
 
-* `ufTreeParts_relabel`: Python `tree_parts` commutes with relabelling the faces by a strictly
+* `ufTreeParts_relabel`: Python `tree_parts` commutes with relabeling the faces by a strictly
   increasing map (generic).
 * `asmData_local`: for every `N ≥ 1`, `asmData N e` is obtained from the `N`-free local data
   `asmLocal e` (union-find on the 1800 fixed faces numbered `0..1799`, local boundary checks)
-  by relabelling with `phi N` (`0 ↦ 0`, `1 ↦ 1`, `2 ↦ 2N`, `3+q ↦ 2N+1+q`) and then mapping
+  by relabeling with `phi N` (`0 ↦ 0`, `1 ↦ 1`, `2 ↦ 2N`, `3+q ↦ 2N+1+q`) and then mapping
   each fixed face to its actual index `actIdx N (phi N i)`.
 
 -/
@@ -29,7 +29,7 @@ open ConvexUnfolding.SectionH.CountingExterior.ExteriorDecode
 open ConvexUnfolding.SectionI.ExteriorTest.UnionFind
 open ConvexUnfolding.SectionG.LabelGluing (portFace)
 
-/-! ### Relabelling `tree_parts` -/
+/-! ### Relabeling `tree_parts` -/
 
 section Relabel
 variable (φ : Nat → Nat) (hmono : ∀ a b, a<b → φ a<φ b)
@@ -51,7 +51,7 @@ theorem phi_lt_iff {a b : Nat} : φ a<φ b ↔ a<b := by
     · exact absurd (hmono _ _ h1) (Nat.lt_asymm h)
   · exact hmono a b
 
-/-- The relation between a local and a relabelled union-find state. -/
+/-- The relation between a local and a relabeled union-find state. -/
 def RelR (n n' : Nat) (rep rep' : List Nat) : Prop :=
   rep.length=n ∧ rep'.length=n' ∧ (∀ u, u<n → ufFind rep u<n) ∧
   (∀ u, u<n → ufFind rep' (φ u)=φ (ufFind rep u)) ∧
@@ -159,7 +159,7 @@ theorem groups_relabel (n n' : Nat) (Vl : List Nat) (hV : ∀ v, v∈Vl → v<n)
   exact hc g m hg hmV
 
 include hmono in
-/-- **`tree_parts` commutes with a strictly increasing relabelling.** -/
+/-- **`tree_parts` commutes with a strictly increasing relabeling.** -/
 theorem ufTreeParts_relabel (n n' : Nat) (hφ : ∀ i, i<n → φ i<n') (Vl : List Nat) (hV : ∀ v, v∈Vl → v<n)
     (es : List (Nat × Nat)) (hes : ∀ p, p∈es → p.1<n ∧ p.2<n) :
     ufTreeParts n' (Vl.map φ) (es.map (fun p => (φ p.1, φ p.2)))=
@@ -185,7 +185,7 @@ theorem partIdx_relabel (parts : List (List Nat)) (i : Nat) :
 
 end Relabel
 
-/-! ### The relabelling of the fixed faces -/
+/-! ### The relabeling of the fixed faces -/
 
 /-- Local fixed face `i < 1800` to its face of `fullFaces N`. -/
 def phiN (N i : Nat) : Nat := if i=0 then 0 else if i=1 then 1 else if i=2 then 2*N else 2*N+i-2

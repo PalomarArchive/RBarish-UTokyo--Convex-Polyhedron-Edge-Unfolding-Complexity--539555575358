@@ -14,7 +14,7 @@ edge therefore identify those two mesh facets. Transporting their indices by
 the checker's `sourceToOrder` yields `Fib.RT.LabelId`.
 
 The generic adapter retains only the explicit reference-star incidence
-statement `StarPair`; later modules prove it for the corrected `ST.lfR`.
+statement `StarPair`; later modules prove it for `ST.lfR`.
 -/
 
 @[expose] public section

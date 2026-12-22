@@ -20,8 +20,8 @@ with the explicit
 * `fixed_reg_facts : FixedRegFacts UfinC (45·pB 887·432) (45·(pB 887·C0 + qB 887)+54)` — every register `e'` has
   `annotate e' = some a` with all majorant exponents and the domain `≤ UfinC` (input-independent), and
   `ratBits a.jet.value`, `ratBits a.jet.slope`, `ratBits (value 0 e') ≤ cJ·n² + dJ`. These are the
-  fixed-part ingredients of REG2's `AnnFit` and `NodesFit0` (`annSize` = sizes of jet value, slope, three
-  majorant exponents and domain; `ratSize` is REG's encoding size, linear in `ratBits`).
+  fixed-part ingredients of `AnnFit` and `NodesFit0` (`annSize` = sizes of jet value, slope, three
+  majorant exponents and domain; `ratSize` is the encoding size, linear in `ratBits`).
 `pB`, `qB`, `UfinC` are closed recursions; nothing astronomically large is evaluated.
 -/
 
@@ -79,7 +79,7 @@ theorem b0_le (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x=som
   rw [hm]
   omega
 
-/-- **CON's register-level obligation (fixed part), explicit constants.** -/
+/-- **The register-level bound for the fixed part, explicit constants.** -/
 theorem regBits_fixed_explicit :
     RegBitsFixed (45*pB 887*(2*(7541324813229314871+1)+432))
       (45*(pB 887*(3251660959858021359002+109706)+qB 887)+54) := by

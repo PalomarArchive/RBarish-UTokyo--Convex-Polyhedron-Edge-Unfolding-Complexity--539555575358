@@ -7,23 +7,23 @@ public import ConvexUnfolding.Nets.PropW.Development
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Theorem T (FHT §4): statement-level definitions
+# Theorem T: statement-level definitions
 
 Module `ConvexUnfolding.Nets.TheoremT.Statement`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
-Definitions only (plus definitional unfolding lemmas); see the design notes.
+Definitions only (plus definitional unfolding lemmas).
 
-* `HingeOpposite`, `Unfolding`: an unfolding of a `DeterministicTreeChecker` input in the sense of
-  FHT §1.2 (glued along the designated hinges, every face congruent to its spatial face, every child on
+* `HingeOpposite`, `Unfolding`: an unfolding of a `DeterministicTreeChecker` input
+  (glued along the designated hinges, every face congruent to its spatial face, every child on
   the side of the hinge opposite to its parent's third corner);
 * `MaskOpposite`, `MaskUnfolding`: the same in the original face numbering of a labeled mask
   (`MaskAdapter`);
 * `OverlapWitness`: two distinct faces with a common positive-barycentric interior point;
-* `carry`, `cornerTri`, `Dval`, `D1val`: carried points and the determinants `D`, `D0`, `D1` of FHT §4.1,
+* `carry`, `cornerTri`, `Dval`, `D1val`: carried points and the determinants `D`, `D0`, `D1`,
   affine maps being given by their values at the three layout corners;
 * `J`, `dilate`, `FieldGlued`, `FieldStrain`, `FirstOrderField`: first-order fields of the tree itself
-  (FHT §4.1, AMB §1.6), the strain `M_f = g_f g_fᵀ/2` being expressed edgewise, `2 e·ΔU = (ΔH)²`, with
-  an optional global dilation coefficient `κ` (`κ = 0` is FHT's notion).
+  with the strain `M_f = g_f g_fᵀ/2` being expressed edgewise, `2 e·ΔU = (ΔH)²`, with
+  an optional global dilation coefficient `κ` (`κ = 0`: no dilation).
 
 Nothing is proved about the constructor here.
 -/
@@ -47,7 +47,7 @@ def HingeOpposite (F : Nat) (parent : Nat → Nat) (left right : Nat → Fin 3) 
   ∀ i, 0<i → i<F →
     Opposite (q i).a (q i).b (corner (q (parent i)) (remaining (left i) (right i))) (q i).c
 
-/-- An unfolding (FHT §1.2) of a checker input. -/
+/-- An unfolding of a checker input. -/
 def Unfolding (input : DeterministicTreeChecker.Input) (q : Nat → Triangle K) : Prop :=
   TreeGlued input.length (DeterministicTreeChecker.parent input) (DeterministicTreeChecker.left input)
       (DeterministicTreeChecker.right input) q ∧
@@ -92,7 +92,7 @@ def cornerTri (V : Nat → Fin 3 → Point Rat) (i : Nat) : Triangle Rat := ⟨V
 def Dval (X : Nat → Triangle Rat) (f g : Nat) (wa wb wc : Rat × Rat × Rat) : Rat :=
   det (sub (carry (X f) wb) (carry (X f) wa)) (sub (carry (X g) wc) (carry (X f) wa))
 
-/-- `D1 = det(U_f(b) − U_f(a), c − a) + det(b − a, U_g(c) − U_f(a))` (FHT §4.1). -/
+/-- `D1 = det(U_f(b) − U_f(a), c − a) + det(b − a, U_g(c) − U_f(a))`. -/
 def D1val (Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat) (f g : Nat)
     (wa wb wc : Rat × Rat × Rat) : Rat :=
   det (sub (carry (cornerTri V f) wb) (carry (cornerTri V f) wa))
@@ -120,7 +120,7 @@ def FieldStrain (F : Nat) (Lay : Nat → Triangle Rat) (Hgt : Nat → Fin 3 → 
         κ*sq (sub (corner (Lay i) l) (corner (Lay i) k)) =
       (Hgt i l-Hgt i k)*(Hgt i l-Hgt i k)
 
-/-- A first-order field of the tree itself (FHT §4.1 with `M_f = g_f g_fᵀ/2`). -/
+/-- A first-order field of the tree itself (with `M_f = g_f g_fᵀ/2`). -/
 def FirstOrderField (F : Nat) (parent : Nat → Nat) (left right : Nat → Fin 3)
     (Lay : Nat → Triangle Rat) (Hgt : Nat → Fin 3 → Rat) (V : Nat → Fin 3 → Point Rat) : Prop :=
   FieldGlued F parent left right V ∧ FieldStrain F Lay Hgt 0 V

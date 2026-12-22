@@ -32,7 +32,8 @@ generated from the value `1` at `z_j` (its vertex support can be larger than `z_
 parents, since later births interpolate from supported parents: e.g. `r_0` has 68 supported
 labels). That `r_j` changes the curvature only at `z_j` and its three parents is the geometric
 consequence on the layout stars (each later birth lies at `Σβ p_parents`, so interpolation is
-flat there); that consequence is **not** proved here.
+flat there); that consequence is not proved here; see `starCurv_resp_local` in
+`ConvexUnfolding.Nets.Heights.Localize`.
 -/
 
 @[expose] public section

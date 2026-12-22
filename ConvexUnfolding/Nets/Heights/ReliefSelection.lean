@@ -28,8 +28,8 @@ The constants `factor_i` are rational literals. `baselineFactor_geometry` proves
 evaluation, that each equals `2 * det(parent footprint) * b0*b1*b2`, with the parent corners read
 from the certified vertex table `Cert.vtab` (bound to the macro geometry by `macro_ok`)
 and `b0,b1,b2` the actual Lean birth coefficients `coefficients[68+i]` used by the baseline recipes
-of `baselinePlan` (parents `(0,9,3)`, `(1,5,6)`, `(2,6,7)`). `glob_f_eq` proves that the box constants `f_i = glob.f_in/glob.f_id` are exactly `factor_i * 2^93 / lambda_i`
-.
+of `baselinePlan` (parents `(0,9,3)`, `(1,5,6)`, `(2,6,7)`). `glob_f_eq` proves that the box constants
+`f_i = glob.f_in/glob.f_id` are exactly `factor_i * 2^93 / lambda_i`.
 
 Proved (every input, no hypothesis beyond validity of the source word):
 * `baseline_box`: `f_i/T ≤ t_i < 1/2` for `t_i = baselineRelief i T * 2^350`, every `T ≥ 1`;
@@ -481,7 +481,7 @@ theorem sourceT_pos {x : _} (src : BinarySource.Source) (hx : BinarySource.parse
     simp [BinarySource.compile, hx]
   exact (BinarySource.compiled_contract x _ hc).2.2.2.2.1
 
-/-- **Goal (2).** For every valid source word and every coefficient height `H`, the selected relief
+/-- For every valid source word and every coefficient height `H`, the selected relief
 is `boxRelief` at a point satisfying every hypothesis of `Cert.fixed_facets_strict`, with the exact
 constants `f_i = glob.f_in/glob.f_id`. -/
 theorem selected_relief_in_box {x : _} (src : BinarySource.Source)

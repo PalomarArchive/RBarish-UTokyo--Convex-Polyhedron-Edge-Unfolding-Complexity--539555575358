@@ -54,7 +54,7 @@ theorem record_corner_physical (x : W) (src : BinarySource.Source)
   rw [record_corner x src hx mask hroute i hi k, points_body x o hr]
   exact Val.pointAt_map_range _ _ _ (record_label_vertexCount x src hx o hr mask hroute i hi k)
 
-/-- Each original labelled facet corner is its exact keyed vertex expression. -/
+/-- Each original labeled facet corner is its exact keyed vertex expression. -/
 theorem facet_vertex_expr (x : W) (src : BinarySource.Source)
     (hx : BinarySource.parse x = some src) (o : Output)
     (hr : Con.reference Ext.coeffHeight x = some o)

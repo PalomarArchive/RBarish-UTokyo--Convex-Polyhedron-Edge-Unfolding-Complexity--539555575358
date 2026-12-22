@@ -145,7 +145,7 @@ theorem c7_lt_deltaRef (H : W → Nat) (x : W) (src : BinarySource.Source) (hx :
   unfold deltaRef
   grind
 
-/-- **Both thresholds for TT3's Corollary T**: `C5 < δ_ref` and `Γ < μ_*`. -/
+/-- **Both thresholds for Corollary T**: `C5 < δ_ref` and `Γ < μ_*`. -/
 theorem thresholds_con7 (H : W → Nat) (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x=some src)
     (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o) (Bw Rr : Rat) (D : Nat)
     (hBw0 : 0 ≤ Bw) (hBw4 : Bw ≤ 4) (hRr0 : 0 ≤ Rr) (hRr16 : Rr ≤ 16*power (bitLength (1799+2*(schedP H x o).N)))

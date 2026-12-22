@@ -357,8 +357,8 @@ theorem supportingWord_spec (wa wb wc : Complexity.Word) (a b c : Q3)
     List.all_map,List.all_map]
   rfl
 
-/-- Agreement with the unchanged target predicate for one labelled triple:
-when the three context words represent the labelled vertices and the list
+/-- Agreement with the unchanged target predicate for one labeled triple:
+when the three context words represent the labeled vertices and the list
 represents all vertices, the output is exactly `BinaryTarget.supporting`. -/
 theorem supportingWord_target (vs : List Q3) (f : BinaryTarget.FacetLabel)
     (wa wb wc : Complexity.Word) (ws : List Complexity.Word)

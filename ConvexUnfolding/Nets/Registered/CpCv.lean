@@ -21,7 +21,7 @@ Proved (every `PolyTime` is the unchanged `Complexity.PolyTime`, on every input 
 * `cpcvWOf labelsW` with `cpcvWOf_polyTime` (given `PolyTime labelsW`) and
   `cpcvWOf_spec : LabelsSpecU labelsW → CpCvWSpec' (cpcvWOf labelsW)`.
 
-The register values at `u = 0` are computed by REG4's budgeted SSA evaluator `Reg4.regsW` at the
+The register values at `u = 0` are computed by the budgeted SSA evaluator `Reg4.regsW` at the
 squeeze word of `0` (`s = 0`, `s*s = 0`); its meaning needs exactly `NodesFit0 B nodes`
 (`Reg4.fit_of_nodesFit`). The vertex register triples come from `vertWOf labelsW`.
 -/

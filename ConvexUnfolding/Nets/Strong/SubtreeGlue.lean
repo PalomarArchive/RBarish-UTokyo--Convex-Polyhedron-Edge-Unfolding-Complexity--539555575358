@@ -11,9 +11,9 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.Strong.SubtreeGlue`,
 namespace `ConvexUnfolding.SectionI.Strong.SubtreeGlue`.
 
-The design notes Lemma 1.12: if `X` is a set of faces connected in the dual tree `R`, then two
+Lemma 1.12 of the design notes: if `X` is a set of faces connected in the dual tree `R`, then two
 corners of faces of `X` are identified through the hinges of `R` iff they are identified through
-the hinges of `R` inside `X`. The prose proof walks around the vertex. The Lean proof below uses
+the hinges of `R` inside `X`. The written proof walks around the vertex. The Lean proof below uses
 a *gate*: every face outside `X` is sent to the face of `X` at which its branch of the tree is
 attached. An identification chain that leaves `X` at a face `x` must come back through `x`, at a
 corner with the same spatial point, which is the same corner of `x` because the corners of a face

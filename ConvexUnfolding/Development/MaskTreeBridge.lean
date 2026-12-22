@@ -55,7 +55,7 @@ variable [LE K] [LT K] [LawfulOrderLT K] [IsLinearOrder K] [OrderedRing K]
 
 /-- Complete original-label geometric correctness of the actual one-mask checker.
 There is no computed-route validity premise on the right: graph connectivity
-and the exact retained-edge count now imply all BFS, face and corner invariants. -/
+and the exact retained-edge count imply all BFS, face and corner invariants. -/
 theorem check_iff_connected_tree_geometric (m : Mesh) (mask : List Bool) :
     check m mask=true ↔
       MeshValid m ∧ mask.length=m.edges.length ∧

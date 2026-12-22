@@ -10,13 +10,13 @@ public import ConvexUnfolding.Nets.Registered.CoreAssembly2
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# REG3 pieces in the form consumed by REG's revised assembly
+# The source-data programs in the form used by the core assembly
 
 Module `ConvexUnfolding.Nets.Registered.Adapters`.
 
-REG's revised assembly `ConvexUnfolding.Nets.Registered.CoreAssembly2` replaced the unsatisfiable binary `LabelsSpec`
-by `Reg.LabelsSpecU` (unary `N` given as `List.replicate n true`). This module states the REG3
-deliverables in REG's binding names:
+The assembly `ConvexUnfolding.Nets.Registered.CoreAssembly2` uses `Reg.LabelsSpecU`
+(unary `N` given as `List.replicate n true`) instead of the unsatisfiable binary `LabelsSpec`. This
+module states the source-data programs in that form:
 
 * `labelsW_specU : Reg.LabelsSpecU labelsW` (from `labelsW_spec`, which holds for every word);
 * `reg3_pieces`: `TargetSpec targetW`, `NTSpec ntW`, `LabelsSpecU labelsW`,
@@ -27,7 +27,8 @@ deliverables in REG's binding names:
 * **`weightsW := weightsWOf (truthWOf cnfW)`** with the registered compiled CNF of
   `ConvexUnfolding.Nets.Registered.Compile`: `weightsW_spec : Reg.WeightsSpec weightsW`, `weightsW_polyTime`
   (unconditional);
-* `reg3_all`: all four REG3 programs with their specifications and `PolyTime`.
+* `reg3_all`: `targetW`, `ntW`, `labelsW`, `reliefW` and `weightsW` with their specifications and
+  `PolyTime`.
 -/
 
 @[expose] public section
@@ -41,7 +42,7 @@ theorem labelsW_specU : Reg.LabelsSpecU labelsW := by
   rw [List.length_replicate] at h
   exact h
 
-/-- Everything REG3 delivers, in REG's binding names. -/
+/-- The source-data programs except the padded weights: specifications and polynomial time. -/
 theorem reg3_pieces :
     Reg.TargetSpec targetW ∧ PolyTime targetW ∧ Reg.NTSpec ntW ∧ PolyTime ntW ∧
       Reg.LabelsSpecU labelsW ∧ PolyTime labelsW ∧
@@ -60,7 +61,7 @@ def weightsW : Word → Word := weightsWOf (truthWOf cnfW)
 theorem weightsW_spec : Reg.WeightsSpec weightsW := (weightsW_of_cnf cnfW cnfW_spec cnfW_polyTime).1
 theorem weightsW_polyTime : PolyTime weightsW := (weightsW_of_cnf cnfW cnfW_spec cnfW_polyTime).2
 
-/-- Everything REG3 delivers, including the padded weights, in REG's binding names. -/
+/-- All source-data programs, including the padded weights: specifications and polynomial time. -/
 theorem reg3_all :
     Reg.TargetSpec targetW ∧ PolyTime targetW ∧ Reg.NTSpec ntW ∧ PolyTime ntW ∧
       Reg.LabelsSpecU labelsW ∧ PolyTime labelsW ∧

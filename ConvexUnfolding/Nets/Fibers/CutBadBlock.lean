@@ -12,13 +12,13 @@ Released under Apache-2.0.
 
 A bad block (`DoubletClassification.badBlock s`, cuts `{UL, RU}` and the singleton spoke) has the
 doublet `U = A_k`, `L = A_{k+1}` (`k = 3t` for `s = true`, root `R = X_0`; `k = 3t+1` for
-`s = false`, root `R = X_1`): in the cut forest `R — U — L` with `L` a leaf. FHT Theorem H2 is
+`s = false`, root `R = X_1`): in the cut forest `R — U — L` with `L` a leaf. Theorem H2 is
 applied at the cut edge `U → R` with `S = Desc(U) = [U, L]`; the score is
-`q(U) = κ_L e·(p_U − p_L) = −κ_L y_U (y_U − y_L)` (AMB Lemma 4.8), and `Place.lemma48_lean` bounds
+`q(U) = κ_L e·(p_U − p_L) = −κ_L y_U (y_U − y_L)` (Lemma 4.8), and `Place.lemma48_lean` bounds
 it by `−μ_b`, `μ_b = 2^-863·(w/ν)·z = 2^(-863-L)/(NT²)`.
 
 Definitions:
-* `CutDev … pos u lf S nb x y μ`: the development data at one cut edge (TT's side of `CT.CutCore`
+* `CutDev … pos u lf S nb x y μ`: the development data at one cut edge (the development side of `CT.CutCore`
   apart from `DevData`: the two tree faces `lf x y`, `lf y x` and their corner positions, corner
   bindings of `Lay` and `V`, orientation of the developed faces, the side reserves `C < D0`,
   `λ` with `λ·1536·F ≤ μ`, `1 ≤ Bw`, and `Σκ ≤ 24F`);
@@ -49,7 +49,7 @@ open ConvexUnfolding.SectionI.Fib.Hol ConvexUnfolding.SectionI.Fib.CP ConvexUnfo
 open ConvexUnfolding.SectionC
 open SourcePlacement SourcePlacementInputs SourceCurvatureMargin
 
-/-- TT's side at one cut edge `x → y` (besides `DevData`). -/
+/-- The development side at one cut edge `x → y` (besides `DevData`). -/
 def CutDev (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Rat)
     (V : Nat → Fin 3 → Point Rat) (Bw C : Rat) (pos : Nat → Point Rat) (u : Nat → Nat → Point Rat)
     (lf : Nat → Nat → Nat) (S : List Nat) (nb : Nat → List Nat) (x y : Nat) (μ : Rat) : Prop :=

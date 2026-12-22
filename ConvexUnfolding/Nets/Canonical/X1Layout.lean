@@ -10,21 +10,21 @@ public import ConvexUnfolding.Nets.Exterior.AsmRelabel
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Proposition C, items (a), (e): EXT's layout of `e0` on REF's footprint
+# Proposition C, items (a), (e): the layout of `e0` on the reference footprint
 
-Write `footP v = RefSem.footTable (un1 v)` (REF's footprint in the one-source labelling).
+Write `footP v = RefSem.footTable (un1 v)` (the reference footprint in the one-source labeling).
 
 Proved here (kernel checks plus proofs; no hypotheses):
 
 * `partsB_ok`: the three-tree facts of `e0` used by `x1Core` (three parts, bridges in distinct parts,
-  assembly B = the recorded `bList`) as a Boolean, by kernel evaluation of EXT's union-find at `e0`;
+  assembly B = the recorded `bList`) as a Boolean, by kernel evaluation of the union-find at `e0`;
 * `lowerParts_e0`: the six lower trees of `e0` are the recorded `lowPrs`; `partRim_fast`, the rims;
 * `vertsOf_eq_of`: the `mergeSort`/`eraseDups` vertex list of `reflectPart` from a sortedness and
   membership certificate (the kernel cannot reduce `List.mergeSort`);
-* `layoutOf_eqV`: EXT's `layoutOf footP 1 e0` is `layoutV footP`, the same fold with the recorded
+* `layoutOf_eqV`: `layoutOf footP 1 e0` is `layoutV footP`, the same fold with the recorded
   vertex lists;
-* **`triOf_e0`**: `triOf footP 1 e0 = triL` — EXT's flat layout triangles of `e0` on REF's
-  footprint are exactly the recorded triangles (kernel evaluation of the six rim reflections and of
+* **`triOf_e0`**: `triOf footP 1 e0 = triL` — the flat layout triangles of `e0` on
+  the reference footprint are exactly the recorded triangles (kernel evaluation of the six rim reflections and of
   all 1797 triangles), so the flat classification `flat_classify` applies to X1 itself;
 The assembly of Proposition C from these facts is in `ConvexUnfolding.Nets.Canonical.X1PropC`.
 -/
@@ -39,7 +39,7 @@ open ConvexUnfolding.SectionH.CountingExterior.ExteriorMesh
 open ConvexUnfolding.SectionH.CountingExterior.ExteriorDecode
 open ConvexUnfolding.SectionI.ExteriorTest.UnionFind
 
-/-- REF's footprint in the one-source labelling. -/
+/-- The reference footprint in the one-source labeling. -/
 def footP (v : Nat) : Q2 := Con.RefSem.footTable (un1 v)
 
 /-! ## 1. The three trees of `e0` -/
@@ -175,7 +175,7 @@ theorem vertsCert_sound (t : List Nat × (Nat × Nat) × List Nat) (h : vertsCer
   rw [hf]
   exact fun x => ⟨h1 x, h2 x⟩
 
-/-! ## 4. EXT's layout of `e0` -/
+/-! ## 4. The layout of `e0` -/
 
 /-- `reflectPart` with its vertex list given. -/
 def reflectPartV (P : Nat → Q2) (nv : Nat) (orig : Nat → Tri) (st : LayoutState)
@@ -196,7 +196,7 @@ def reflectPartV (P : Nat → Q2) (nv : Nat) (orig : Nat → Tri) (st : LayoutSt
 theorem reflectPart_eqV (P : Nat → Q2) (nv : Nat) (orig : List Tri) (st : LayoutState) (pr : List Nat × (Nat × Nat)) :
     reflectPart P nv orig st pr=reflectPartV P nv (fun q => orig.getD q (0,0,0)) st pr (vertsOf orig pr.1) := rfl
 
-/-- EXT's layout fold with the recorded lower parts, rims and vertex lists. -/
+/-- The layout fold with the recorded lower parts, rims and vertex lists. -/
 def layoutV (P : Nat → Q2) : LayoutState :=
   lowPrs.foldl (fun st t => reflectPartV P (901+1) faceF1 st (t.1, t.2.1) t.2.2) ([], (List.range 1797).map faceF1, [])
 
@@ -215,11 +215,11 @@ theorem layoutOf_eqV (hv : VertsOK) (P : Nat → Q2) : layoutOf P 1 e0=layoutV P
     rw [vertsCert_sound t (List.all_eq_true.mp hv t ht), hf])]
   rw [extFaces1_eq]
 
-/-- One triangle of EXT's layout of `e0` on REF's footprint equals the recorded one. -/
+/-- One triangle of the layout of `e0` on the reference footprint equals the recorded one. -/
 def triCheck (q : Nat) : Bool :=
   decide ((triList (lface (layoutV footP) q)).map (lP footP 1 (layoutV footP))=triL q)
 
-/-- EXT's 1797 flat triangles of `e0` on REF's footprint equal the recorded ones, as a closed
+/-- The 1797 flat triangles of `e0` on the reference footprint equal the recorded ones, as a closed
 Boolean fact. -/
 def TriOK : Prop := (List.range 1797).all triCheck=true
 

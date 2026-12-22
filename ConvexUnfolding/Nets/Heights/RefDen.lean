@@ -7,7 +7,7 @@ public import ConvexUnfolding.Nets.Heights.FixedDen
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# M7(b) discharged: `RefHeightDenominators 2288` (bridge from SB's `fixedDen` and REF's corners)
+# M7(b): `RefHeightDenominators 2288` (from `fixedDen` and the reference corners)
 
 Module `ConvexUnfolding.Nets.Heights.RefDen`,
 namespace `ConvexUnfolding.SectionI.Ext`.
@@ -20,9 +20,9 @@ Proved (no hypotheses):
   included, so the statement is stronger than required).
 
 Route: a non-source label `v < 901+N` is `sourceShift N j`; `j` is a corner of some triple of
-`labels14` (REF `labels14_cover`), so `refPoint o v` is that corner of the fixed history
-(REF `refPoint_corner`), whose height times `fixedDen T` is an integer (SB `fixed_heights_den`).
-Labels `v ≥ 901+N` have reference point zero (REF `refPoint_outside`).
+`labels14` (`labels14_cover`), so `refPoint o v` is that corner of the fixed history
+(`refPoint_corner`), whose height times `fixedDen T` is an integer (`fixed_heights_den`).
+Labels `v ≥ 901+N` have reference point zero (`refPoint_outside`).
 -/
 
 @[expose] public section

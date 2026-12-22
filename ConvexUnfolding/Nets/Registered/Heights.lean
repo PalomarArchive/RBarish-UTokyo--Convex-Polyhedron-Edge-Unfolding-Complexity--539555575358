@@ -15,7 +15,7 @@ Module `ConvexUnfolding.Nets.Registered.Heights`.
 
 On the input `pairWords x (1^H)` (valid `x`; `T = srcT x`, `ws = srcWeights x`, `N = |ws|`,
 `L = compressionBits H`, `bits = initialBits T N L` (the precision used by
-`BinarySourceAssembly.construct`; the original search accepts there, `sourceSearch_initial`), the
+`BinarySourceAssembly.construct`; the original search accepts there, `sourceSearch_initial`)), the
 programs below compute the samples `SourceConstructor.sourceHeights T L ws bits` along the closed
 form of `ConvexUnfolding.Nets.Registered.HeightsMath`, with **explicit sizes**:
 
@@ -28,7 +28,7 @@ form of `ConvexUnfolding.Nets.Registered.HeightsMath`, with **explicit sizes**:
   is done by `Reg.mapWith` (polynomial output per element);
 * `ρ_i = floorSqrt (factor (prevY i) Y_i · wanted_i) bits` is `R_i/2^bits` with
   `R_i = isqrt (num·4^bits / den)` of the registered rational `factor·wanted` (`floorSqrt_word`:
-  for any representing word, sign-independent, via S's `floor_repr`);
+  for any representing word, sign-independent, via `floor_repr`);
 * `H_i = (K−i)·Z_i/(2^bits·P)`, `P = Π_{t<N}(K−t)`, `Z_i = Σ_{t≤i} R_t·(P/(K−t))` (exact division).
 
 Proved (every `PolyTime` on all input words):

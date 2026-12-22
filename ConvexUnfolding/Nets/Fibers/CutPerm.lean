@@ -8,7 +8,7 @@ public import ConvexUnfolding.Nets.TheoremT.ConBody
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# FHT Theorem H2 in the checker's own tree indexing, with arbitrary corner orders
+# Theorem H2 in the checker's own tree indexing, with arbitrary corner orders
 
 **Why this module.** `H2W.cut_witness` (and everything built on it: `Asm.root_reject`,
 `RM.root_reject_F`, `HR.RootGeom`, `HR.CutData`) puts the cut edge `x → y` at the corners `a, b` of
@@ -18,25 +18,25 @@ corner order of the mesh, and the mesh of `meshFromData` stores every facet with
 (`a < b < c`). For a common edge `{x, y}` of two facets, sorted order puts `x, y` at corners `0, 1`
 of both faces only in the *same* order, so the bindings `(Lay L).a = pos x`, `(Lay R).a = pos y`
 of `HR.CutData` / `HR.RootGeom` cannot hold together with a layout `Lay` whose corners follow the
-development (as TT's corner expansion requires). This module removes the restriction:
+development (as the corner expansion requires). This module removes the restriction:
 
 * per-face corner permutations (`Perm3`, `pt`, `place`): `carry (pt t s) w = carry t (place s w)`;
   `Dval`, `D1val` and `CorTF` transport (`corTF_pt`), and an overlap of permuted triangles is an
-  overlap of the original ones (`overlap_pt`); TT's admissibility `AdmW Bw` is permutation
+  overlap of the original ones (`overlap_pt`); the admissibility `AdmW Bw` is permutation
   invariant (`admW_place`);
 * the cut edge may sit at any two corners of either face (`cut_witness_perm`);
 * the **checker's tree indexing** is used instead of the mesh numbering: with
-  `input = records m (traversal m mask)`, `F = input.length` is the number of tree faces and TT's
-  `Unfolding input X` (TT's `corT_con_body` is stated for a `TreeGlued` development in this
-  indexing) gives the rejection through TT's `check_false_of_overlap` (`check_false_of_tree_overlap`).
+  `input = records m (traversal m mask)`, `F = input.length` is the number of tree faces and
+  `Unfolding input X` (`corT_con_body` is stated for a `TreeGlued` development in this
+  indexing) gives the rejection through `check_false_of_overlap` (`check_false_of_tree_overlap`).
   So **no translation between `corT_con_body`'s `F` and `m.faces.length` is needed**: `F` is
   `(records m (traversal m mask)).length`;
-* `cut_reject_tree`: FHT Theorem H2 (Lemma H2.1 + Theorem T + the H2 step) in this setting;
+* `cut_reject_tree`: Theorem H2 (Lemma H2.1 + Theorem T + the H2 step) in this setting;
   `CutDataT` (its hypothesis bundle) and `check_false_of_cutDataT`;
-* labelled translations of the disk hypotheses from TT's first-order field: `uOf` (the vertex
+* labeled translations of the disk hypotheses from the first-order field: `uOf` (the vertex
   form of a corner-value field through corner labels), `uOf_corner`, `edgeCompat_of_strain`
-  (`EdgeCompat` from TT's `FieldStrain` with vertex heights), `glue_of_hinge` (the hinge
-  equalities from TT's `FieldGlued` at a tree hinge), `cyclic_comp` (a closed star stays closed
+  (`EdgeCompat` from `FieldStrain` with vertex heights), `glue_of_hinge` (the hinge
+  equalities from `FieldGlued` at a tree hinge), `cyclic_comp` (a closed star stays closed
   after renumbering the faces, e.g. full-mesh face index → tree index).
 
 -/
@@ -155,7 +155,7 @@ theorem overlap_pt (F : Nat) (X : Nat → Triangle Rat) (sig : Nat → P3) (hsig
   obtain ⟨i, j, p, hi, hj, hij, hpi, hpj⟩ := h
   exact ⟨i, j, p, hi, hj, hij, interior_pt _ _ (hsig i) p hpi, interior_pt _ _ (hsig j) p hpj⟩
 
-/-- TT's admissible weights are permutation invariant. -/
+/-- The admissible weights are permutation invariant. -/
 theorem admW_place (Bw : Rat) (s : P3) (w : Rat × Rat × Rat) (hs : Perm3 s) (h : AdmW Bw w) :
     AdmW Bw (place s w) := by
   obtain ⟨a, b, c⟩ := w

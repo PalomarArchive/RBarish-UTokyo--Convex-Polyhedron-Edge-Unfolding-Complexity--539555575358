@@ -9,8 +9,8 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 S6 supplies the actual reference witness and strict analytic reserves. This
 consumer keeps that provenance when asking for pair certificates. The pair
-coverage and convex-fan nonoverlap statements remain explicit, unproved
-geometric obligations. No unrestricted inherited row specification is inferred.
+coverage and convex-fan nonoverlap statements are explicit geometric
+hypotheses of this module. No unrestricted inherited row specification is inferred.
 -/
 
 @[expose] public section

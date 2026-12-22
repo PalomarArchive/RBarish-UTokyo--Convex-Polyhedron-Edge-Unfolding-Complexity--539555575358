@@ -92,7 +92,7 @@ theorem source_head_y (T L : Nat) (weights : List Nat) (r : Target) (rs : List T
     have hy := congrArg (fun t : Target => t.item.y) he
     simpa only [literalSourceY_eq,sourceY_first] using hy.symm
 
-/-- The first wanted curvature differs from total requested mass by at most
+/-- The first wanted curvature differs from the total prescribed mass by at most
 the compression factor. Rounding is handled in the next module. -/
 theorem source_target_window (T L : Nat) (weights : List Nat) (hN : 0<weights.length)
     (hT : 0<T) (hs : weights.sum=3*T) (r : Target) (rs : List Target)

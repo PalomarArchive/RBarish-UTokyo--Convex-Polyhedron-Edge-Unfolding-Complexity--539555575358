@@ -8,7 +8,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 # Bad-block rejection from the accepted guard disconnections
 
 The partial exterior decoder yields the three-root source cut before the
-active-baseline test. This supplies the source hypothesis of AMB 4.8.
+active-baseline test. This supplies the source hypothesis of Lemma 4.8.
 -/
 @[expose] public section
 namespace ConvexUnfolding.SectionJ.Development.SourceCut

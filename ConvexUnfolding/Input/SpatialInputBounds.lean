@@ -81,7 +81,7 @@ theorem flatten3_height {N U : Nat} {n u : Q3} (hn : Point3Height N n) (hu : Poi
     have h := sub3_height hu hscaled
     exact point3_height_mono h (by omega)
 
-/-- Cyclic face relabelling leaves the input-coordinate height condition unchanged. -/
+/-- Cyclic face relabeling leaves the input-coordinate height condition unchanged. -/
 theorem rotateSpatial_height {B : Nat} {s : SpatialTriangle} (h : SpatialHeight B s) :
     SpatialHeight B (rotateSpatial s) := ⟨h.2.1,h.2.2,h.1⟩
 

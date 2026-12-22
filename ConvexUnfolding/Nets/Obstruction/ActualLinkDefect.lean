@@ -10,7 +10,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 # Intrinsic angle defect and strong contact for actual target link intervals
 
 All physical heights, projected polygon orientations and strict dihedral
-tests come from the original target validator and labelled cyclic link.
+tests come from the original target validator and labeled cyclic link.
 Unused sectors can be developed independently, so a retained interval need
 only provide its own actual developed faces.
 -/

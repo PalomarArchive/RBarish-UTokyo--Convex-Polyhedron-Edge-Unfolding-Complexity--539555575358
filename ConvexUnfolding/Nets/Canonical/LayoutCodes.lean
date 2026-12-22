@@ -9,7 +9,7 @@ Released under Apache-2.0.
 # A symbolic representation of the unchanged reflected layout
 
 Each appended point records its rim endpoints and original vertex. The point
-evaluation is exactly EXT's reflection formula. Faces are represented by their
+evaluation is exactly the reflection formula. Faces are represented by their
 index function, avoiding repeated construction of the whole face list during
 finite checks. The equivalence with `CanB.layoutV` is proved for every footprint.
 -/

@@ -34,7 +34,7 @@ theorem w_original_label_iff (x : W) (hn : 0<srcN x) (i j : Nat) :
   · rw [if_neg ha,if_neg hb]
     exact ⟨fun h => sourceShift_injective _ h,fun h => congrArg _ h⟩
 
-def wLabelledHinge (fc : Nat → Tri3) (s : Step) : Bool :=
+def wLabeledHinge (fc : Nat → Tri3) (s : Step) : Bool :=
   let L := fun g k => labOf (cid fc g k)
   (List.range 3).all fun i => (List.range 3).all fun j =>
     decide ((L (sG s) i=L (sG s) j ↔ i=j) ∧
@@ -44,11 +44,11 @@ def wLabelledHinge (fc : Nat → Tri3) (s : Step) : Bool :=
 set_option maxRecDepth 20000
 set_option maxHeartbeats 4000000
 
-theorem w_labels_A : stepsA.all (wLabelledHinge fcA)=true := by decide +kernel
-theorem w_labels_B : stepsB.all (wLabelledHinge fcB)=true := by decide +kernel
+theorem w_labels_A : stepsA.all (wLabeledHinge fcA)=true := by decide +kernel
+theorem w_labels_B : stepsB.all (wLabeledHinge fcB)=true := by decide +kernel
 
 theorem w_shared_hinge_labels (x : W) (hn : 0<srcN x) (fc : Nat → Tri3) (s : Step)
-    (hs : wLabelledHinge fc s=true) (h : sG s≠sF s) (i j : Nat) (hi : i<3) (hj : j<3) :
+    (hs : wLabeledHinge fc s=true) (h : sG s≠sF s) (i j : Nat) (hi : i<3) (hj : j<3) :
     wOriginalLabel x (cid fc (sG s) i)=wOriginalLabel x (cid fc (sF s) j) ↔
       (i=sKa s ∧ j=sFa s) ∨ (i=sKb s ∧ j=sFb s) := by
   have e := of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp hs i (List.mem_range.mpr hi)) j (List.mem_range.mpr hj))
@@ -56,7 +56,7 @@ theorem w_shared_hinge_labels (x : W) (hn : 0<srcN x) (fc : Nat → Tri3) (s : S
   exact e.2.resolve_left h
 
 theorem w_face_labels_injective (x : W) (hn : 0<srcN x) (fc : Nat → Tri3) (s : Step)
-    (hs : wLabelledHinge fc s=true) (i j : Nat) (hi : i<3) (hj : j<3) :
+    (hs : wLabeledHinge fc s=true) (i j : Nat) (hi : i<3) (hj : j<3) :
     wOriginalLabel x (cid fc (sG s) i)=wOriginalLabel x (cid fc (sG s) j) ↔ i=j := by
   rw [w_original_label_iff x hn]
   exact (of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp hs i (List.mem_range.mpr hi)) j (List.mem_range.mpr hj))).1

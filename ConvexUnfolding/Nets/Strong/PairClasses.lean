@@ -20,17 +20,17 @@ Proved:
   - `Hinge m M f g`: a retained edge joins them;
   - `VertexGlued m M f g`: not a hinge, and exactly one corner of `f` is union-find glued to `g`
     (the fan pairs of a wedge, and every other pair glued at one vertex);
-  - `Unglued m M f g`: not a hinge, and no corner glued (classes 2/3 of the prose);
+  - `Unglued m M f g`: not a hinge, and no corner glued (classes 2/3);
 * **`classify`**: under `MeshValid`, `RouteValid`, `EdgeTwoFaces`, `CornersDistinct`, every pair is a
   hinge, vertex-glued or unglued (the last two are disjoint and exclude `Hinge` by definition);
   `body_classify` for the body under `TheoremVSpec`;
 * **`strongForwardContact_body`**: for the body (`mesh x = meshOf (Con.bodyData H x)`),
-  SL3's `StrongForwardContactSpec` follows from EXT's `h1`, `hasm`, the contract's `hParse`, FIB's
+  `StrongForwardContactSpec` follows from `h1`, `hasm`, the contract's `hParse`, the
   weak `UbForwardSpec`, `TheoremVSpec`, and the two remaining class statements
   `VertexContactSpec` and `UngluedContactSpec` (closed contact of vertex-glued and unglued pairs
   that are not in one assembly, for every development of every forward mask). Class 1 is discharged
   by `class1_forward` with `asmMatch_body`; hinge pairs by `body_hinge_contact`;
-* **`strongForward_body`**: SL2's `Hyp.StrongForwardSpec` for the body from the same inputs.
+* **`strongForward_body`**: `Hyp.StrongForwardSpec` for the body from the same inputs.
 
 -/
 
@@ -152,7 +152,7 @@ theorem strongForwardContact_body (H : W → Nat) (hV : TheoremVSpec (Con.bodyDa
     · exact hVx x src hp e σ β he hσ hT hβ q hg hd hpd f g hf hg' hfg hs hh
     · exact hUn x src hp e σ β he hσ hT hβ q hg hd hpd f g hf hg' hfg hs hh
 
-/-- **SL2's `StrongForwardSpec` for the body** from the two remaining class statements. -/
+/-- **`StrongForwardSpec` for the body** from the two remaining class statements. -/
 theorem strongForward_body (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H))
     (x1 : W → W → Bool) (x1W asmW bodyW : W → W)
     (h1 : ∀ x e, (x1W (pairWords x e)).headD false=x1 x e)

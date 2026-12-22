@@ -7,7 +7,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 # Transferring separation across a shared edge
 
 If a segment from a point of a distant face to the third corner crosses
-the common edge, any separating line for the neighbouring face and the
+the common edge, any separating line for the neighboring face and the
 distant face also separates the triangle on this side of the edge.
 -/
 @[expose] public section
@@ -55,7 +55,7 @@ private theorem line_of_disjoint (s g : Triangle Rat) (hs : Counterclockwise s)
     exact ⟨v,u,reverse_separator s g _ _ h⟩
 
 /-- Positive crossing at each end forces the free target corner onto the
-strict neighbour side of every separating line. -/
+strict neighbor side of every separating line. -/
 private theorem crossing_support (a b c w u v : Point Rat)
     (A : 0≤orient u v a) (B : 0≤orient u v b) (W : orient u v w≤0)
     (hk : ∃ k, orient u v k≠0) (hs : 0<orient a b c) (hop : orient a b w<0)
@@ -90,7 +90,7 @@ private theorem crossing_support (a b c w u v : Point Rat)
   grind
 
 /-- Every closed contact of the tested face with the new triangle lies
-on its shared edge with the neighbouring face. -/
+on its shared edge with the neighboring face. -/
 theorem closed_hinge_barrier (a b c w : Point Rat) (t g : Triangle Rat)
     (ht : Counterclockwise t) (hg : Counterclockwise g) (hd : InteriorsDisjoint t g)
     (ha : Closed t a) (hb : Closed t b) (hw : Closed g w)

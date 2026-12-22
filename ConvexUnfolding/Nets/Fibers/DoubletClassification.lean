@@ -11,7 +11,7 @@ Released under Apache-2.0.
 
 For the padded instance (`N = 3r` sources, owner word the lifted word
 `CountingPadding.owners (CountingSimplePadding.liftBits ss)`, i.e. triples
-`(0,0,1)` or `(0,1,1)` of the design notes Lemma 3.3), this module
+`(0,0,1)` or `(0,1,1)` of Lemma 3.3), this module
 classifies every source cut pattern, for every `r`:
 
 * `pinned_bits`: the owner word forces the five labels of each padded triple

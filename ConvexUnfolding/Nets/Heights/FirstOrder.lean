@@ -7,14 +7,14 @@ public import ConvexUnfolding.Nets.Heights.CurveEval
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# First-order rows: the Lean statements of ALL_MASK_BIJECTION Lemmas 6.5–6.7, and their use
+# First-order rows: the Lean statements of Lemmas 6.5–6.7, and their use
 
 Module
 `ConvexUnfolding.Nets.Heights.FirstOrder`, namespace `ConvexUnfolding.SectionI.Ext`.
 
 ## Statements
 
-All are stated on the Lean row compiler of `ConvexUnfolding.Nets.Heights.RowCompiler` (built on X's
+All are stated on the Lean row compiler of `ConvexUnfolding.Nets.Heights.RowCompiler` (built on
 `ConvexUnfolding.Nets.Exterior.CrossAssembly`), for the preliminary reference `o = Con.preliminary x` and every
 decoded, eligible (no `.overlap` contact) exterior state `e`; `Eligible`, `IsRow` fix this.
 
@@ -206,7 +206,7 @@ theorem isRow_mem_stateRows (P : Nat → Q2) (Hh : Nat → Rat) (nu : Rat) (O : 
   simp only [Bool.false_eq_true,↓reduceIte,List.mem_flatMap,List.mem_map]
   exact ⟨c,hc,r,hrc,rfl⟩
 
-/-- **X1 row gap at `H̄`** (ALL_MASK_BIJECTION Lemma 6.8, Lean form, conditional on the four
+/-- **X1 row gap at `H̄`** (Lemma 6.8, Lean form, conditional on the four
 named hypotheses). -/
 theorem x1_row_gap (hS : ∀ x src, BinarySource.parse x=some src → StateRowBound x)
     (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x=some src)

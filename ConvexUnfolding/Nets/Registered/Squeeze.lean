@@ -18,8 +18,7 @@ Proved (all `PolyTime` statements are the unchanged `Complexity.PolyTime`, on ev
   via `bitLength_value : bitLength (value w) = (trim w).length`.
 * linear-arithmetic combinators on binary words (`cstW`, `addW`, `mulCW`, `maxW`, `divCW`) with
   exact value lemmas and `PolyTime`;
-* `squeezePowW` with `squeezePowW_spec : Reg.SqueezeWSpec squeezePowW` (the binding statement of
-  the design notes §3) and `squeezePowW_polyTime` (unconditional);
+* `squeezePowW` with `squeezePowW_spec : Reg.SqueezeWSpec squeezePowW` and `squeezePowW_polyTime` (unconditional);
 * `squeeze_bound : Reg.SqueezeBound 8000 200000` (explicit numerals) and
   `schedule_k_bound`: the scheduled `k` of `Con.schedule` is at most
   `8000*(N + bitLength T + H + A + A0 + Cv + Cp) + 200000`.
@@ -225,12 +224,10 @@ theorem squeezePowW_polyTime : PolyTime squeezePowW := by
 
 /-! ## Meaning -/
 
-/-- Definitional unfolding of the inherited `ceilDiv` (an `rfl` lemma, so no equation lemma of
-the inherited definition is regenerated here). -/
+/-- Definitional unfolding of the inherited `ceilDiv` (by `rfl`). -/
 theorem ceilDiv_eq (a b : Nat) : ceilDiv a b=(a+b-1)/b := rfl
 
-/-! `rfl` unfoldings of the inherited schedule definitions (no inherited equation lemma is
-regenerated in this module). -/
+/-! `rfl` unfoldings of the inherited schedule definitions. -/
 theorem determinantBits_eq (p : Inputs) : determinantBits p=100+4*bitLength (1799+2*p.N)+10*denominatorBits p := rfl
 theorem determinantRequirement_eq (p : Inputs) : determinantRequirement p=ceilDiv (p.A+determinantBits p+gammaExponent p+1+bitLength p.N+2*bitLength p.T) 2 := rfl
 theorem domainRequirement_eq (p : Inputs) : domainRequirement p=ceilDiv p.A0 2 := rfl
@@ -316,7 +313,7 @@ theorem squeezePowW_value (w : W) : value (squeezePowW w)=squeezePower (inp w) :
   simp only [squeezePowW,maxW_value,refReqW_value,rootReqW_value,virtReqW_value,guardReqW_value,
     domReqW_value,nbhdReqW_value,detReqW_value,suppReqW_value,squeezePower_eq]
 
-/-- **`SqueezeWSpec`** of the design notes §3, exactly. -/
+/-- **`SqueezeWSpec`** holds. -/
 theorem squeezePowW_spec : Reg.SqueezeWSpec squeezePowW := by
   intro nw tw hw aw a0w cvw cpw
   rw [squeezePowW_value]

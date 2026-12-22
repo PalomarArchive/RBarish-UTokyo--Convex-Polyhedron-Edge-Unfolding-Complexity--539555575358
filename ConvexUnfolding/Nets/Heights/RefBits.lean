@@ -7,12 +7,12 @@ public import ConvexUnfolding.Nets.Heights.SourceFacets
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# SB2: quadratic bit bounds for every reference coordinate (`Con.RefBitsBound`)
+# Quadratic bit bounds for every reference coordinate (`Con.RefBitsBound`)
 
 Module `ConvexUnfolding.Nets.Heights.RefBits`, namespace
 `ConvexUnfolding.SectionI.SizeBounds`.
 
-`Con.refPoint o v` is the jet value at `0` of the first facet corner labelled `v` (or `0`). Every facet
+`Con.refPoint o v` is the jet value at `0` of the first facet corner labeled `v` (or `0`). Every facet
 of `o.facets` is a source-fan facet or a rotated fixed history facet (`reference_decomposition`,
 `splice_mem`, `mem_referenceCells_facet`).
 * Source corners: the inherited `SourceCoordinateHeights.macro_source_value_heights` at `u = 0` gives
@@ -24,7 +24,7 @@ of `o.facets` is a source-fan facet or a rotated fixed history facet (`reference
 **Proved:** `ref_bits_bound : ∃ cC dC, Con.RefBitsBound cC dC` (no hypotheses; the constants contain
 the non-evaluated input-independent constant `K` of `poly_bound`), and
 `size_bounds_quad_of_fixed : Con.FixedPartBound D E → Con.SizeBoundsQuadStatement` for every `D E`
-(CON's obligation is the only remaining hypothesis of the quadratic `size_bounds`).
+(the fixed-part bound is the only hypothesis of the quadratic `size_bounds`).
 -/
 
 @[expose] public section
@@ -79,7 +79,7 @@ theorem source_arith (K n G : Nat) (hG : G≤1003436*(n*n)+14382) :
   rw [e1]
   omega
 
-/-- **SB2.** -/
+/-- **Quadratic bit bounds for every reference coordinate.** -/
 theorem ref_bits_bound : ∃ cC dC : Nat, Con.RefBitsBound cC dC := by
   obtain ⟨K,hK⟩ := fixed_corner_heights
   refine ⟨192661056+2*K,2761541+13*K+130009,?_⟩
@@ -143,7 +143,7 @@ theorem ref_bits_bound : ∃ cC dC : Nat, Con.RefBitsBound cC dC := by
     obtain ⟨p,hp,hc⟩ := List.exists_of_findSome?_eq_some hve
     exact hfacet p.2 (List.of_mem_zip hp).2 e (Con.cornerOf_corner p.1 p.2 v e hc)
 
-/-- **Quadratic `size_bounds` from CON's fixed-part obligation alone.** -/
+/-- **Quadratic `size_bounds` from the fixed-part bound alone.** -/
 theorem size_bounds_quad_of_fixed (D E : Nat) (hfix : Con.FixedPartBound D E) :
     Con.SizeBoundsQuadStatement := by
   obtain ⟨cC,dC,hbits⟩ := ref_bits_bound

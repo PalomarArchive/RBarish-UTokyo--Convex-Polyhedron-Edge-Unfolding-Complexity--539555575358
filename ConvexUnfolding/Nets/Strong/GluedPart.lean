@@ -6,32 +6,32 @@ public import ConvexUnfolding.Nets.Strong.LemmaP
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The union-find glued part is SP's Lemma 1.7 glued part (goal 4 of SL3)
+# The union-find glued part is the glued part of Lemma 1.7
 
 Module `ConvexUnfolding.Nets.Strong.GluedPart`,
 namespace `ConvexUnfolding.SectionI.Strong.GluedPart`.
 
-The design notes Lemma 1.7: for faces `f ≠ g` of a valid polytope and a cut tree, the glued
-part is the whole common edge if `{f, g}` is a hinge, and otherwise at most one vertex. SL's
+Lemma 1.7 of the design notes: for faces `f ≠ g` of a valid polytope and a cut tree, the glued
+part is the whole common edge if `{f, g}` is a hinge, and otherwise at most one vertex. The
 Lean glued part is the convex hull of the corners of `f` marked by the union-find glue mask
-`MeshGlue.meshGlueB` (equal to SL's record-level `glueMask` by `MeshGlue.glueMask_original`).
+`MeshGlue.meshGlueB` (equal to the record-level `glueMask` by `MeshGlue.glueMask_original`).
 This module proves the agreement in Lean, for every mesh satisfying three
 polytope-facet conditions (stated as hypotheses; all three hold for the facets of a convex
 polytope, none is proved here for the constructed body):
 
-* `EdgeTwoFaces m` and `CornersDistinct m` (SL2's, `LemmaP`);
-* `NoTwinFaces m` (new): two distinct faces never have all three corner points in common.
+* `EdgeTwoFaces m` and `CornersDistinct m` (`LemmaP`);
+* `NoTwinFaces m`: two distinct faces never have all three corner points in common.
 
 Proved:
 
 * `meshGlueB_iff`: `meshGlueB m mask f g c = true ↔ ∃ d < 3, MeshIdentified m mask (f,c) (g,d)`;
-* **`glue_hinge0` / `glue_hinge1`** (hinge pairs): for a retained labelled edge `ei` between
+* **`glue_hinge0` / `glue_hinge1`** (hinge pairs): for a retained labeled edge `ei` between
   `face0` and `face1`, the corners of `face0` marked against `face1` are exactly `left0` and
   `right0` (and symmetrically `left1`, `right1` for `face1` against `face0`); needs only
   `MeshValid` and `NoTwinFaces`;
-* **`glue_nonhinge`** (non-hinge pairs): if no retained labelled edge joins `f` and `g`, at
+* **`glue_nonhinge`** (non-hinge pairs): if no retained labeled edge joins `f` and `g`, at
   most one corner of `f` is marked against `g` (from Lemma P, `LemmaP.lemmaP_mesh`);
-* `glueMask_hinge` / `glueMask_nonhinge`: the same statements for SL's record-level
+* `glueMask_hinge` / `glueMask_nonhinge`: the same statements for the record-level
   `glueMask` (through `glueMask_original`).
 
 So on such meshes `InHull (q f) (meshGlueB m mask f g ·)` is the developed common edge for a
@@ -141,9 +141,9 @@ theorem glue_nonhinge (m : Mesh) (mask : List Bool) (r : List Visit) (hm : MeshV
   obtain ⟨ei, he, hb, hfaces⟩ := lemmaP_mesh m mask r hm hr h2f hcd f g hf hg hfg c c' ⟨d, hd⟩ ⟨d', hd'⟩ hcc i1 i2
   exact hno ei he hb hfaces
 
-/-! ### SL's record-level glue mask -/
+/-! ### The record-level glue mask -/
 
-/-- Hinge pairs for SL's `glueMask` on the traversal records (original corner `c`). -/
+/-- Hinge pairs for `glueMask` on the traversal records (original corner `c`). -/
 theorem glueMask_hinge0 (m : Mesh) (mask : List Bool) (r : List Visit) (hm : MeshValid m)
     (hr : RouteValid m mask r) (htw : NoTwinFaces m)
     (ei : Nat) (he : ei<m.edges.length) (hmask : mask.getD ei false=true) (c : Fin 3) :
@@ -154,7 +154,7 @@ theorem glueMask_hinge0 (m : Mesh) (mask : List Bool) (r : List Visit) (hm : Mes
   rw [glueMask_original m mask r hm hr _ _ c hf0 hf1]
   exact glue_hinge0 m mask hm htw ei he hmask c
 
-/-- Non-hinge pairs for SL's `glueMask`: at most one marked corner. -/
+/-- Non-hinge pairs for `glueMask`: at most one marked corner. -/
 theorem glueMask_nonhinge (m : Mesh) (mask : List Bool) (r : List Visit) (hm : MeshValid m)
     (hr : RouteValid m mask r) (h2f : EdgeTwoFaces m) (hcd : CornersDistinct m)
     (f g : Nat) (hf : f<m.faces.length) (hg : g<m.faces.length) (hfg : f≠g)

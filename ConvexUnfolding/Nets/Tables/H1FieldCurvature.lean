@@ -21,7 +21,7 @@ open ConvexUnfolding.SectionI.PropW
 
 def h1FaceAt (q : Nat) := templateFaces.getD q (0,0,0)
 
-def h1FanPairs (z : Nat) := (h1Neighbours z).map fun w => (h1FaceAt (h1LeftFace w z),h1FaceAt (h1LeftFace z w))
+def h1FanPairs (z : Nat) := (h1Neighbors z).map fun w => (h1FaceAt (h1LeftFace w z),h1FaceAt (h1LeftFace z w))
 
 set_option maxRecDepth 20000 in
 theorem h1_fan_pairs_checked : (List.range' 3 68).all (fun z =>
@@ -35,11 +35,11 @@ private theorem h1_face_corner_exists (f : Nat × Nat × Nat) (w : Nat) (hw : h1
   · exact ⟨1,h.symm⟩
   · exact ⟨2,h.symm⟩
 
-theorem h1_spoke_face (z : Nat) (hz : IsHelper z) (w : Nat) (hw : w∈h1Neighbours z)
+theorem h1_spoke_face (z : Nat) (hz : IsHelper z) (w : Nat) (hw : w∈h1Neighbors z)
     (q : Nat) (hq : q=h1LeftFace z w ∨ q=h1LeftFace w z) :
     q<templateFaces.length ∧ ∃ a b : Fin 3, a≠b ∧ HGT.corner (h1FaceAt q) a.val=z ∧ HGT.corner (h1FaceAt q) b.val=w := by
-  have hc := List.all_eq_true.mp h1NeighbourChecks z (List.mem_range'_1.mpr ⟨hz.1,hz.2⟩)
-  simp only [h1NeighbourCheck,Bool.and_eq_true,List.all_eq_true] at hc
+  have hc := List.all_eq_true.mp h1NeighborChecks z (List.mem_range'_1.mpr ⟨hz.1,hz.2⟩)
+  simp only [h1NeighborCheck,Bool.and_eq_true,List.all_eq_true] at hc
   have hi := (hc.2 w hw).2
   simp only [h1IncidenceCheck,Bool.and_eq_true,decide_eq_true_eq] at hi
   obtain ⟨⟨⟨⟨⟨⟨⟨hzw,hl⟩,hr⟩,hne⟩,hfz⟩,hfw⟩,hgz⟩,hgw⟩ := hi
@@ -67,7 +67,7 @@ theorem h1_field_curvature (p : Nat → Q2) (h : Nat → Rat) (u : Nat → Nat �
       let w := HGT.corner (h1FaceAt q) b.val
       2*dot (sub (p w) (p z)) (sub (u q w) (u q z))=(h w-h z)*(h w-h z))
     (z : Nat) (hz : IsHelper z) :
-    Hol.kap p u h1LeftFace z (h1Neighbours z) = starCurv p (h1Star z) h := by
+    Hol.kap p u h1LeftFace z (h1Neighbors z) = starCurv p (h1Star z) h := by
   let g := fun q => gradient p h (h1FaceAt q)
   let v := fun q (k : Fin 3) => u q (HGT.corner (h1FaceAt q) k.val)
   let rot := fun q => Fib.strainRotation (h1FaceTriangle p q) (v q) (g q)
@@ -76,14 +76,14 @@ theorem h1_field_curvature (p : Nat → Q2) (h : Nat → Rat) (u : Nat → Nat �
         h (HGT.corner (h1FaceAt q) b.val)-h (HGT.corner (h1FaceAt q) a.val) := by
     rw [h1_face_triangle_corner,h1_face_triangle_corner]
     exact HGT.gradient_dot_corners p h _ (hn q hq) a.val b.val a.isLt b.isLt
-  have dotW (w : Nat) (hw : w∈h1Neighbours z) (q : Nat) (hq : q=h1LeftFace z w ∨ q=h1LeftFace w z) :
+  have dotW (w : Nat) (hw : w∈h1Neighbors z) (q : Nat) (hq : q=h1LeftFace z w ∨ q=h1LeftFace w z) :
       dot (g q) (sub (p w) (p z))=h w-h z := by
     obtain ⟨hlt,a,b,_,ha,hb⟩ := h1_spoke_face z hz w hw q hq
     simpa only [h1_face_triangle_corner,ha,hb] using dotg q hlt a b
-  rw [Hol.kap_gradient p u h1LeftFace z (h1Neighbours z) (h1_guard_neighbours z hz).2.2.1 g rot]
+  rw [Hol.kap_gradient p u h1LeftFace z (h1Neighbors z) (h1_guard_neighbors z hz).2.2.1 g rot]
   · rw [ConvexUnfolding.SectionK.RootHelpers.lsum_half]
     let G := fun fg : (Nat × Nat × Nat) × (Nat × Nat × Nat) => det2 (gradient p h fg.1) (gradient p h fg.2)
-    have hmap : ((h1Neighbours z).map (fun w => det (g (h1LeftFace w z)) (g (h1LeftFace z w)))) =
+    have hmap : ((h1Neighbors z).map (fun w => det (g (h1LeftFace w z)) (g (h1LeftFace z w)))) =
       (h1FanPairs z).map G := by simp only [h1FanPairs,List.map_map,Function.comp_def,G,g,det,det2]
     have hrot := beq_iff_eq.mp (List.all_eq_true.mp h1_fan_pairs_checked z (List.mem_range'_1.mpr ⟨hz.1,hz.2⟩))
     rw [hmap,← qsum_rotate1 G (h1FanPairs z),hrot]

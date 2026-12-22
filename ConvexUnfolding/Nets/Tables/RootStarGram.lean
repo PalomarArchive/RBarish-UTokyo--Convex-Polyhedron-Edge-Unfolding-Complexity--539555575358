@@ -16,7 +16,7 @@ open ConvexUnfolding.CanonicalTreeUnfolding ConvexUnfolding.RationalTreeDevelopm
 open ConvexUnfolding.RationalDevelopmentCertificate
 open ConvexUnfolding.SectionI.Fib ConvexUnfolding.SectionI.PropW
 
-theorem labelled_star_gram (P : Nat → Point Rat) (H : Nat → Rat)
+theorem labeled_star_gram (P : Nat → Point Rat) (H : Nat → Rat)
     (u : Nat → Nat → Point Rat) (lf : Nat → Nat → Nat) (z : Nat) (l : List Nat)
     (hcyc : Hol.Cyclic lf z l) (Q : Nat) (label : Nat → Fin 3 → Nat)
     (T : Nat → Triangle Rat) (g : Nat → Point Rat)
@@ -48,5 +48,5 @@ theorem labelled_star_gram (P : Nat → Point Rat) (H : Nat → Rat)
       simpa only [ha,hb] using hg q hd a b
     exact (same _ (Or.inl rfl)).trans (same _ (Or.inr rfl)).symm
 
-#print axioms labelled_star_gram
+#print axioms labeled_star_gram
 end ConvexUnfolding.SectionK.RootHelpers

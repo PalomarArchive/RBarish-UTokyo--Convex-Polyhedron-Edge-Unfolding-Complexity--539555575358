@@ -12,7 +12,7 @@ Module `ConvexUnfolding.Nets.Validation.RefRows`.
 
 **What is proved** (every `H`, every valid word `x`, `o = Con.reference H x`):
 * `reference_cells`: the hypotheses of `ConvexUnfolding.Nets.Validation.RefCells` hold for the actual reference, with
-  `P = Con.refPoint o`, `out` = F's fixed output (CON's `reference_decomposition` /
+  `P = Con.refPoint o`, `out` = the fixed output (`reference_decomposition` /
   `actual_fixed_supports`), `hts` = the actual source heights, and `C` = the spliced cell list
   `splice (referenceCells cs) (macroCells …)`. The cells read their
   facets from the keyed point store (`Con.vertexE3_of_store`, `refPoint_value`); source cells get
@@ -21,9 +21,8 @@ Module `ConvexUnfolding.Nets.Validation.RefRows`.
   edge cross product at `u = 0` from the positive physical-area sign row of `checkBody`
   (`SemanticBounds` at `u = 0`).
 * `refPoint_inj`, `reference_rows`: the two hypotheses of `theoremV_of_signedSide`.
-* **`theoremV`**: `Interface.TheoremVSpec (Con.bodyData H)` with the exact the design notes type
-  `theorem theoremV (H : W → Nat) (hH : ∀ x, 1 ≤ H x) : Interface.TheoremVSpec (Con.bodyData H)`.
-  (`hH` is not needed: the statement holds for every `H`.)
+* **`theoremV`**: `Interface.TheoremVSpec (Con.bodyData H)` for every `H` with `1 ≤ H x`.
+  (The hypothesis `1 ≤ H x` is not needed: the statement holds for every `H`.)
 
 -/
 

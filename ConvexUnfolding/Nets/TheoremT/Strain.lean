@@ -29,7 +29,7 @@ Proved (over `ℚ`, exact identities):
 * `hinge_condition`: the hinge condition propagates from parents to children (heights glued along
   hinges), starting from `κ = (H₁−H₀)²/|h₀|²` at the root;
 * **`tfield_strain`**: `FieldStrain F Lay Hgt κ tfield` with that `κ`;
-* **`tfield_firstOrder`**: `dilate κ Lay tfield` is a first-order field of the tree in FHT's sense
+* **`tfield_firstOrder`**: `dilate κ Lay tfield` is a first-order field of the tree
   (`FirstOrderField`, glued, `M_f = g g ᵀ/2`), so by `FirstOrder.D1_of_scaled`
   `D1_FHT = D1(tfield) + κ·D0` for every first-order field of the tree.
 
@@ -159,7 +159,7 @@ theorem tfield_strain (hp : ∀ i, 0<i → parent i<i)
   rw [← hfe, ← hid]
   rfl
 
-/-- **The dilated explicit field is a first-order field of the tree (FHT §4.1).** -/
+/-- **The dilated explicit field is a first-order field of the tree.** -/
 theorem tfield_firstOrder (hp : ∀ i, 0<i → parent i<i)
     (htL : TreeGlued F parent left right Lay) (hzL : ∀ i, i<F → HasRatio (Lay i) (z i))
     (hw : ∀ i, 0<i → i<F → sq (wf parent left right z i)≠0)

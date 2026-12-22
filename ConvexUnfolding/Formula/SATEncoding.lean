@@ -15,7 +15,7 @@ make a clause target of four equivalent to at least one satisfied literal.
 The theorems prove complete CNF semantic equivalence for both the carry-free
 columns and their scalar row-weight compilation. `SATWeights` flattens the rows
 to ordinary indexed subset sum, and `SATWord` handles the full binary language.
-A concrete polynomial-time machine remains a separate obligation.
+No polynomial-time machine is constructed in this module.
 -/
 
 @[expose] public section

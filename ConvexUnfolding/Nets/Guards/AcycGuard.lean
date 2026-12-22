@@ -10,22 +10,22 @@ Released under Apache-2.0.
 
 # `hacyc`: the retained hinges inside a guard are acyclic, for every mask with a valid route
 
-The label contract between `MaskAdapter`'s mesh and the labelled exterior is taken in the
-existing named form **`CanB.RealisesLayout msh N (ExteriorCount.layout N)`** (CANB,
-`ConvexUnfolding.Nets.Canonical.CheckSpec`; the interface's `layoutOf x = ExteriorCount.layout (srcN x)`): up to a face
+The label contract between `MaskAdapter`'s mesh and the labeled exterior is taken in the
+existing named form **`CanB.RealizesLayout msh N (ExteriorCount.layout N)`**
+(`ConvexUnfolding.Nets.Canonical.CheckSpec`; the interface's `layoutOf x = ExteriorCount.layout (srcN x)`): up to a face
 renumbering `π`/`ρ`, the mesh edge at sorted label position `extPos N x` joins the layout faces
-`extEnds N x`. This is the same contract that FIB's `Kmask` presupposes (edge order = `fullLabels N`)
-and the one CANB's `check_spec_body` takes; it is **not** discharged here.
+`extEnds N x`. This is the same contract that `Kmask` presupposes (edge order = `fullLabels N`)
+and the one `check_spec_body` takes; it is **not** discharged here.
 
 Proved (axioms `propext`, `Classical.choice`, `Quot.sound` only):
 * `common_edge`: two distinct faces of `extFaces N` sharing two distinct vertices `u, v` share the
   exterior label `x` with `fullLabels N` value `(min u v, max u v)` at `extPos N x`, and
   `extEnds N x` joins their layout numbers `idxOf + 2N+1`;
-* **`ext_forest`**: under `RealisesLayout` and `RouteValid msh m r`, for every set `T` of faces of
+* **`ext_forest`**: under `RealizesLayout` and `RouteValid msh m r`, for every set `T` of faces of
   `extFaces N`, `Dual.Forest mem3 (KeptM N m) T` (deleting a retained hinge separates its two faces),
   by mapping label paths to mesh paths and `route_forest`;
 * **`guardAcyclic_of_route`**, `guardAcyclic_of_check`: `GuardAcyclic N m j` for every `j`;
-* **`h1GuardSpec_of_layout`**: H1D's `h1GuardSpec_of` with its `hacyc` input replaced by the layout
+* **`h1GuardSpec_of_layout`**: `h1GuardSpec_of` with its `hacyc` input replaced by the layout
   contract (`hU`, `hE`, `hH` stay named hypotheses).
 -/
 
@@ -171,7 +171,7 @@ theorem mesh_edge (hr : RouteValid msh m r) (π ρ : Nat → Nat)
     exact Or.inr ⟨b0.symm, b1.symm⟩
 
 /-- **Acyclicity of the retained hinges on any set of exterior faces.** -/
-theorem ext_forest (hR : CanB.RealisesLayout msh N (ExteriorCount.layout N)) (hr : RouteValid msh m r)
+theorem ext_forest (hR : CanB.RealizesLayout msh N (ExteriorCount.layout N)) (hr : RouteValid msh m r)
     (T : Nat × Nat × Nat → Prop) (hT : ∀ f, T f → f ∈ ExteriorMesh.extFaces N) :
     Forest mem3 (KeptM N m) T := by
   obtain ⟨_, hE, π, ρ, hπ, _, hxJ, _⟩ := hR
@@ -201,11 +201,11 @@ theorem ext_forest (hR : CanB.RealisesLayout msh N (ExteriorCount.layout N)) (hr
   · exact route_forest hr p hp hb (by rw [c, d]; exact rt_symm (fun _ _ => adjX_symm) hP)
 
 /-- **`hacyc` for one mesh.** -/
-theorem guardAcyclic_of_route (hR : CanB.RealisesLayout msh N (ExteriorCount.layout N))
+theorem guardAcyclic_of_route (hR : CanB.RealizesLayout msh N (ExteriorCount.layout N))
     (hr : RouteValid msh m r) (j : Nat) : GuardAcyclic N m j :=
   ext_forest hR hr _ (fun _ h => List.mem_of_mem_drop (List.mem_of_mem_take h))
 
-theorem guardAcyclic_of_check (hR : CanB.RealisesLayout msh N (ExteriorCount.layout N))
+theorem guardAcyclic_of_check (hR : CanB.RealizesLayout msh N (ExteriorCount.layout N))
     (hc : check msh m = true) (j : Nat) : GuardAcyclic N m j :=
   guardAcyclic_of_route hR (routeValid_of_check hc) j
 
@@ -214,7 +214,7 @@ end Transfer
 /-- **`H1GuardSpec` with `hacyc` discharged by the layout contract.** -/
 theorem h1GuardSpec_of_layout (meshOf : List Bool → Mesh) (srcN : List Bool → Nat)
     (Acc : List Bool → Prop)
-    (hR : ∀ x, Acc x → CanB.RealisesLayout (meshOf x) (srcN x) (ExteriorCount.layout (srcN x)))
+    (hR : ∀ x, Acc x → CanB.RealizesLayout (meshOf x) (srcN x) (ExteriorCount.layout (srcN x)))
     (hU : ∀ x, Acc x → ∀ m, check (meshOf x) m = true →
       ∃ X : Nat → ConvexUnfolding.TriangleSemantics.Triangle Rat,
         ConvexUnfolding.SectionI.TheoremT.MaskUnfolding (meshOf x) m X)

@@ -1,16 +1,16 @@
 module
 
-public import ConvexUnfolding.Nets.Heights.LocaliseChecks
+public import ConvexUnfolding.Nets.Heights.LocalizeChecks
 public import ConvexUnfolding.Nets.Heights.Retained
 
 /-!
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Curvature localisation of the relief responses (AMB Corollary 6.3(a) on the upper stars)
+# Curvature localization of the relief responses (Corollary 6.3(a) on the upper stars)
 
-Module `ConvexUnfolding.Nets.Heights.Localise`,
-namespace `ConvexUnfolding.SectionI.Ext`. **Stable names for FIB4a:** `ustar`, `starVerts`,
+Module `ConvexUnfolding.Nets.Heights.Localize`,
+namespace `ConvexUnfolding.SectionI.Ext`. **Main names:** `ustar`, `starVerts`,
 `curvSym_base_zero`, `curvSym_cross_zero`, `starCurv_ustar`, `reliefResponse_flat`,
 `starCurv_resp_local`, `reliefResponse_off`, `curvSym_resp_off`, `curvSym_region`.
 
@@ -34,17 +34,17 @@ Proved (no hypotheses beyond those displayed):
 * **The upper stars** `ustar z` (`z ∈ starVerts`, the 155 interior upper-footprint vertices whose
   star meets a birth region): `ustar_nondeg`; certification `ustar_upper` (every face is an upper
   footprint face containing `z`), `ustar_complete` (every upper face containing `z` is in the star),
-  `ustar_ccw` (consecutive faces are counterclockwise neighbours around `z`).
-* **AMB Lemma 6.2(2),(3) on the upper stars:** **`curvSym_base_zero`**
+  `ustar_ccw` (consecutive faces are counterclockwise neighbors around `z`).
+* **Lemma 6.2(2),(3) on the upper stars:** **`curvSym_base_zero`**
   (`curvSym P (ustar z) (heightsAt Hh 0) r_j = 0`, every base heights `Hh`) and
   **`curvSym_cross_zero`** (`curvSym P (ustar z) r_i r_j = 0`, `i ≠ j`); hence
   **`starCurv_ustar`** (Corollary 6.3(a), unconditional on these stars):
   `κ_z(heightsAt Hh R) = κ_z(heightsAt Hh 0) + Σ_{j<136} R_j² · κ_z(r_j)`.
-* **Localisation:** **`reliefResponse_flat`**: if `z` is neither `z_j` nor a parent of birth `j`
+* **Localization:** **`reliefResponse_flat`**: if `z` is neither `z_j` nor a parent of birth `j`
   (`bsk j`, equal to the labels of `activeBirths[j]` by `bsk_eq`), then `r_j` is flat on `ustar z`;
   so **`starCurv_resp_local`**: `κ_z(r_j) = 0`, i.e. `a_{z,j} = 0` unless `z ∈ {z_j} ∪ parents(j)`.
 
-Remark (stated, found this round): flatness alone does **not** give the cross terms. At a vertex
+Remark: flatness alone does **not** give the cross terms. At a vertex
 that is a parent of two births (or the vertex of one and a parent of another), both responses are
 non-flat; the cross term still vanishes, by the pair test (transversality at the region boundary).
 
@@ -530,7 +530,7 @@ theorem ustar_complete (z : Nat) (hz : z∈starVerts) (f : Nat × Nat × Nat) (h
   rw [(inM_fm f z).mpr hzf] at this
   simpa using this
 
-/-- Consecutive faces of `ustar z` are counterclockwise neighbours around `z`. -/
+/-- Consecutive faces of `ustar z` are counterclockwise neighbors around `z`. -/
 theorem ustar_ccw (z : Nat) (hz : z∈starVerts) (p : (Nat × Nat × Nat) × (Nat × Nat × Nat)) (hp : p∈cycPairs (ustar z)) :
     (nextOf z p.1).2=(nextOf z p.2).1 := by
   have h := ustar_cert z hz
@@ -538,7 +538,7 @@ theorem ustar_ccw (z : Nat) (hz : z∈starVerts) (p : (Nat × Nat × Nat) × (Na
   simp only [Bool.and_eq_true,List.all_eq_true] at h
   simpa using h.1.2 p hp
 
-/-! ## 6. Corollary 6.3(a) and the localisation on the upper stars -/
+/-! ## 6. Corollary 6.3(a) and the localization on the upper stars -/
 
 theorem range'_chunk (j : Nat) (hj : j<136) :
     (0≤j ∧ j<0+20) ∨ (20≤j ∧ j<20+20) ∨ (40≤j ∧ j<40+20) ∨ (60≤j ∧ j<60+20) ∨ (80≤j ∧ j<80+20) ∨
@@ -579,13 +579,13 @@ theorem curvSym_region_resp (P : Nat → Q2) (hP : ∀ v, v<285 → P v=fpPt v) 
   curvSym_region P (ustar z) H _ _ _ (reliefResponse_off j hj) hH (ustar_nondeg P hP z hz)
     (pairs_at j hj _ (ustar_mem z hz))
 
-/-- **No linear term (AMB Lemma 6.2(1)/(2) on the upper stars).** -/
+/-- **No linear term (Lemma 6.2(1)/(2) on the upper stars).** -/
 theorem curvSym_base_zero (P : Nat → Q2) (hP : ∀ v, v<285 → P v=fpPt v) (Hh : Nat → Rat) (z : Nat)
     (hz : z∈starVerts) (j : Nat) (hj : j<136) :
     curvSym P (ustar z) (heightsAt Hh reliefZero) (reliefResponse j)=0 :=
   curvSym_region_resp P hP _ z hz j hj (regionM_affine P hP Hh reliefZero j hj (fun _ _ => rfl))
 
-/-- **No cross term (AMB Lemma 6.2(3) on the upper stars).** -/
+/-- **No cross term (Lemma 6.2(3) on the upper stars).** -/
 theorem curvSym_cross_zero (P : Nat → Q2) (hP : ∀ v, v<285 → P v=fpPt v) (z : Nat) (hz : z∈starVerts)
     (i j : Nat) (hi : i<136) (hj : j<136) (hij : i≠j) :
     curvSym P (ustar z) (reliefResponse i) (reliefResponse j)=0 := by
@@ -596,7 +596,7 @@ theorem curvSym_cross_zero (P : Nat → Q2) (hP : ∀ v, v<285 → P v=fpPt v) (
     exact curvSym_region_resp P hP _ z hz i hi (regionM_affine P hP reliefZero (reliefUnit j 1) i hi
       (fun k hk => by unfold reliefUnit; simp only [show k≠j by omega,↓reduceIte]))
 
-/-- **AMB Corollary 6.3(a) on the upper stars, unconditional:**
+/-- **Corollary 6.3(a) on the upper stars, unconditional:**
 `κ_z(heightsAt Hh R) = κ_z(heightsAt Hh 0) + Σ_{j<136} R_j² κ_z(r_j)`. -/
 theorem starCurv_ustar (P : Nat → Q2) (hP : ∀ v, v<285 → P v=fpPt v) (Hh R : Nat → Rat) (z : Nat)
     (hz : z∈starVerts) :
@@ -605,7 +605,7 @@ theorem starCurv_ustar (P : Nat → Q2) (hP : ∀ v, v<285 → P v=fpPt v) (Hh R
   starCurv_heightsAt P _ Hh R (fun j hj => curvSym_base_zero P hP Hh z hz j hj)
     (fun i j hi hj hij => curvSym_cross_zero P hP z hz i j hi hj hij)
 
-/-- **Localisation:** off `{z_j} ∪ parents(j)`, the response `r_j` is flat on the upper star. -/
+/-- **Localization:** off `{z_j} ∪ parents(j)`, the response `r_j` is flat on the upper star. -/
 theorem reliefResponse_flat (P : Nat → Q2) (hP : ∀ v, v<285 → P v=fpPt v) (z : Nat) (hz : z∈starVerts)
     (j : Nat) (hj : j<136) (h0 : z≠(bsk j).1) (h1 : z≠(bsk j).2.1) (h2 : z≠(bsk j).2.2.1) (h3 : z≠(bsk j).2.2.2) :
     FlatOn P (ustar z) (reliefResponse j) := by

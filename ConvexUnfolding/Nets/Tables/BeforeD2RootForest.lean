@@ -75,7 +75,7 @@ theorem actual_cut_edge_acyclic (x : W) (src : BinarySource.Source)
   let N := srcN x
   let es := cutPairs (fullLabels N) mask
   have hr := H1Cert.Acyc.routeValid_of_check hck
-  have hlay := Labels.realises_layout x src hp
+  have hlay := Labels.realizes_layout x src hp
   have hE : (Labels.mesh x).edges.length = 2697 + 3*N := hlay.2.1
   have hF : (Labels.mesh x).faces.length = 2*N+1+1797 := hlay.1
   have hlen : (fullLabels N).length = mask.length := by rw [hr.1, hE, fullLabels_length]

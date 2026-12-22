@@ -13,38 +13,38 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.Strong.StrongExterior`,
 namespace `ConvexUnfolding.SectionI.Strong.Exterior`.
 
-**Definitions** (prose: the design notes Definition 3.1):
+**Definitions** (Definition 3.1):
 
 * `ngView m A R`: the closed-contact scan `StrongTreeChecker.checkStrong` of the canonical
   development of the open view mesh `viewMeshA m A R` of one assembly; the glue masks are
-  computed from the view's *own* records, i.e. relative to the assembly tree (prose
-  Lemma 1.12);
-* `ng m N e` (**NG**): `ngView` holds on every assembly of EXT's `asmData N e`;
+  computed from the view's *own* records, i.e. relative to the assembly tree
+  (Lemma 1.12);
+* `ng m N e` (**NG**): `ngView` holds on every assembly of `asmData N e`;
 * `x2Plus m N e` (**X2⁺**): `StrongTarget.check` holds on every assembly view;
-* `accPS x1 bodyW x e`: `x1 x e ∧ x2Plus` on the parsed body (strong analogue of EXT's `accP`);
-* `x2SWOf asmW`: registered X2⁺ (EXT's front end and view extraction, SL's `checkSW` via
+* `accPS x1 bodyW x e`: `x1 x e ∧ x2Plus` on the parsed body (strong analog of `accP`);
+* `x2SWOf asmW`: registered X2⁺ (the front end and view extraction, `checkSW` via
   `StrongView.viewSW`);
 * `extWSOf x1W asmW bodyW := Ext.extWOfP x1W (x2SWOf asmW) bodyW`: the registered strong
-  exterior decider, built with EXT's own combinator (so EXT's `extWOfP_decodes` applies).
+  exterior decider, built with the same combinator (so `extWOfP_decodes` applies).
 
 **Proved** (all compile with only `propext`, `Classical.choice`, `Quot.sound`):
 
 * `x2Plus_eq : x2Plus m N e = (Ext.x2 m N e && ng m N e)` (X2⁺ = X2 ∧ NG, literally);
 * `x2Plus_iff` (meaning, any ordered field `K`): `x2Plus m N e = true` iff `asmData N e = some l`
-  and every view passes the weak `MaskAdapter.check` and satisfies SL's
+  and every view passes the weak `MaskAdapter.check` and satisfies
   `StrongTarget.StrongDevelopment` (every development of the view's records with glued
   hinges, physical metrics and disjoint open triangles has closed faces meeting only in their
   glued parts);
 * `x2SWOf_polyTime : PolyTime asmW → PolyTime (x2SWOf asmW)`;
-* `x2SWOf_meaning`: under EXT's `asmW` hypothesis,
+* `x2SWOf_meaning`: under the `asmW` hypothesis,
   `(x2SWOf asmW (pairWords x (pairWords bits e))).headD false =
    (match parseMesh bits with | some m => x2Plus m (srcN x) e | none => false)`;
 * `extWSOf_polyTime`, `extWSOf_decodes : Interface.ExtDecodes (extWSOf x1W asmW bodyW)`,
-  `extWSOf_meaning` (parallel to EXT's `extWOf_asm_meaning`):
+  `extWSOf_meaning` (parallel to `extWOf_asm_meaning`):
   `extAccOf (extWSOf x1W asmW bodyW) x e = (decode (srcN x) e && accPS x1 bodyW x e)`;
 * `extAccOf_strong_eq`: for every `x`, `e`,
   `extAccOf (extWSOf x1W asmW bodyW) x e = (extAccOf (extWOfP x1W (x2WOf asmW) bodyW) x e && ngB bodyW x e)`:
-  the strong exterior acceptance is the weak one (EXT's registered `extW`) plus NG.
+  the strong exterior acceptance is the weak one (the registered `extW`) plus NG.
 
 No geometric statement about any concrete
 mesh is proved here.
@@ -81,7 +81,7 @@ def ngView (m : MaskAdapter.Mesh) (A : List Nat) (R : List (Nat × Nat)) : Bool 
     (DeterministicTreeChecker.candidate
       (MaskAdapter.records (viewMeshA m A R).1 (MaskAdapter.traversal (viewMeshA m A R).1 (viewMeshA m A R).2)))
 
-/-- **NG** (prose Definition 3.1): no closed contact beyond gluing within each fixed assembly. -/
+/-- **NG** (Definition 3.1): no closed contact beyond gluing within each fixed assembly. -/
 def ng (m : MaskAdapter.Mesh) (N : Nat) (e : W) : Bool :=
   match asmData N e with
   | none => false
@@ -134,7 +134,7 @@ theorem x2Plus_iff (m : MaskAdapter.Mesh) (N : Nat) (e : W) :
     · intro h d hd; exact (StrongTarget.check_iff_weak_strong (K:=K) _ _).mp (h d hd)
     · intro h d hd; exact (StrongTarget.check_iff_weak_strong (K:=K) _ _).mpr (h d hd)
 
-/-- NG on a weakly accepted view is SL's strong development property of that view. -/
+/-- NG on a weakly accepted view is the strong development property of that view. -/
 theorem ngView_iff (m : MaskAdapter.Mesh) (A : List Nat) (R : List (Nat × Nat))
     (hw : MaskAdapter.check (viewMeshA m A R).1 (viewMeshA m A R).2=true) :
     ngView m A R=true ↔ StrongTarget.StrongDevelopment (K:=K) (viewMeshA m A R).1 (viewMeshA m A R).2 := by
@@ -159,7 +159,7 @@ theorem asmTestS_polyTime : PolyTime asmTestS := by
         (polyTime_comp (g:=firstWord) firstWord_polyTime secondWord_polyTime)))
     (polyTime_comp (g:=viewSW) viewSW_polyTime (pairWith_polyTime _ _ f1 (pairWith_polyTime _ _ f2 secondWord_polyTime)))
 
-/-- **Registered X2⁺**, on `pairWords x (pairWords bits e)` (EXT's `x2WOf` with the strong view test). -/
+/-- **Registered X2⁺**, on `pairWords x (pairWords bits e)` (`x2WOf` with the strong view test). -/
 def x2SWOf (asmW : W → W) : W → W :=
   RegisteredBooleanWords.combine (fun a b => a && b)
     (fun w => MeshCheck.parseOkW (firstWord (secondWord w)))
@@ -254,7 +254,7 @@ theorem x2SWOf_meaning (asmW : W → W)
 
 /-! ### The strong exterior decider -/
 
-/-- Strong analogue of EXT's `accP`: X1 and X2⁺ on the parsed body. -/
+/-- Strong analog of `accP`: X1 and X2⁺ on the parsed body. -/
 def accPS (x1 : W → W → Bool) (bodyW : W → W) (x e : W) : Bool :=
   x1 x e && (match BinaryTarget.parseMesh (bodyW x) with | some m => x2Plus m (srcN x) e | none => false)
 
@@ -262,7 +262,7 @@ def accPS (x1 : W → W → Bool) (bodyW : W → W) (x e : W) : Bool :=
 def ngB (bodyW : W → W) (x e : W) : Bool :=
   match BinaryTarget.parseMesh (bodyW x) with | some m => ng m (srcN x) e | none => false
 
-/-- **The registered strong exterior decider** (`X1`, `X2⁺`, `decode`), built with EXT's combinator. -/
+/-- **The registered strong exterior decider** (`X1`, `X2⁺`, `decode`), built with the combinator. -/
 def extWSOf (x1W asmW bodyW : W → W) : W → W := extWOfP x1W (x2SWOf asmW) bodyW
 
 theorem extWSOf_polyTime (x1W asmW bodyW : W → W) (h1 : PolyTime x1W) (ha : PolyTime asmW)
@@ -273,7 +273,7 @@ theorem extWSOf_decodes (x1W asmW bodyW : W → W) :
     ConvexUnfolding.SectionI.Interface.ExtDecodes (extWSOf x1W asmW bodyW) :=
   extWOfP_decodes x1W (x2SWOf asmW) bodyW
 
-/-- **Meaning of `extWS`** (parallel to EXT's `extWOf_asm_meaning`). -/
+/-- **Meaning of `extWS`** (parallel to `extWOf_asm_meaning`). -/
 theorem extWSOf_meaning (x1 : W → W → Bool) (x1W asmW bodyW : W → W)
     (h1 : ∀ x e, (x1W (pairWords x e)).headD false=x1 x e)
     (hasm : ∀ x e, asmW (pairWords x e)=asmWordOf (asmData (srcN x) e)) :
@@ -286,7 +286,7 @@ theorem extWSOf_meaning (x1 : W → W → Bool) (x1W asmW bodyW : W → W)
   rw [extWSOf, extAccOf_extWOfP, decode_indep _ hN, h1, x2SWOf_meaning asmW hasm]
   simp [accPS, Bool.and_assoc]
 
-/-- **Strong acceptance = weak acceptance ∧ NG**, for EXT's registered weak decider. -/
+/-- **Strong acceptance = weak acceptance ∧ NG**, for the registered weak decider. -/
 theorem extAccOf_strong_eq (x1W asmW bodyW : W → W)
     (hasm : ∀ x e, asmW (pairWords x e)=asmWordOf (asmData (srcN x) e)) (x e : W) :
     ConvexUnfolding.SectionH.Reduction.Geometry.extAccOf (extWSOf x1W asmW bodyW) x e=

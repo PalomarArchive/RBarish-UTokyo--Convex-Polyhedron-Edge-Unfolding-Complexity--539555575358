@@ -25,8 +25,8 @@ and the geometric part, `MaskAdapter.check` on each view mesh (`x2_eq_asm`).
    (match BinaryTarget.parseMesh bits with | some m => x2 m (srcN x) e | none => false)`,
   i.e. exactly the hypothesis `h2` of `extWOfP_meaning`.
 
-Not done: a registered `asmW` (it needs `actIdx N`, the serializer order of the
-`2N+1798` labelled faces, and Python `tree_parts` on the 1800 fixed faces as a word program).
+The registered `asmW` is constructed in `ConvexUnfolding.Nets.Assembly.AsmProgram`
+(`asmW_spec`, `asmW_polyTime`).
 -/
 
 @[expose] public section

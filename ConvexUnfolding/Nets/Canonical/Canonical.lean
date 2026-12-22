@@ -13,7 +13,7 @@ Defined here:
 
 * `e0Mask`, the integer `canonical_mask` of Python `ExteriorBlueprint`, and `e0`, its 2697 bits in sorted exterior-label order
   (bit `i` = `e0Mask >>> i &&& 1`, Python `mask_of`). Input independence of the mask is Lemma 1 of
-  the design notes (prose + script), and is not needed in Lean: `e0` is one fixed word.
+  the design notes, and is not needed in Lean: `e0` is one fixed word.
 
 Proved here:
 

@@ -19,8 +19,8 @@ Module `ConvexUnfolding.Nets.PropW.Perturb`, namespace `ConvexUnfolding.SectionI
 * **`fieldAt_perturb`**: the field at heights `H'` is the field at `H` plus the run of the first-ratio
   differences (`fieldRun_add`), whence `row_perturb`: `|row(H') − row(H)| ≤ 2 (n(1+2Z)^n e Pu)(n1 E + n1 w)`.
 
-The weight of the active-guard profile in the heights is `(t3/2^768)·ε·d` with `0 ≤ d ≤ 7` (W3's
-`refPoint_fixed`, `vtab_dm_le`), `ε = reliefEpsilon N T ≤ 2^-100000`.
+The weight of the active-guard profile in the heights is `(t3/2^768)·ε·d` with `0 ≤ d ≤ 7`
+(`refPoint_fixed`, `vtab_dm_le`), `ε = reliefEpsilon N T ≤ 2^-100000`.
 -/
 
 @[expose] public section

@@ -8,9 +8,9 @@ public import ConvexUnfolding.Polyhedron.Source.SourceComparisonTransfer
 
 # Binding the certificate table to the Lean symbolic geometry, by labels
 
-The vertex table is indexed by the inherited vertex labels `0 … 900`. Instead of
-replaying the 887 births in the kernel (which exhausted memory in a measured
-attempt: the list edits are not shared), the binding is local:
+The vertex table is indexed by the inherited vertex labels `0 … 900`. Replaying
+the 887 births in the kernel would need too much memory, because the list edits
+are not shared, so the binding is local:
 
 * `macroOK`: the 24 macro facets of `macroForm` (relief-free data from the
   inherited checked jet trace) have corners related to the table records of

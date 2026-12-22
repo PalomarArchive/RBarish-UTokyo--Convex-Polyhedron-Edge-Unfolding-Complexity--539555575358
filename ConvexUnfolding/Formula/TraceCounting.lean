@@ -105,7 +105,7 @@ theorem countBounded_traceAccept (M : NMachine) (fuel : Nat)
       rw [countBounded_traceInstruction M fuel ih]
       simp [pathCount, he]
 
-/-- The earlier fixed-length, uniquely zero-padded representation has exactly
+/-- The fixed-length, uniquely zero-padded representation has exactly
 the same count as the actual polynomial-time finite-trace verifier. -/
 theorem finite_trace_count_eq_fixed_canonical (M : NMachine) (fuel : Nat)
     (q : Fin (M.states + 1)) (t : Tape) :

@@ -8,7 +8,7 @@ public import ConvexUnfolding.Nets.Heights.CoeffHeight
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# SB1, source part: annotation bounds for every facet of the actual source fan
+# Source part: annotation bounds for every facet of the actual source fan
 
 Module `ConvexUnfolding.Nets.Heights.SourceFacets`,
 namespace `ConvexUnfolding.SectionI.SizeBounds`.
@@ -25,10 +25,8 @@ the shape): with leaf height `B`, every certificate record of every shape has do
 (`SourceCoefficientHeights.source_gradient_coefficients`, leaf height `B = 4G+1`,
 `G = gradientExponent N T L bits`) give the quadratic bound.
 
-Compared with ANALYTIC_AND_AREA §4.2–4.3 (pivot `> 2^-240/(5T)`, `hd ≤ 244+LT`,
-`hA ≤ L+LT+LN+144`, `G = 0`): those sharp *linear* bounds are not used. Every reciprocal exponent
-is bounded instead by the binary height of the exact jet value at `0`, which is quadratic in
-`|x|+H` because the reference heights are (`G = Θ(N·L)`); this suffices for the quadratic
+Every reciprocal exponent is bounded by the binary height of the exact jet value at `0`, which is
+quadratic in `|x|+H` because the reference heights are (`G = Θ(N·L)`); this suffices for the quadratic
 `SourcePartBound`.
 
 **Proved:** `source_part_bound : Con.SourcePartBound 2500000000 36000000 1210000000 17300000`
@@ -271,7 +269,7 @@ theorem gradientExponent_le (N T L bits xl Hh : Nat) (hN : N≤12*xl) (hLT : bit
 theorem compressionBits_eq (H : Nat) : compressionBits H=545*H+3329 := by
   unfold compressionBits rowGapExponent reliefExponent; omega
 
-/-! ## SB1, source part -/
+/-! ## Source part -/
 
 /-- Common setup: the actual source fan is checked, its leaf height is `4G+1` with `G` quadratic,
 and every facet has one of the six shapes. -/
@@ -317,7 +315,7 @@ theorem source_setup (x : W) (src : BinarySource.Source) (H : W → Nat) (hx : B
 theorem lin_ev_le (l : Lin) (a b B : Nat) (ha : l.a≤a) (hb : l.b≤b) : l.ev B≤a*B+b := by
   unfold Lin.ev; have := Nat.mul_le_mul_right B ha; omega
 
-/-- **`SourcePartBound` (SB1, source part).** Every facet of the actual source fan of
+/-- **`SourcePartBound` (source part).** Every facet of the actual source fan of
 `reference H x` satisfies `FacetBound (2500000000·n² + 36000000) (1210000000·n² + 17300000)`,
 `n = |x| + H x`. -/
 theorem source_part_bound : Con.SourcePartBound 2500000000 36000000 1210000000 17300000 := by
@@ -331,7 +329,7 @@ theorem source_part_bound : Con.SourcePartBound 2500000000 36000000 1210000000 1
   · rw [Nat.pow_two]; omega
   · rw [Nat.pow_two]; omega
 
-/-- **Register-level bounds for the source part** (REG2's `NodesFit0` / `AnnFit`, source facets):
+/-- **Register-level bounds for the source part** (`NodesFit0` / `AnnFit`, source facets):
 every subcircuit `t` of every certificate circuit (9 corner coordinates, 3 normal components, the
 physical area) of every facet of the actual source fan has value at `u = 0` of binary height
 `≤ 17040000000·n² + 244300000`, and every successful annotation of `t` has jet value and slope of that

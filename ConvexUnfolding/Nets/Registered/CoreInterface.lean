@@ -7,25 +7,25 @@ public import ConvexUnfolding.Nets.Registered.Budgeted
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Interface between REG (circuit data, coreW) and REG2 (certificate, schedule, lookup, sort)
+# Interface between the circuit data and the certificate, schedule, lookup and sort programs
 
-Module `ConvexUnfolding.Nets.Registered.CoreInterface`. Companion document:
-the design notes (binding).
+Module `ConvexUnfolding.Nets.Registered.CoreInterface`.
 
 This module fixes, as Lean definitions:
 
-* the **word format of facet circuits as data** produced by REG's registered
+* the **word format of facet circuits as data** produced by the registered
   `BinarySourceAssembly.construct`: an SSA program over the inherited
   `SectionC.CircuitProgram.Instruction` (relation `InstrRep`, `ProgRep`) together with the
   register indices of the twelve coordinates of every facet (`PointRep`, `FacetRep`), related to
   the actual `List EFacet` by `CircuitsRep w nodes fs` (the nodes are those computed by the
   unchanged `CircuitProgram.run [] p`, so the facet expressions are *syntactically* the
   register expressions);
-* the **specifications REG2 must prove** (Props, data-free): `CertWSpec`, `CpCvWSpec`,
-  `SqueezeWSpec`, `SqueezeBound`, `VertexWSpec`, `SortLabelWSpec`, `SortWSpec`.
+* the **specifications of the certificate, schedule, lookup and sort programs** (Props, data-free):
+  `CertWSpec`, `CpCvWSpec`, `SqueezeWSpec`, `SqueezeBound`, `VertexWSpec`, `SortLabelWSpec`,
+  `SortWSpec`.
 
-Nothing is proved here except that the definitions typecheck; until REG2 delivers, REG's
-`coreW` takes the REG2 programs as arguments with these Props as hypotheses.
+Nothing is proved here except that the definitions typecheck; `coreW` takes these programs as
+arguments, with the Props as hypotheses.
 -/
 
 @[expose] public section
@@ -79,7 +79,7 @@ def CircuitsRep (w : W) (nodes : List Node) (fs : List SectionC.LiteralStellarBi
   ∃(p : List Instruction) (pw : W) (fws : List W), w=pairWords pw (encodeList fws) ∧ ProgRep pw p ∧
     SectionC.CircuitProgram.run [] p=some nodes ∧ ListRel (FacetRep nodes) fws fs
 
-/-! ## What REG2 provides (specifications only) -/
+/-! ## Specifications of the certificate, schedule, lookup and sort programs -/
 
 /-- Registered `checkBody`: on a circuit-body word, the error and domain powers of the
 certificate, binary, as `pairWords A A0`. -/
@@ -103,7 +103,7 @@ def SqueezeWSpec (squeezeW : W → W) : Prop :=
     SectionB.FiniteSchedule.squeezePower (SectionB.FiniteSchedule.withDefaults (value nw) (value tw)
       (value hw) (value aw) (value a0w) (value cvw) (some (value cpw)))
 
-/-- Linear size of the squeeze power in its unary-sized arguments (explicit numerals wanted). -/
+/-- Linear size of the squeeze power in its unary-sized arguments, with constants `c` and `d`. -/
 def SqueezeBound (c d : Nat) : Prop :=
   ∀N T H A A0 Cv Cp : Nat,
     SectionB.FiniteSchedule.squeezePower (SectionB.FiniteSchedule.withDefaults N T H A A0 Cv (some Cp))≤

@@ -7,7 +7,7 @@ public import ConvexUnfolding.Nets.Strong.BodyFacets
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
-# Ordered, positively developed triangles of an actual labelled vertex link
+# Ordered, positively developed triangles of an actual labeled vertex link
 -/
 
 @[expose] public section

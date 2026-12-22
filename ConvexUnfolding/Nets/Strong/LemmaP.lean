@@ -11,8 +11,8 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.Strong.LemmaP`,
 namespace `ConvexUnfolding.SectionI.Strong.LemmaP`.
 
-The prose proof uses uniqueness of tree paths;
-the Lean proof below uses SL's hinge climb `top`: the top face of a class is an ancestor, so if
+The written proof uses uniqueness of tree paths;
+the Lean proof below uses the hinge climb `top`: the top face of a class is an ancestor, so if
 `f` precedes `g` in the record order, the class of `g`'s corner must climb through
 `parent g`, which therefore contains both classes; "no third face contains both" forces
 `parent g = f`.
@@ -28,14 +28,14 @@ Proved:
   faces share two distinct spatial corner points (`EdgeTwoFaces`, true for the facets of a
   convex polytope) and the three corners of each face are distinct points (`CornersDistinct`),
   then two distinct faces with two distinct corners `a ≠ b` of `f` identified with corners of
-  `g` are joined by a retained labelled edge;
-* `glueCert_hinge` (STRONG_NOTION Lemma 1.8 in certificate form): a hinge pair whose third
+  `g` are joined by a retained labeled edge;
+* `glueCert_hinge` (Lemma 1.8 in certificate form): a hinge pair whose third
   corners lie strictly on opposite sides of the hinge line has a `GlueCert` whose only zero
   comparisons are the two hinge corners.
 
 Not formalized: Lemma F (fan lemma; it needs the face-angle sum `< 2π` at a strictly convex
-vertex, an angle statement not available in core Lean here). See the design notes §5 for why
-the certificate route of Theorem B⁺ does not need it.
+vertex, an angle statement not available in core Lean here). The certificate route of
+Theorem B⁺ does not need it.
 -/
 
 @[expose] public section
@@ -210,7 +210,7 @@ theorem lemmaP_mesh (m : Mesh) (mask : List Bool) (r : List Visit) (hm : MeshVal
       exact lemmaP_records (records m r) hv _ _ _ _ _ _ (by rw [hlen]; exact hfi) hlt (Fin.isLt _) (Fin.isLt _)
         tA.symm tB.symm (fun h hh h1 h2 c d hc hd ec ed => key h c d (by rwa [hlen] at hh) hc hd h2 h1
           (ec.trans tA.symm) (ed.trans tB.symm))
-  -- the hinge of the child is a retained labelled edge between the two faces
+  -- the hinge of the child is a retained labeled edge between the two faces
   have edge_of : ∀ u w, u<r.length → 0<u → (visitAt r u).parent=w → ∃ ei, ei<m.edges.length ∧
       mask.getD ei false=true ∧ (((edgeAt m ei).face0=(visitAt r w).source ∧ (edgeAt m ei).face1=(visitAt r u).source) ∨
         ((edgeAt m ei).face0=(visitAt r u).source ∧ (edgeAt m ei).face1=(visitAt r w).source)) := by
@@ -233,7 +233,7 @@ theorem lemmaP_mesh (m : Mesh) (mask : List Bool) (r : List Visit) (hm : MeshVal
 
 /-! ### Lemma 1.8 in certificate form -/
 
-/-- **Hinge pairs** (STRONG_NOTION Lemma 1.8): if two triangles share the hinge corners `s.a, s.b`
+/-- **Hinge pairs** (Lemma 1.8): if two triangles share the hinge corners `s.a, s.b`
 (as `t.a, t.b`, both marked by `g`) and their third corners lie strictly on opposite sides of
 the hinge line, the hinge line is a certificate whose only zeros are the identified hinge corners. -/
 theorem glueCert_hinge (s t : Triangle Rat) (g : Fin 3 → Bool) (hga : g 0=true) (hgb : g 1=true)

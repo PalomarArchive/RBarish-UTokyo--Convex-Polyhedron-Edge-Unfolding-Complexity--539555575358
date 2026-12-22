@@ -7,20 +7,20 @@ public import ConvexUnfolding.Nets.TheoremT.Row1
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Development data bundled against TT3's `corT_con_body5`
+# Development data for `corT_con_body5`
 
-TT3's `corT_con_body5` (module `ConvexUnfolding.Nets.TheoremT.Row1`, the design notes §6) proves Corollary T for
-CON's body with every numerical schedule condition discharged; its Corollary T (i) threshold is
+`corT_con_body5` (module `ConvexUnfolding.Nets.TheoremT.Row1`) proves Corollary T for
+the constructed body with every numerical schedule condition discharged; its Corollary T (i) threshold is
 `C5 = tSched H x · (XCO4 16 Bw Rr D o + Γ)`. This module adds, next to the forms 1 (`corT_con_body`)
-and 2 (`corT_con_body2`) of `ConvexUnfolding.Nets.Fibers.CutTree` (kept unchanged):
+and 2 (`corT_con_body2`) of `ConvexUnfolding.Nets.Fibers.CutTree`:
 * `C5`, `DevData5` (an unfolding of the checker records and `corT_con_body5`'s conclusion at
   `F = trF m mask`), `CutDataT5`, `RootDataT5`;
 * `devData_of_tt5`, `cutDataT_of_5`, `rootDataT_of_5` (into the generic `CutDataT`/`RootDataT`, hence
   into `h2b_of_cutDataT`/`h2a_of_rootDataT`).
 
 With this threshold the side-reserve conditions of `CutCore`/`RootCoreT`/`CB.CutDev` read
-`tSched H x · (XCO4 16 Bw Rr D o + Γ) < D0`. What TT still has to supply (named hypotheses of
-`corT_con_body5`): the tree ↔ facet identifications (`hfac hzL hzB hhv hHa`), `hpos`, the layout
+`tSched H x · (XCO4 16 Bw Rr D o + Γ) < D0`. The other inputs are the named hypotheses of
+`corT_con_body5`: the tree ↔ facet identifications (`hfac hzL hzB hhv hHa`), `hpos`, the layout
 facts (`htL htB hnd hc0 hc0pos hh0 hHg hU hD hRad`), the box bounds (`hu hv ha hb ≤ 16`,
 `hBw4 : Bw ≤ 4`, `hRr16 : Rr ≤ 16`, `hDL`), and the S6 unfolding `Unfolding (trIn m mask) Bod`.
 Nothing is assumed here; these are definitions and repackagings.
@@ -34,11 +34,11 @@ open ConvexUnfolding.SectionI.TheoremT ConvexUnfolding.SectionI.Fib.MC
 open ConvexUnfolding.SectionI.Interface
 open ConvexUnfolding.SectionB.FiniteSchedule ConvexUnfolding.SectionC ConvexUnfolding.SectionC.DyadicBounds
 
-/-- Threshold of Corollary T (i) in TT3's `corT_con_body5` (§6). -/
+/-- Threshold of Corollary T (i) in `corT_con_body5`. -/
 def C5 (H : W → Nat) (x : W) (o : SectionD.BinarySourceAssembly.Output) (Bw Rr : Rat) (D : Nat) : Rat :=
   tSched H x*(XCO4 16 Bw Rr D o+G H x o)
 
-/-- **What TT supplies, form 5.** -/
+/-- **Development data, form 5.** -/
 def DevData5 (H : W → Nat) (x : W) (o : SectionD.BinarySourceAssembly.Output) (Bw Rr : Rat) (D : Nat)
     (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat) :
     Prop := DevData m mask X Lay V Bw (C5 H x o Bw Rr D) (G H x o)

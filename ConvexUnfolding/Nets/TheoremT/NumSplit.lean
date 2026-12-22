@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.TheoremT.RAlg
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Corrected numerical instantiation of Theorem T: the G3 remainder enters linearly
+# Numerical instantiation of Theorem T in which the G3 remainder enters linearly
 
 Module `ConvexUnfolding.Nets.TheoremT.NumSplit`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
@@ -19,7 +19,7 @@ G3 remainder `σ = ρ·t` (`ρ = s2·t`) is kept as a separate small quantity:
 * `cornerE_split`: `cornerE t Z (Wi ρ t) Hh Zc Hη (ρ t) D ≤ t·(eTC·t + eRC·ρ)` for `0 ≤ t, ρ ≤ 1`;
 * `remT_split`: `remT t E … ≤ t·(t·K1C + ρ·K2C)` whenever `E ≤ t·(e_t t + e_r ρ)`;
 * `small_sched`: from `A + 100 ≤ 2k`, `296·C ≤ k` and `60 P ≤ 2^100`, with `t = 2^-2k`:
-  W3's smallness conditions `4·2^A t² + t² ≤ 1` and `12P(4·2^A t² + t²) ≤ 2^-(8C)`;
+  the smallness conditions `4·2^A t² + t² ≤ 1` and `12P(4·2^A t² + t²) ≤ 2^-(8C)`;
 * `gammaFHT_le_one`, `s2C_le`.
 
 So only `ρ·K2C` carries `2^A` (once), and the conditions become `K1C ≤ 2^M1` with an `A`-free row and
@@ -136,7 +136,7 @@ theorem remT_split (t ρ E et er Bw A0 A1 B0 B1 : Rat) (ht0 : 0 ≤ t) (ht1 : t 
     grind
   grind
 
-/-- W3's smallness conditions from the schedule rows (`t = 2^-2k`). -/
+/-- The smallness conditions from the schedule rows (`t = 2^-2k`). -/
 theorem small_sched (A k C : Nat) (P : Rat) (h1 : A+100 ≤ 2*k) (h2 : 296*C ≤ k) (hP0 : 0 ≤ P)
     (hP : 60*P ≤ power 100) (t : Rat) (ht : t=1/power (2*k)) :
     4*(power A*t*t)+t*t ≤ 1 ∧ 12*P*(4*(power A*t*t)+t*t) ≤ 1/power (8*C) := by

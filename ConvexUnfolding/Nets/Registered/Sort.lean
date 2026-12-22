@@ -48,7 +48,7 @@ open ConvexUnfolding.SectionI.Reg (ListRel RepresentsFace revListW revListW_spec
 
 /-! ## `sortLabel` -/
 
-/-- `rfl` unfoldings of CON's definitions (no equation lemma of CON is regenerated here). -/
+/-- `rfl` unfoldings of the constructor's definitions. -/
 theorem sortLabel_eq (q : SectionC.HistoryPlan.Labels) : Con.sortLabel q=
     ⟨min q.1 (min q.2.1 q.2.2),q.1+q.2.1+q.2.2-min q.1 (min q.2.1 q.2.2)-max q.1 (max q.2.1 q.2.2),
       max q.1 (max q.2.1 q.2.2)⟩ := rfl
@@ -94,7 +94,7 @@ theorem sortLabelW_polyTime : PolyTime sortLabelW := by
     subW_polyTime (subW_polyTime (addW_polyTime la_polyTime (addW_polyTime lb_polyTime lc_polyTime)) hlo) hhi
   exact pairWith_polyTime _ _ hlo (pairWith_polyTime _ _ hmid hhi)
 
-/-- **`SortLabelWSpec`** of the design notes §3, exactly. -/
+/-- **`SortLabelWSpec`** holds. -/
 theorem sortLabelW_spec : Reg.SortLabelWSpec sortLabelW := by
   intro aw bw cw
   refine ⟨_,_,_,rfl,?_⟩
@@ -434,7 +434,7 @@ def sortW : W → W := sortGenW faceLEW
 
 theorem sortW_polyTime : PolyTime sortW := sortGenW_polyTime faceLEW faceLEW_polyTime
 
-/-- **`SortWSpec`** of the design notes §3, exactly. -/
+/-- **`SortWSpec`** holds. -/
 theorem sortW_spec : Reg.SortWSpec sortW := by
   intro ws rs h
   exact sortGenW_rel faceLEW RepresentsFace Con.recordLE

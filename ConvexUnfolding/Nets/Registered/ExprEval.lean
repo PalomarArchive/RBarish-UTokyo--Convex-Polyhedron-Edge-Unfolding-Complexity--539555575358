@@ -29,8 +29,8 @@ Proved:
 
 Scope note: `evalW e` is a registered program for a *fixed* circuit `e`. The circuits in
 `(Con.reference H x).facets` depend on `x` (the source fan), so the core program needs either a
-fixed template with input-dependent constants (use `RegisteredMap.mapWith` of
-`ConvexUnfolding.Nets.Registered.RegisteredMap` with `evalW` on each element) or an input-driven SSA evaluator with an
+fixed template with input-dependent constants (use `mapWith` of
+`ConvexUnfolding.Nets.Registered.MapWith` with `evalW` on each element) or an input-driven SSA evaluator with an
 explicit size budget (`ConvexUnfolding.Nets.Registered.Budgeted`). Neither the templates nor the size analysis of the source circuits are done here.
 -/
 

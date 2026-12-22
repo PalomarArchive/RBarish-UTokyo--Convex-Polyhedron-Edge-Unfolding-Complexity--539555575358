@@ -11,26 +11,25 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.PropW.Separation`, namespace `ConvexUnfolding.SectionI.PropW`.
 
 This is the exact geometric core of the last two paragraphs of the proof of Lemma 12 of
-the design notes
-("all nine comparisons nonnegative along one developed edge line ⇒ interiors disjoint"), stated
+the design notes (all nine comparisons nonnegative along one developed edge line ⇒ interiors disjoint), stated
 for an arbitrary ordered field `K` in the inherited triangle semantics
 (`TriangleSemantics.Interior`, `InteriorsDisjoint`, `RationalTreeDevelopment.PairwiseDisjoint`).
 
 Proved:
 
-* `side E o p := det E (p - o)` (the comparison `det(E, y - x)` of the prose with `x = o`);
+* `side E o p := det E (p - o)` (the comparison `det(E, y - x)` with `x = o`);
   `side_combination` (affine in barycentric coordinates);
 * `det_zero_of_parallel`: two vectors both parallel to a nonzero `E` have zero determinant;
 * `interior_side_neg`: if a nondegenerate triangle has all three corners in the closed half-plane
   `side E o ≤ 0`, `E ≠ 0`, then every interior point is in the open half-plane `side E o < 0`;
 * **`separated_disjoint`**: weak separation by one line (`≤ 0` on the corners of `s`, `≥ 0` on the
   corners of `t`, `E ≠ 0`, both triangles nondegenerate) implies `InteriorsDisjoint s t`; boundary
-  contact (shared vertices, shared edges, the prose's "identified corners") is allowed;
+  contact (shared vertices, shared edges, identified corners) is allowed;
 * `pairwise_of_map`: `PairwiseDisjoint` of the image of a layout under any combination-preserving
   map (`AffineNormalization.PreservesCombinations`, injectivity NOT required) implies
   `PairwiseDisjoint` of the layout itself;
 * `simil`, `simil_preserves`: the maps `p ↦ d + w·(p - c)` (complex multiplication `w·u` =
-  `PlaneRigidity.hinge u w.1 w.2`) preserve combinations, so a layout may be renormalised by any
+  `PlaneRigidity.hinge u w.1 w.2`) preserve combinations, so a layout may be renormalized by any
   such similarity (in particular by the one that puts the root edge on its footprint) before the
   separation certificates are checked.
 

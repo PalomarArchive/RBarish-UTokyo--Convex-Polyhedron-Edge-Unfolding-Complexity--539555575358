@@ -10,10 +10,10 @@ Released under Apache-2.0.
 
 A Lean definition `decode N` of the Python
 `ExteriorBlueprint.decode`,
-tests D1-D7 of the design notes Section 1.5 in the Python order, on the
+tests D1-D7 of the design notes (Section 1.5) in the Python order, on the
 actual mesh of `ExteriorMesh`, and `extAccept N acc = decode N && acc`.
 
-Python `tree_parts` (union-find; `None` on a cycle) is realised by `treeParts`:
+Python `tree_parts` (union-find; `None` on a cycle) is realized by `treeParts`:
 min-label relaxation for 1797 sweeps, then the result is used only when the labels
 are stable on every selected pair and `#pairs + #components = #faces` (the forest
 condition); the number of components is the number of faces that are their own label.
@@ -30,8 +30,8 @@ Proved here:
 * small kernel checks: 36 compulsory edges containing the ports, the baseline rows,
   the guard and baseline disk sizes (Python's assertions), port faces upper.
 
-* that 1797 sweeps always stabilise the labelling (so that `decode` never rejects a
-  mask that Python accepts because of an unstable labelling); and the equivalence
+* that 1797 sweeps always stabilize the labeling (so that `decode` never rejects a
+  mask that Python accepts because of an unstable labeling); and the equivalence
   of the forest test with Python's union-find cycle detection. Neither is needed for
   `decode_sound`, but both are needed to identify `decode` with the Python function;
 * `accepts_exterior` (tests X1, X2: flat cross-assembly contacts, first-order rows at
@@ -49,7 +49,7 @@ open ConvexUnfolding.SectionH.CountingExterior.ExteriorMeshData
 open ConvexUnfolding.SectionG.ReachTools ConvexUnfolding.SectionG.LabelGluing
   ConvexUnfolding.SectionG.SourcePatchDual
 
-/-! ### Component labelling (the role of Python `tree_parts`) -/
+/-! ### Component labeling (the role of Python `tree_parts`) -/
 
 /-- Undirected adjacency of a list of face pairs. -/
 def Adj (es : List (Nat × Nat)) (u v : Nat) : Prop := (u,v)∈es ∨ (v,u)∈es
@@ -71,7 +71,7 @@ def sweeps (es : List (Nat × Nat)) : Nat → List Nat → List Nat
   | 0, lab => lab
   | k+1, lab => sweeps es k (sweep es lab)
 
-/-- Labels after `n` sweeps from the identity labelling of faces `0..n-1`. -/
+/-- Labels after `n` sweeps from the identity labeling of faces `0..n-1`. -/
 def labels (n : Nat) (es : List (Nat × Nat)) : List Nat := sweeps es n (List.range n)
 
 /-- Every label is reachable: the invariant of the relaxation. -/
@@ -147,7 +147,7 @@ theorem stable_adj {es : List (Nat × Nat)} {lab : List Nat} (h : stableB es lab
 theorem stable_reach {es : List (Nat × Nat)} {lab : List Nat} (h : stableB es lab=true) {u v : Nat}
     (hr : Reach (Adj es) u v) : labAt lab u=labAt lab v := reach_label _ (stable_adj h) hr
 
-/-- With a stable invariant labelling, equal labels mean connected. -/
+/-- With a stable invariant labeling, equal labels mean connected. -/
 theorem reach_of_label {es : List (Nat × Nat)} {lab : List Nat} (hi : LabInv es lab) {u v : Nat}
     (he : labAt lab u=labAt lab v) : Reach (Adj es) u v := by
   have h1 := hi u
@@ -172,7 +172,7 @@ theorem reach_inside {es : List (Nat × Nat)} {V : Nat → Bool}
     · exact (hV _ h).1
 
 /-- Result of `tree_parts` on the faces `q < n` with `V q`: the labels, and the
-number of components when the labelling is stable and the selected pairs form a
+number of components when the labeling is stable and the selected pairs form a
 forest (`#pairs + #components = #faces`), else `none`. -/
 def roots (n : Nat) (V : Nat → Bool) (lab : List Nat) : List Nat :=
   (List.range n).filter (fun q => V q && labAt lab q==q)
@@ -527,7 +527,7 @@ theorem decode_sound (hN : 1≤N) (e : List Bool) (h : decode N e=true) :
       (hinA _ (hpoA 0 (by decide))) (hinA _ (hpoA 1 (by decide))) (hinA _ (hpoA 2 (by decide)))
       (hdist 0 1 (by decide) (by decide) (by decide)) (hdist 0 2 (by decide) (by decide) (by decide))
       (hdist 1 2 (by decide) (by decide) (by decide)) _ (hinA q hq)
-  -- the component labelling
+  -- the component labeling
   let cl : Nat → Nat := fun q =>
     if labAt la q=labAt la (poFace N 0) then 0 else if labAt la q=labAt la (poFace N 1) then 1 else 2
   have hcl : ∀ q, q<1797 → cl q<3 ∧ labAt la q=labAt la (poFace N (cl q)) := by

@@ -73,14 +73,14 @@ sources:
     note: "Background for stating the lower bounds under an explicit hypothesis on fixed power savings."
 
 related_formalizations:
-  - id: "PALOMAR-2026-11-27-000021, version 4"
+  - id: "PALOMAR-2026-11-27-000021, version 5"
     relationship: "other"
     note: >-
       Robert D. Barish's Counterexamples to Dürer's conjecture and its flat
       variants constructs convex polyhedra without a net. This project uses
       the same 71-vertex cap and the same kind of first-order analysis of
       nearly flat polyhedra.
-  - id: "PALOMAR-2026-10-02-000013, version 1"
+  - id: "PALOMAR-2026-10-02-000013, version 2"
     relationship: "builds-on"
     note: >-
       Robert D. Barish's NP-completeness of SAT, 3-SAT and their variants
@@ -88,7 +88,7 @@ related_formalizations:
       the class NP, the reductions and the Cook–Levin theorem. The directory
       Complexity/ of this project holds the 73 files of its source,
       https://github.com/RBarish-UTokyo/NPCompleteness-Lean4, at commit
-      3e603e7, that the proofs here use: 71 are unchanged, and two have three
+      5b2a587, that the proofs here use: 71 are unchanged, and two have three
       added declarations that name existing equations.
 
 status:
@@ -137,9 +137,11 @@ automation:
         - "OpenAI GPT-6.2 Astra"
   notes: >-
     Robert D. Barish designed the reduction and the methodology of the proof
-    and directed the project. The gadgets of the reduction were found by an
-    AI-assisted search that used GPT-6 Astra and GPT-6.2 Astra (OpenAI)
-    together with Claude Opus 5.5 and Claude Fable 5.2 (Anthropic).
+    and directed the project. The author also repaired parts of the proof
+    himself, over repeated rounds of Lean verification. The gadgets of the
+    reduction were found by an AI-assisted search that used GPT-6 Astra and
+    GPT-6.2 Astra (OpenAI) together with Claude Opus 5.5 and Claude Fable 5.2
+    (Anthropic).
     Claude Opus 5.5, Claude Fable 5.2, GPT-6 Astra, and GPT-6.2 Astra
     assisted in the Lean 4 formalization. The documentation was prepared
     with the assistance of Claude Fable 5.2. Claude Opus 5.5 later

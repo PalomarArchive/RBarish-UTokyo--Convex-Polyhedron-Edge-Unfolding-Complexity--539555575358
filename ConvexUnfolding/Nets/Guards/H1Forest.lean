@@ -8,19 +8,19 @@ public import ConvexUnfolding.Nets.Guards.ForestSemantics
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# H1, combinatorial core: every rim forest of the template fires a frozen tag
+# H1, combinatorial core: every rim forest of the template fires a fixed tag
 
 Proved here (axioms: `propext`, `Classical.choice`, `Quot.sound`):
 * `genAll_unsat`: the formula produced by the generator `genAll` (52,274 structural + 820
-  geometric clauses over names) has no satisfying assignment. From `guard_cnf_unsat` (the frozen
-  DIMACS data is unsatisfiable) and `renamed_eq_gen` (that data, renamed by the frozen variable
+  geometric clauses over names) has no satisfying assignment. From `guard_cnf_unsat` (the fixed
+  DIMACS data is unsatisfiable) and `renamed_eq_gen` (that data, renamed by the fixed variable
   table, is `genAll` literal by literal); renaming preserves truth (`clauseSat_ren`).
-* `rimForest_tag`: **for every rim forest `par` of the 71-vertex template, some frozen tag
+* `rimForest_tag`: **for every rim forest `par` of the 71-vertex template, some fixed tag
   fires**: either an edge tag `(x, y, I, O)` with `par x = y`, every `z ∈ I∖{x}` a proper
   descendant of `x` and no `z ∈ O∖{x}` a proper descendant of `x`; or a hub tag `(s, I, O)` with
   `par 3 ∈ ARC ↔ s = 2`, `I∖{3} ⊆ Z_s` and `(O∖{3}) ∩ Z_s = ∅` (`Z_s` = descendants of `3`
   through a child in sector `s`). This is the conclusion of Lemma H1.1 together with the
-  combinatorial half of Lemma H1.2 of the design notes §6.1.
+  combinatorial half of Lemma H1.2.
 
 -/
 

@@ -65,7 +65,7 @@ theorem actual_source_contact_row (d : Rat) (hd : d≠0) (F : Nat) (parent : Nat
   exact h1
 
 /-- The source comparison is an error estimate for the actual D1 determinant,
-once the exact geometric row correspondence has been proved. -/
+given the exact geometric row correspondence. -/
 theorem D1_emitted_row_error (Lay : Nat → Triangle Rat) (U : Nat → Fin 3 → Point Rat)
     (P : Nat → Q2) (H : Nat → Rat) (N : Nat) (e : List Bool) (hP : FootprintAt P N)
     (s0 s nu E : Rat) (m0 m : Q2) (hE : 0≤E)

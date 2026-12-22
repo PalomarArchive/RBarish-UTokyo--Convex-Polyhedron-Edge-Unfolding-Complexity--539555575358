@@ -7,9 +7,8 @@ Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
 # Full Theorem T with signed, reordered facet ratios
-This additive module retains the signed body7 discharge, but exposes the full
-first-order expansion directly from theoremT_FHT. The stable CorTF module is
-unchanged. The explicit hinge bound accommodates rotated layouts.
+This module uses the hypotheses of `ConvexUnfolding.Nets.TheoremT.SignedDischarge`, but exposes the full
+first-order expansion directly from `theoremT_FHT`. The explicit hinge bound accommodates rotated layouts.
 -/
 
 @[expose] public section
@@ -33,7 +32,7 @@ theorem thmT_con_body7_gen (H : Interface.W → Nat) (x : Interface.W) (src : Bi
     (hc0 : cmul c0 (hingeVec Bod 0)=hingeVec Lay 0) (hc0pos : 0<sq c0) (hh0 : 0<n1 (hingeVec Lay 0))
     (hHg : ∀ i, 0<i → i<F → Hgt i 0=Hgt (parent i) (left i) ∧ Hgt i 1=Hgt (parent i) (right i))
     (hU : FirstOrderField F parent left right Lay Hgt U)
-    -- identification of the tree's faces with CON's facets (labels and orientation)
+    -- identification of the tree's faces with the constructed facets (labels and orientation)
     (hfac : ∀ i, i<F → fac i ∈ o.facets)
     (hzL : ∀ i, i<F → HasRatio (Lay i) (refZ7 fac ord flip i))
     (hzB : ∀ i, i<F → HasRatio (Bod i) (bodZ7 (tSched H x) fac ord flip i))
@@ -66,11 +65,11 @@ theorem thmT_con_body7_gen (H : Interface.W → Nat) (x : Interface.W) (src : Bi
       (PropW.faceV (permValue (ord i) ((fac i).value 0)))).abs :=
     fun i hi => (perm_facet_bits H x src hx o hr (fac i) (hfac i hi) (ord i)).1
   have hg3 : 0 ≤ PropW.g3Const P Smin (DminC o) := g3Const_nonneg P _ _ hP0 hS0 hD0
-  -- W3's smallness conditions from the schedule
+  -- The smallness conditions from the schedule
   have hsf := Val.schedule_facts H x o hr
   have hsm := small_sched o.certificate.error (Con.schedule H x).k (Con.Cp o) P hsf.1
     (Nat.le_trans (Nat.mul_le_mul_left 296 (Con.Cp_le_Cv o)) hsf.2) hP0 hP100 (tSched H x) (PropW.squeeze_sq _)
-  -- the G3 remainder (W3)
+  -- the G3 remainder
   have hσ : ∀ i, i<F → n1 (bodSigma7 (tSched H x) fac ord flip i) ≤
       s2C P Smin (DminC o) o.certificate.error*(tSched H x*tSched H x) := by
     intro i hi

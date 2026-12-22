@@ -17,7 +17,7 @@ Main theorems:
 
 * `coreA_ok`, `coreB_ok`: every core entry passes `coreOK`; with `IdentCheck.coreOK_sound` this gives, for
   each touching pair, an integer edge axis weakly separating the two faces, and for every zero corner of the
-  second face either a row mark (W4) or, in EVERY development `q` that glues the listed hinges
+  second face either a row mark or, in EVERY development `q` that glues the listed hinges
   (`HingeGlued`), coincidence with a corner of the first face (`identA`, `identB`);
 * `hingesA_retained`, `hingesB_retained`: every listed hinge is a retained local pair of `e0`.
 

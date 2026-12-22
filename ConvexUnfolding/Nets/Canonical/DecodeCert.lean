@@ -13,7 +13,7 @@ Released under Apache-2.0.
 # Certificates for the `treeParts` calls of `decode` (generic part)
 
 The `decode` computes `labels 1797 es` by 1797 relaxation sweeps, far beyond kernel
-reach on the canonical exterior. This module replaces each such call by a literal labelling `L`
+reach on the canonical exterior. This module replaces each such call by a literal labeling `L`
 (given in 64-blocks `Lc`, `L = Lc.flatten`), justified by a Boolean certificate check
 `certAll` that uses only two-level lookups (`ExteriorMesh.lk 64`):
 
@@ -24,8 +24,8 @@ reach on the canonical exterior. This module replaces each such call by a litera
 Proved here (no hypotheses beyond those displayed):
 
 * `flatten_getD`: block lookup equals lookup in the flattened list (`shapeOK` blocks);
-* `labels_eq_of`: a stable labelling with `L q ≤ q` that every face reaches is `labels n es`
-  (uses EXT's `labels_stable`, `labels_le`, `labels_lt` from `ConvexUnfolding.Nets.Exterior.LabelStable` and the `labels_inv`);
+* `labels_eq_of`: a stable labeling with `L q ≤ q` that every face reaches is `labels n es`
+  (uses `labels_stable`, `labels_le`, `labels_lt` from `ConvexUnfolding.Nets.Exterior.LabelStable` and `labels_inv`);
 * `tp_cert`: `certAll … = true → labels 1797 E = L ∧ treeParts 1797 V E = some k`;
 * `roots_fast`;
 * `sel_eq`: `selEdges 1 e0 V = selFast V` (the selection with `testBit` on `e0Mask` and block
@@ -80,7 +80,7 @@ theorem getD_mem' {α : Type} (l : List α) (i : Nat) (d : α) (h : i<l.length) 
 
 /-! ### Labels from a certificate -/
 
-/-- **Uniqueness of the stable labelling.** -/
+/-- **Uniqueness of the stable labeling.** -/
 theorem labels_eq_of (n : Nat) (es : List (Nat × Nat)) (hes : ∀ p, p∈es → p.1<n ∧ p.2<n)
     (L : List Nat) (hlen : L.length=n) (hst : stableB es L=true) (hle : ∀ q, q<n → labAt L q≤q)
     (hr : ∀ q, q<n → Reach (Adj es) q (labAt L q)) : labels n es=L := by

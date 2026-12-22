@@ -147,7 +147,7 @@ theorem actual_source_lastWrite_curvatures (env : List Node)
   rw [lastWriteCurvatureList_eq _ weights.length 285 weights.length (by omega) (by omega)]
   exact actual_source_curvatures env hrun T L weights relief last hkey hN hT hw hs
 
-/-- The positive curvature margin now applies to the values returned by
+/-- The positive curvature margin applies to the values returned by
 the complete labeled scan, including the terminal three-face source. -/
 theorem actual_scanned_curvature_margin (env : List Node)
     (hrun : run [] MacroCircuitData.program=some env) (T L : Nat) (weights : List Nat)

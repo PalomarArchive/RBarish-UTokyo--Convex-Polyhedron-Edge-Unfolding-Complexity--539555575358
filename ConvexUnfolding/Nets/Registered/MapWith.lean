@@ -15,7 +15,7 @@ Module `ConvexUnfolding.Nets.Registered.MapWith`.
 `RegisteredListFold.foldWord` needs an accumulator that grows *linearly* in each element,
 so it cannot apply a transducer whose output is polynomial in a shared context (for example
 exact evaluation of a fixed circuit at the parameter `u = 4^-k` for every facet). This module
-gives the missing registered map:
+gives the registered map for that case:
 
 `mapWith g (pairWords ctx (encodeList xs)) = encodeList (xs.map (fun x => g (pairWords ctx x)))`.
 

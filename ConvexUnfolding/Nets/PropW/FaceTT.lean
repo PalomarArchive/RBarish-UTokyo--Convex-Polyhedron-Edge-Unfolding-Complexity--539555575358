@@ -7,16 +7,16 @@ public import ConvexUnfolding.Nets.TheoremT.FaceRatio
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# G3 in the form of TT (`ConvexUnfolding.Nets.TheoremT.FaceRatio`: `zOf`, `etaOf`)
+# G3 in the form used by Theorem T (`ConvexUnfolding.Nets.TheoremT.FaceRatio`: `zOf`, `etaOf`)
 
 Module `ConvexUnfolding.Nets.PropW.FaceTT`, namespace `ConvexUnfolding.SectionI.PropW`.
 
-For a positively oriented footprint (`0 < Dmin ≤ det u v`) the footprint ratio `footRatio u v (det u v)` is TT's
-`zOf u v` and the first-order ratio `firstRatio u v a b (det u v)` is TT's `etaOf u v a b` (`footRatio_eq_zOf`,
+For a positively oriented footprint (`0 < Dmin ≤ det u v`) the footprint ratio `footRatio u v (det u v)` is
+`zOf u v` and the first-order ratio `firstRatio u v a b (det u v)` is `etaOf u v a b` (`footRatio_eq_zOf`,
 `firstRatio_eq_etaOf`). Hence:
 
 * **`face_ratio_expansion_tt`**: `n1 (z' − zOf u v − t·etaOf u v a b) ≤ g3Const P Smin Dmin · e`, where
-  `z' = finalRatio U V α β t δ = ((U·V + tαβ)/s', δ/s')`, `s' = |U|² + tα²` (W's `placeRatio` with the `+` sign);
+  `z' = finalRatio U V α β t δ = ((U·V + tαβ)/s', δ/s')`, `s' = |U|² + tα²` (`placeRatio` with the `+` sign);
 * **`final_face_expansion_tt`**: the same for every facet of the final body of `Con.reference H x`, with
   `e = 4·2^A t² + t²`.
 
@@ -41,7 +41,7 @@ theorem firstRatio_eq_etaOf (u v : Point Rat) (a b : Rat) :
     simp only [sq, dot]
     grind
 
-/-- **G3a in TT's form.** -/
+/-- **G3a in the form used by Theorem T.** -/
 theorem face_ratio_expansion_tt (u v U V : Point Rat) (a b α β t e δ P Smin Dmin : Rat)
     (hP : 1≤P) (hu : n1 u≤P) (hv : n1 v≤P) (ha : a.abs≤P) (hb : b.abs≤P) (hS0 : 0<Smin) (hS : Smin≤sq u)
     (hD0 : 0<Dmin) (hD : Dmin≤det u v) (ht0 : 0≤t) (ht1 : t≤1) (htt : t*t≤e) (he1 : e≤1)
@@ -53,7 +53,7 @@ theorem face_ratio_expansion_tt (u v U V : Point Rat) (a b α β t e δ P Smin D
   exact face_ratio_expansion u v U V a b α β t e δ (det u v) P Smin Dmin hP hu hv ha hb hS0 hS hD0 hD rfl
     ht0 ht1 htt he1 hU hV hα hβ hsmall hδ hsq
 
-/-- **G3c in TT's form**: every facet of the final body of `Con.reference H x` whose reference footprint is
+/-- **G3c in the form used by Theorem T**: every facet of the final body of `Con.reference H x` whose reference footprint is
 positively oriented (`Dmin ≤ det u v`). -/
 theorem final_face_expansion_tt (H : W → Nat) (x : W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o)

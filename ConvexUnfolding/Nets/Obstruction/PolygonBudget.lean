@@ -9,7 +9,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 A cyclic sequence of developed face triangles has one half turn per triangle.
 At each section vertex the two developed base angles strictly exceed the
-section polygon angle. Cancelling the polygon angle sum bounds the apex sum.
+section polygon angle. Canceling the polygon angle sum bounds the apex sum.
 -/
 
 @[expose] public section

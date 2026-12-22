@@ -30,7 +30,7 @@ Proved (for any `d` with `meshFromData d = some m`; no convexity argument is nee
   two);
 * **`body_noTwin`, `body_edgeTwo`**: the same for `meshOf (Con.bodyData H x)` under
   `TheoremVSpec (Con.bodyData H)`;
-* **`body_glue_hinge0`, `body_glue_nonhinge`**: SL3's `GluedPart` statements for the body with
+* **`body_glue_hinge0`, `body_glue_nonhinge`**: `GluedPart` statements for the body with
   only the route hypothesis left (so on the body the union-find glued part of a pair is the
   developed hinge edge, one corner, or empty: Lemma 1.7 for the body).
 

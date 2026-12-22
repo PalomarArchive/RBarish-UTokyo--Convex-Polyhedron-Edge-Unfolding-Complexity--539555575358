@@ -201,7 +201,7 @@ theorem flat_fan_certificate (y : Rat) (g : Gradient) (gs : List Gradient)
   exact ⟨cert,hc,checkBody_sound _ cert hc⟩
 
 /-- Actual fan construction, computed certificate and ordinary-parameter
-spatial area are now composed without a seed-geometry or checkBody premise. -/
+spatial area are composed without a seed-geometry or checkBody premise. -/
 theorem flat_fan_spatial_certificate (y : Rat) (g : Gradient) (gs : List Gradient)
     (ho : ReferenceOrder y g gs) (hf : g.1/2+g.2*y=0)
     (ht : (terminal g gs).1=0) :

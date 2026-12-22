@@ -17,18 +17,18 @@ satisfy `HullCertificate vs fs`, namely
 * `fs` is strictly lexicographic (`FacetOrder.Lex`),
 * every listed face has sorted in-range labels and *strict support*: every other vertex lies
   strictly on one side of its plane (`StrictTri`, stated with the exact triple product), and
-* every vertex `a` has a *link cycle*: at least three distinct neighbours `b_0 … b_{k-1}`
+* every vertex `a` has a *link cycle*: at least three distinct neighbors `b_0 … b_{k-1}`
   (not `a`) with every consecutive triangle `a b_m b_{m+1}` (cyclically, sorted) listed,
 
 then the unchanged literal hull scan returns exactly `fs`: `hullFacets vs = some fs`.
 Consequently (`meshFromData_of_certificate`) the unchanged `meshFromData` succeeds on every
 record whose points/labels carry a certificate and whose areas satisfy `InputAreas`.
 
-**Proof route (differs from the prose).** [FHT] Lemma V5 argues through connectivity of the
-facet graph of a polytope. Here completeness is algebraic and local: for a supporting triple
+**Proof route.** The proof does not use the connectivity of the facet graph of a polytope.
+Completeness is algebraic and local: for a supporting triple
 `g` with outward normal `n` through vertex `a`, (i) the *vertex lemma* (`vertex_core`): the
-cyclic sum of `det(v̂_m, v̂_{m+1}, w)` over the link cycle of `a`, normalised to `n·v̂ = -1`,
-is termwise positive yet telescopes to zero, so some link neighbour `b` lies on the plane;
+cyclic sum of `det(v̂_m, v̂_{m+1}, w)` over the link cycle of `a`, normalized to `n·v̂ = -1`,
+is termwise positive yet telescopes to zero, so some link neighbor `b` lies on the plane;
 (ii) the *edge lemma* (`edge_core`, a four-vector Cramer identity): one of the two cycle faces
 at the edge `ab` lies in the plane; (iii) strict support of that face forces `g` to be it.
 Consistent orientation along a cycle is derived (`cycle_orientation`), not assumed.
@@ -163,7 +163,7 @@ theorem nxt_lt (k m : Nat) (hk : 0<k) : nxt k m<k := by
 
 /-- **Vertex lemma (algebraic core).** A cyclic sequence of vectors `v 0, …, v (k-1)` with
 consistently oriented consecutive pairs (`0 < s·det(v m, v (m+1), w)`) cannot lie in an open
-half-space `n·v < 0` whose boundary contains `w`. Proof: normalise to `n·v̂ = -1`; the cyclic
+half-space `n·v < 0` whose boundary contains `w`. Proof: normalize to `n·v̂ = -1`; the cyclic
 sum of `det(v̂ m, v̂ (m+1), w)` is positive termwise but telescopes to zero. -/
 theorem vertex_core (k : Nat) (hk : 0<k) (v : Nat → Q3) (n w : Q3) (s : Rat)
     (hneg : ∀ m, m<k → dot3 n (v m)<0) (hw : dot3 n w = 0)
@@ -284,7 +284,7 @@ theorem sort3_eq (a b c i j k : Nat) (hij : i<j) (hjk : j<k)
   by_cases h1 : a≤b <;> by_cases h2 : b≤c <;> by_cases h3 : a≤c <;>
     simp only [h1,h2,h3,↓reduceIte,FacetLabel.mk.injEq] <;> omega
 
-/-- A link cycle of the vertex `a`: at least three distinct neighbours `b_0, …, b_{k-1}`, not
+/-- A link cycle of the vertex `a`: at least three distinct neighbors `b_0, …, b_{k-1}`, not
 `a`, such that every consecutive triangle `a b_m b_{m+1}` (cyclically) is a listed face. -/
 def LinkCycle (fs : List FacetLabel) (a : Nat) (cyc : List Nat) : Prop :=
   3≤cyc.length ∧ cyc.Nodup ∧ a∉cyc ∧

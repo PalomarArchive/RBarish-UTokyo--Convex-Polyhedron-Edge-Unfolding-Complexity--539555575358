@@ -16,17 +16,17 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.Strong.StrongHypotheses`,
 namespace `ConvexUnfolding.SectionI.Strong.Hyp`.
 
-Throughout, `extW := Ext.extWOfP x1W (Ext.x2WOf asmW) bodyW` is EXT's registered weak exterior
+Throughout, `extW := Ext.extWOfP x1W (Ext.x2WOf asmW) bodyW` is the registered weak exterior
 decider and `extWS := Exterior.extWSOf x1W asmW bodyW` the registered strong one
-(`extAccOf extWS = extAccOf extW && NG`, `Exterior.extAccOf_strong_eq`), both under EXT's
-hypothesis `hasm` on `asmW`.
+(`extAccOf extWS = extAccOf extW && NG`, `Exterior.extAccOf_strong_eq`), both under
+the hypothesis `hasm` on `asmW`.
 
-**hUa⁺** (the design notes Proposition 3.5(a)):
+**hUa⁺** (Proposition 3.5(a)):
 
-* `ua_of_parts_gen`: FIB's `ua_of_parts` generic in the mask check `chk` (any check that implies
+* `ua_of_parts_gen`: `ua_of_parts` generic in the mask check `chk` (any check that implies
   the weak one): the weak `EdgeCountSpec`, `CheckSpec`, `DecodedSpec`, `H2aSpec`, `H2bSpec`
   and U(a) on forward masks *for `chk`* give `UaSpecG chk`;
-* `NGForwardSpec` (**strong-only**, prose Lemma 3.2 "only if"): a decoded `e` whose forward mask
+* `NGForwardSpec` (**strong-only**, Lemma 3.2 "only if"): a decoded `e` whose forward mask
   `F(σ,β,e)` is *strongly* accepted passes NG;
 * **`uaS_of_parts`**: weak `EdgeCountSpec`, `CheckSpec`, `DecodedSpec`, `H2aSpec`, `H2bSpec`,
   weak `UaForwardSpec mesh extW`, and `NGForwardSpec` give
@@ -36,7 +36,7 @@ hypothesis `hasm` on `asmW`.
 
 * `StrongForwardSpec` (**strong-only**): the forward mask of an `extWS`-accepted exterior passes
   the closed-contact scan `checkStrong` of the full mesh;
-* `StrongForwardCertSpec` (the same, in certificate form = prose Lemma 3.2 "if" + Lemmas
+* `StrongForwardCertSpec` (the same, in certificate form = Lemma 3.2 "if" + Lemmas
   3.3–3.4 + fans): the forward mask has a rational development in the original numbering with
   the retained edges glued and, for every ordered pair of faces, a `StrictCert.GlueCert`
   (comparisons `≥ 0`, every zero comparison an identity with a union-find-identified corner;
@@ -45,34 +45,34 @@ hypothesis `hasm` on `asmW`.
 * **`ubS_of_forward`**: weak `CheckSpec`, weak `UbForwardSpec mesh extW`, and `StrongForwardSpec`
   give `UbSpec mesh extWS (geoPlus mesh geo)` (= `hUb⁺`).
 
-**Theorem B⁺** (§4):
+**Theorem B⁺**:
 
-* `WStrongGeom m N e part` (**the extra strong obligation**, replacing W's `WGeom`): a rational
+* `WStrongGeom m N e part` (**the extra strong obligation**, replacing `WGeom`): a rational
   development of the view mesh with the retained hinges glued, the physical metrics, an
-  injective normalisation, and for every ordered pair of view faces a `GlueCert` with the
-  union-find glue mask of the view. Compared with W's `geometric_of_separated` input (one weakly
+  injective normalization, and for every ordered pair of view faces a `GlueCert` with the
+  union-find glue mask of the view. Compared with the input of `geometric_of_separated` (one weakly
   separating line per pair) the only additional requirement is the third clause of
   `GlueCert`: **every corner of the second face lying on the separating line coincides with
   a corner of the first face identified with it through the assembly's retained hinges**.
-  For W's route (the design notes, `Robust`) this means: box/strict-axis/uniformly separated
+  For the route of `Robust` this means: box/strict-axis/uniformly separated
   pairs (strict margin) are unchanged; the non-identified touching pairs need their first-order
-  rows at *every non-identified* common corner (prose (B⁺2)–(B⁺3)); the identified pairs need
+  rows at *every non-identified* common corner ((B⁺2)–(B⁺3)); the identified pairs need
   zeros only at identified corners.
-* `wgeom_of_strong : WStrongGeom → WGeom` (the strong obligation implies W's);
+* `wgeom_of_strong : WStrongGeom → WGeom` (the strong obligation implies the weak one);
 * `x2Plus_of_obligations`: `WComb` and, for every part, `WValid ∧ WStrongGeom` give `x2Plus = true`;
-* `propWPlus_of_obligations`: the same at the canonical exterior `CanB.e0` for CON's body;
+* `propWPlus_of_obligations`: the same at the canonical exterior `CanB.e0` for the constructed body;
 * **`canonical_extWS`**: `CanonicalSpec extWS` (Theorem B⁺) from `hasm`, `h1`, `hParse`,
-  `decode 1 e0`, Proposition C (`x1 x e0`) and X2⁺ at `e0` — CANB's `canonical_of_x1x2`
+  `decode 1 e0`, Proposition C (`x1 x e0`) and X2⁺ at `e0` — `canonical_of_x1x2`
   with `x2 := x2Plus`; `theoremBPlus_of_obligations` with X2⁺ from the W⁺ obligations.
 
-**Assembly:** `strong_reduction_from_parts`: SL's `strong_reduction_from_contract` with
+**Assembly:** `strong_reduction_from_parts`: `strong_reduction_from_contract` with
 `extWS := extWSOf x1W asmW bodyW`, `PolyTime`, `ExtDecodes`, B⁺, `hUa⁺`, `hUb⁺` all supplied
-by the theorems above, leaving exactly: the weak contract items, EXT's parameters
-(`x1W`, `asmW` with their specs and `PolyTime`), FIB's five weak specs, CANB's `hDec`, `hX1`, and
+by the theorems above, leaving exactly: the weak contract items, the parameters
+(`x1W`, `asmW` with their specs and `PolyTime`), the five weak fiber specifications, `hDec`, `hX1`, and
 the strong-only `NGForwardSpec`, `StrongForwardSpec`, and X2⁺ at `e0`.
 
-Nothing here proves any of the remaining geometric statements. The global geometric NP/#P
-classification is **not** proved.
+None of these remaining inputs is proved in this module. The global NP/#P classification is
+proved in `ConvexUnfolding.Nets.Assembly.Classification`.
 -/
 
 @[expose] public section
@@ -106,7 +106,7 @@ def UaForwardSpecG (chk : MaskAdapter.Mesh → W → Bool) (mesh : W → MaskAda
     chk (mesh x) (glue (mesh x).edges.length (layoutOf x).posLabel e (srcWord (recover σ) β))=true →
     extAccOf extW x e=true
 
-/-- **FIB's `ua_of_parts`, generic in the check.** The inverse direction of Theorem C uses only
+/-- **`ua_of_parts`, generic in the check.** The inverse direction of Theorem C uses only
 the weak check, which every admissible `chk` implies. -/
 theorem ua_of_parts_gen (chk : MaskAdapter.Mesh → W → Bool)
     (hmono : ∀ m mask, chk m mask=true → MaskAdapter.check m mask=true)
@@ -166,7 +166,7 @@ theorem ua_of_parts_gen (chk : MaskAdapter.Mesh → W → Bool)
   rw [← hsrc, hm']
   exact hcs
 
-/-- **Strong-only statement for `hUa⁺`** (prose Lemma 3.2, "only if"; uses Lemma 1.12): a
+/-- **Strong-only statement for `hUa⁺`** (Lemma 3.2, "only if"; uses Lemma 1.12): a
 decoded exterior whose forward mask is strongly accepted passes NG on the parsed body. -/
 def NGForwardSpec (mesh : W → MaskAdapter.Mesh) (bodyW : W → W) : Prop :=
   ∀x src, BinarySource.parse x=some src → ∀e σ β : W,
@@ -200,7 +200,7 @@ theorem uaS_of_parts (mesh : W → MaskAdapter.Mesh) (x1W asmW bodyW : W → W) 
 
 /-! ## hUb⁺ -/
 
-/-- **Strong-only statement for `hUb⁺`** (prose Proposition 3.5(b), strong part): the forward
+/-- **Strong-only statement for `hUb⁺`** (Proposition 3.5(b), strong part): the forward
 mask of an `extWS`-accepted exterior passes the closed-contact scan of the full mesh. -/
 def StrongForwardSpec (mesh : W → MaskAdapter.Mesh) (extWS : W → W) : Prop :=
   ∀x src, BinarySource.parse x=some src → ∀e σ β : W, extAccOf extWS x e=true →
@@ -271,11 +271,11 @@ theorem ubS_of_forward (mesh : W → MaskAdapter.Mesh) (x1W asmW bodyW : W → W
 
 open ConvexUnfolding.SectionI.PropW (WComb WValid WGeom geometric_of_separated)
 
-/-- **The strong analytic obligation of an assembly view** (replaces W's `WGeom`). -/
+/-- **The strong analytic obligation of an assembly view** (replaces `WGeom`). -/
 def WStrongGeom (m : MaskAdapter.Mesh) (N : Nat) (e : W) (part : List Nat) : Prop :=
   PairCerts (Ext.viewMesh m N (Ext.retainedPairs N e) part).1 (Ext.viewMesh m N (Ext.retainedPairs N e) part).2
 
-/-- The strong obligation implies W's (one weakly separating line per pair). -/
+/-- The strong obligation implies the weak one (one weakly separating line per pair). -/
 theorem wgeom_of_strong (m : MaskAdapter.Mesh) (N : Nat) (e : W) (part : List Nat)
     (h : WStrongGeom m N e part) : WGeom m N e part := by
   obtain ⟨q, f, hg, hd, hf, _, hc⟩ := h
@@ -313,7 +313,7 @@ theorem x2Plus_of_obligations (m : MaskAdapter.Mesh) (N : Nat) (e : W) (parts : 
   rw [← Ext.viewMesh_eq]
   exact view_strong m N e part (hview part hpart).1 (hview part hpart).2
 
-/-- **Proposition W⁺, reduced**: X2⁺ at the canonical exterior for CON's body. -/
+/-- **Proposition W⁺, reduced**: X2⁺ at the canonical exterior for the constructed body. -/
 theorem propWPlus_of_obligations (H : W → Nat)
     (h : ∀ x src, BinarySource.parse x=some src → ∃ parts, WComb (srcN x) CanB.e0 parts ∧
       ∀ part, part ∈ parts → WValid (meshOf (Con.bodyData H x)) (srcN x) CanB.e0 part ∧
@@ -358,8 +358,8 @@ theorem theoremBPlus_of_obligations (H : W → Nat) (x1 : W → W → Bool) (x1W
 /-! ## The assembled strong reduction -/
 
 /-- **The strong reduction from the parts.** Everything about `extWS` (`PolyTime`,
-`ExtDecodes`, Theorem B⁺, `hUa⁺`, `hUb⁺`) is supplied by this component's theorems; what remains
-is listed in the hypotheses. -/
+`ExtDecodes`, Theorem B⁺, `hUa⁺`, `hUb⁺`) is supplied by the theorems above; the other
+inputs are the listed hypotheses. -/
 theorem strong_reduction_from_parts (H : W → Nat) (bodyW : W → W) (enc : BinaryTarget.Data → W)
     (x1 : W → W → Bool) (x1W asmW : W → W) (geo : W → W → Bool)
     (hbody : PolyTime bodyW) (h1P : PolyTime x1W) (haP : PolyTime asmW)

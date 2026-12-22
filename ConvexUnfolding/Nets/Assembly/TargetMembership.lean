@@ -10,10 +10,10 @@ public import Complexity.Reductions
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Target membership and classification from the two remaining programs
+# Target membership and classification from two registered programs
 
 Every theorem in this module is a conditional transfer. Its hypotheses are
-exactly the two still-unconstructed registered objects:
+exactly two registered objects:
 
 * a polynomial-time transducer on `pairWords bits witness` whose first output
   bit is the unchanged `BinaryTarget.acceptsPadded bits witness`;

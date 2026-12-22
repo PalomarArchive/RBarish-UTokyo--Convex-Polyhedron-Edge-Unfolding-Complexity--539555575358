@@ -1,11 +1,11 @@
 module
 
-public import ConvexUnfolding.Nets.Unfoldings.LabelledHinges
+public import ConvexUnfolding.Nets.Unfoldings.LabeledHinges
 
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
-# Retained labelled hinge geometry from route validity
+# Retained labeled hinge geometry from route validity
 The inherited retained-edge proof is reused with its actual combinatorial
 premises. Pairwise nonoverlap or checker acceptance is not required.
 -/

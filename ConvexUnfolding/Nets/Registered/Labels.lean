@@ -13,18 +13,17 @@ Module `ConvexUnfolding.Nets.Registered.Labels`.
 `fullLabels n = splice (fixedLabels n) (SourceRows.labels 2 285 n)`, i.e.
 
 * the first source label (`(0,1,2)` if `n = 0`, `(2,0,285)` otherwise),
-* the 561 retained upper reference faces `referenceArray[1..561]` relabelled by `sourceShift n`,
+* the 561 retained upper reference faces `referenceArray[1..561]` relabeled by `sourceShift n`,
 * the remaining source labels `(1,2,285) :: labels 285 286 (n-1)` (none if `n = 0`),
-* the 1236 lower reference faces `referenceArray[562..]` relabelled by `sourceShift n`.
+* the 1236 lower reference faces `referenceArray[562..]` relabeled by `sourceShift n`.
 
 `labelsW` produces the four parts and concatenates them (`encodeList_append`):
 the two fixed parts by `Reg.mapWith` of a registered `sourceShift` over constant encoded lists,
 the source part by a registered loop that appends two label records per round
 (`iterateWord_polyTime_of_counter`).
 
-**Input convention (interface change, see the design notes).** the design notes §5's
-`LabelsSpec` (binary `N`, every word) is unsatisfiable together with `PolyTime` (its output has
-more than `value nw` entries). This module takes `N` in **unary**: `N = |u|` for every input
+**Input convention.** `LabelsSpec` (binary `N`, every word) is unsatisfiable together with `PolyTime`
+(its output has more than `value nw` entries). This module takes `N` in **unary**: `N = |u|` for every input
 word `u`. An adapter `labelsBW` for a binary `N` is also given; it is correct whenever
 `value nw ≤ |nw|`.
 
@@ -75,7 +74,7 @@ def labOf (q : Labels) : Word := labW (natBits q.1) (natBits q.2.1) (natBits q.2
 theorem labOf_rep (q : Labels) : LabelRep (labOf q) q :=
   ⟨_,_,_,rfl,natBits_value _,natBits_value _,natBits_value _⟩
 
-/-! ## The relabelled fixed faces -/
+/-! ## The relabeled fixed faces -/
 
 /-- `sourceShift n` of one component: input `pairWords nw labelWord`. -/
 def shC (sel : Word → Word) : Word → Word :=
@@ -117,7 +116,7 @@ def refB : List Labels :=
 /-- The 1236 lower reference faces. -/
 def refD : List Labels := SectionC.ReferenceOrderData.referenceArray.toList.drop 562
 
-/-- Relabelled fixed faces of the list `ref`, from a unary `N`. -/
+/-- Relabeled fixed faces of the list `ref`, from a unary `N`. -/
 def fixedPart (ref : List Labels) : Word → Word :=
   fun u => mapWith shiftLab (pairWords (lenW u) (encodeList (ref.map labOf)))
 

@@ -7,20 +7,20 @@ public import ConvexUnfolding.Nets.TheoremT.FaceRatio
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Theorem T: Corollary T in the form used by FIB (`H2Witness.CorT`), from tree-level data
+# Theorem T: Corollary T in the form used at cut edges (`H2Witness.CorT`), from tree-level data
 
 Module `ConvexUnfolding.Nets.TheoremT.ConBody`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
-`CorTF F X Lay V Adm C Γ` is FIB's `H2W.CorT X Lay V Adm C Γ` with the faces restricted to `f, g < F` (Theorem T
-is a statement about the faces of the tree; FIB's `cut_witness` only uses two faces `L, Rt < F`).
+`CorTF F X Lay V Adm C Γ` is `H2W.CorT X Lay V Adm C Γ` with the faces restricted to `f, g < F` (Theorem T
+is a statement about the faces of the tree; `cut_witness` only uses two faces `L, Rt < F`).
 
 Proved:
 
 * `czf_abs`, `zetaF_bound`: `n1 (zetaF … θ j) ≤ Wi·Θ` from `n1 (cinv (wf j)) ≤ Wi`, `n1 (θ i) ≤ Θ`;
 * `n1_csum_mem`, `pieceV_bound`, **`tfield_bound`**: `n1 (tfield i k) ≤ (D+1)(Zc·Hh·D·Z + Hη·Hh)`;
-* `sigma_split`: `z' = z + t η + (z' − z − t η)` (the remainder `σ` of W3's G3 is `z' − z − t η`);
+* `sigma_split`: `z' = z + t η + (z' − z − t η)` (the remainder `σ` of estimate G3 is `z' − z − t η`);
 * **`corTF_of_expansion`**: Corollary T for a glued development `Bod` of a tree with flat layout `Lay`, for
-  every first-order field `U` of the tree (FHT §4.1), with the thresholds
+  every first-order field `U` of the tree, with the thresholds
   `C = t·(8·Bw²·R·Vb) + remT` and any `Γ` with `remT ≤ Γ·t`, under the hypotheses of `theoremT_FHT`.
 -/
 
@@ -32,7 +32,7 @@ open Lean.Grind Std ConvexUnfolding.TriangleSemantics ConvexUnfolding.PlaneRigid
   ConvexUnfolding.RationalTreeDevelopment ConvexUnfolding.CanonicalTreeUnfolding
   ConvexUnfolding.RationalDevelopmentCertificate ConvexUnfolding.SectionI.PropW
 
-/-- FIB's `CorT`, restricted to the faces of the tree. -/
+/-- `CorT`, restricted to the faces of the tree. -/
 def CorTF (F : Nat) (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat)
     (Adm : Rat × Rat × Rat → Prop) (C Γ : Rat) : Prop :=
   (∀ f g wa wb wc, f<F → g<F → Adm wa → Adm wb → Adm wc → C<Dval Lay f g wa wb wc → 0<Dval X f g wa wb wc) ∧
@@ -129,7 +129,7 @@ theorem sigma_split (z z' η : Point Rat) (t : Rat) :
     z'=add (add z (smul t η)) (sub (sub z' z) (smul t η)) := by
   unfold add sub smul; apply Prod.ext <;> simp only [] <;> grind
 
-/-- **Corollary T (FIB's form) for a glued development of a tree, from the per-face expansion.** -/
+/-- **Corollary T (`CorT` form) for a glued development of a tree, from the per-face expansion.** -/
 theorem corTF_of_expansion (F : Nat) (parent : Nat → Nat) (left right : Nat → Fin 3)
     (Lay Bod : Nat → Triangle Rat) (z z' η σ : Nat → Point Rat) (c0 : Point Rat)
     (hp : ∀ i, 0<i → parent i<i)

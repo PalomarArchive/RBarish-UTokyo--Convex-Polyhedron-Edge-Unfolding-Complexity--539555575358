@@ -21,7 +21,7 @@ Proved (over `ℚ`, no square roots, no analysis):
   `v' = (V, sβ)`, `t = s²`, against the footprint data `(u, v, a, b)`;
 * **`face_ratio_expansion : FaceAlgebraStatement`** (G3a): `n1 (z' − z − t z₁) ≤ g3Const P Smin Dmin · e`;
 * **`mul_form`** (G3b): `w' = w + t w₁ + r`, `w ≠ 0` ⇒ `w' = w (1 + t w₁/w + r/w)` with
-  `n1 (r/w) ≤ n1 r · n1 w / |w|²`; this is the shape `w' = w (1 + tζ + ρ)` of W's `hinge_taylor`.
+  `n1 (r/w) ≤ n1 r · n1 w / |w|²`; this is the shape `w' = w (1 + tζ + ρ)` of `hinge_taylor`.
 
 -/
 

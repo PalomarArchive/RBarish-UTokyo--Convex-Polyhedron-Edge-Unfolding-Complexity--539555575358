@@ -7,7 +7,7 @@ public import ConvexUnfolding.Nets.Body.LabelFn
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# CON's `refPoint` at the fixed labels is the label function of the fixed history
+# `refPoint` at the fixed labels is the label function of the fixed history
 
 Module `ConvexUnfolding.Nets.Body.RefPoint`, namespace `ConvexUnfolding.SectionI.Con.RefSem`.
 
@@ -18,7 +18,7 @@ For every valid word `x`, every compression `L`, every parameter `xi` and the ou
 * `store_nonsource`: at every non-source label the point store read by `construct` is the keyed
   fixed store (the source overlay writes only the labels `285 … 284+N`);
 * **`refPoint_corner`**: `Con.refPoint o (sourceShift N j)` is the reference corner with label `j`
-  of ANY facet of the inherited cyclic history output `out` (the one of CON's
+  of ANY facet of the inherited cyclic history output `out` (the one of
   `reference_decomposition`) whose label triple in `labels14` carries `j`;
 * **`refPoint_label`**: for every fixed label `j < 901`,
   `Con.refPoint o (sourceShift N j) = toQ3 (fixedPt (relief N T xi) j)` (`ConvexUnfolding.Nets.Body.LabelFn`);

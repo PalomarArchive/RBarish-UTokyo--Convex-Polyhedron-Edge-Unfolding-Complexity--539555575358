@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.Tables.CoverSource
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Literal subterm coverage backwards through the paired history
+# Literal subterm coverage backward through the paired history
 
 Parent points are copied into the children and each parent normal coordinate
 occurs literally in a child normal. Thus any subterm-closed property of the

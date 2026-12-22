@@ -18,7 +18,7 @@ namespace `ConvexUnfolding.SectionI.Ext`.
 
 Proved (no hypotheses beyond those displayed):
 * closure of `LinR`/`QuadR` under sums, scalar multiples and (for `LinR`) products;
-* `propagate_uni`: for heights affine in the reliefs, X's `propagate` has a relief-independent
+* `propagate_uni`: for heights affine in the reliefs, `propagate` has a relief-independent
   control flow (stack, set pattern) and every propagated field is quadratic in the reliefs;
 * **`rowValue_quad`**: for every point map, base heights, state and row, the X1 row value
   `rowValue P (heightsAt Hh R) …` is a polynomial of degree `≤ 2` in the reliefs;
@@ -29,7 +29,7 @@ Proved (no hypotheses beyond those displayed):
   preliminary reference; `x1_row_gap_nc` is Lemma 6.8 with `DiagonalForm` replaced by
   `NoCrossTerms`.
 
-It is the geometric content of AMB Lemma 6.4 (packet
+It is the geometric content of Lemma 6.4 (packet
 formula: a row sees the base heights and the reliefs only through the vertex curvatures, which
 have no cross terms by the hat-function supports, `ConvexUnfolding.Nets.Heights.Curvature`).
 -/

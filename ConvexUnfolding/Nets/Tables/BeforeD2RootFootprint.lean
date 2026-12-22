@@ -6,12 +6,12 @@ public import ConvexUnfolding.Nets.Fibers.HUniq
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
-# Cut neighbours and root descendants before the active-baseline test
+# Cut neighbors and root descendants before the active-baseline test
 
 The baseline disk has three faces. D4 retains two interior edges, leaving
 at most one cut spoke at its center. The proof uses the inherited incidence
 counts for the three literal baseline rows. D1 then supplies the required
-root edges in the revised footprint lemma. The source-cut, owner, parent
+root edges in the footprint lemma. The source-cut, owner, parent
 and stop-set premises are explicit, including the stopping vertex 9.
 -/
 

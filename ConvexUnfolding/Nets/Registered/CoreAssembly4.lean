@@ -7,24 +7,22 @@ public import ConvexUnfolding.Nets.Heights.HeightUnary
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Core assembly with REG2's bounded certificate, `Cp/Cv` and vertex specifications
+# Core assembly with bounded certificate, `Cp/Cv` and vertex specifications
 
-Module `ConvexUnfolding.Nets.Registered.CoreAssembly4`. Earlier assemblies are kept.
+Module `ConvexUnfolding.Nets.Registered.CoreAssembly4`.
 
-REG2 showed (the design notes §1–§2) that `VertexWSpec`, `CpCvWSpec` and
-`CertWSpec` cannot hold for any `PolyTime` program as stated. This module adopts REG2's variants
-verbatim:
+The specifications `VertexWSpec`, `CpCvWSpec` and `CertWSpec` cannot hold for any `PolyTime`
+program as stated. This module uses these variants:
 * `VertexWSpec'`: extra hypothesis `value nw ≤ |nw| + 901`. The core feeds `nw ++ 0^(12|x|)`,
   which has the same value (`value_append_false`) and is long enough by `srcN_le`.
 * `CpCvWSpec'` (budget word first, `NodesFit0 B nodes`: every register value at `u = 0` fits).
 * `CertWSpec'` (budget word first, `JetsFit B nodes`: every register jet fits).
 
-These are the binding Lean definitions; REG2 proves them. The size-fit conditions are the new
-register-level obligation `EvalFitC`, discharged together with `EvalFitG` from per-register bounds
-.
+The size-fit conditions are the register-level obligation `EvalFitC`, discharged together with
+`EvalFitG` from per-register bounds.
 
 Proved: `value_append_false`, `coreW4_polyTime`, **`coreW4_spec`**, `bodyW4`, `bodyW4_polyTime`,
-`bodyW4_meaning`, `reg_contract4` (HGT's unary height).
+`bodyW4_meaning`, `reg_contract4` (unary coefficient height).
 -/
 
 @[expose] public section
@@ -41,7 +39,7 @@ open ConvexUnfolding.SectionF.SupportingPlaneProgram (Represents RepresentsPoint
 open ConvexUnfolding.SectionC.ExprSafety (E3)
 open ConvexUnfolding.SectionC.CircuitProgram (Node)
 
-/-! ## REG2's bounded specifications -/
+/-! ## The bounded specifications -/
 
 def VertexWSpec' (vertW : W → W) : Prop :=
   ∀(o : SectionD.BinarySourceAssembly.Output) (nw w : W) nodes, value nw=Con.nOf o →
@@ -68,14 +66,14 @@ def CertWSpec' (certW : W → W) : Prop :=
     JetsFit B nodes → SectionC.LiteralBodyCertificate.checkBody fs=some cert →
       ∃aw a0w, certW (pairWords B w)=pairWords aw a0w ∧ value aw=cert.error ∧ value a0w=cert.domain
 
-/-- REG's register-level obligation for REG2's programs. -/
+/-- The register-level size-fit condition. -/
 def EvalFitC (constructW budE : W → W) (H : W → Nat) : Prop :=
   ∀x src, BinarySource.parse x=some src → ∀o, Con.reference H x=some o → ∀nodes : List Node,
     CircuitsRep (constructW (pairWords x (List.replicate (H x) true))) nodes o.facets →
     NodesFit0 (budE (pairWords x (List.replicate (H x) true))) nodes ∧
       JetsFit (budE (pairWords x (List.replicate (H x) true))) nodes
 
-/-- All piece specifications, with REG2's bounded variants. -/
+/-- All piece specifications, with the bounded variants. -/
 def CorePieces.AllSpecs4 (P : CorePieces) (H : W → Nat) : Prop :=
   NTSpec P.ntW ∧ ConstructSpec P.constructW H ∧ LabelsSpecU P.labelsW ∧ PointsValSpec' P.pointsValW ∧
     RecordsValSpec' P.recordsValW ∧ CertWSpec' P.certW ∧ CpCvWSpec' P.cpcvW ∧ SqueezeWSpec P.sqW ∧
@@ -118,7 +116,7 @@ def faces4 (a : W) : W :=
 
 end CorePieces
 
-/-- **The registered core program** (REG2's bounded interfaces). -/
+/-- **The registered core program** (the bounded interfaces). -/
 def coreW4 (P : CorePieces) (budK budE : W → W) (a : W) : W :=
   pairWords (P.verts4 budK budE a) (P.faces4 budK budE a)
 
@@ -161,14 +159,14 @@ theorem coreW4_polyTime (P : CorePieces) (budK budE : W → W) (h : P.AllPolyTim
       (pw _ _ hs (polyTime_comp (g:=P.labelsW) hlab hun)))))
   exact pw _ _ hv hf
 
-/-- **`CoreSpec` of the core program with REG2's bounded specifications.** -/
+/-- **`CoreSpec` of the core program with the bounded specifications.** -/
 theorem coreW4_spec (P : CorePieces) (budK budE : W → W) (H : W → Nat) (hs : P.AllSpecs4 H)
     (hk : KBoundG budK H) (hfit : EvalFitG P.constructW budE H) (hfitC : EvalFitC P.constructW budE H) :
     CoreSpec (coreW4 P budK budE) H := by
   obtain ⟨hnt,hcon,hlab,hpts,hrec,hcert,hcpcv,hsq,hvert,hsort⟩ := hs
   intro x src hx
   obtain ⟨o,ho⟩ := reference_some H hx
-  -- CON facts about o
+  -- Constructor facts about o
   obtain ⟨p,hp,_,hn,_,_,_,_,hflen,_,hcheck,_,hdom,hstore,_⟩ :=
     Con.construct_spec x src hx (SectionB.FiniteSchedule.compressionBits (H x))
       (1/SectionC.DyadicBounds.power (SectionB.FiniteSchedule.reliefExponent (H x)))
@@ -264,7 +262,7 @@ theorem coreW4_spec (P : CorePieces) (budK budE : W → W) (H : W → Nat) (hs :
   · simpa [Con.physicalBodyAt,Con.records] using hsrel
 
 
-/-! ## The constructor (HGT's unary height) -/
+/-! ## The constructor (unary coefficient height) -/
 
 def bodyW4 (P : CorePieces) (budK budE : W → W) (x : W) : W :=
   encW (coreW4 P budK budE (pairWith (fun x => x) Ext.heightUW (sanitizeW x)))
@@ -285,7 +283,7 @@ theorem bodyW4_meaning (P : CorePieces) (budK budE : W → W) (hs : P.AllSpecs4 
   simp only [bodyW4,pairWith,sanitizeW_valid hx,Ext.heightUW_eq]
   exact encW_spec hc
 
-/-- **REG's three obligations of `Interface.reduction_from_contract`** (REG2's bounded interfaces). -/
+/-- **The three constructor obligations of `Interface.reduction_from_contract`** (the bounded interfaces). -/
 theorem reg_contract4 (P : CorePieces) (budK budE : W → W) (hp : P.AllPolyTime)
     (hK : PolyTime budK) (hE : PolyTime budE) (hs : P.AllSpecs4 Ext.coeffHeight)
     (hk : KBoundG budK Ext.coeffHeight) (hfit : EvalFitG P.constructW budE Ext.coeffHeight)

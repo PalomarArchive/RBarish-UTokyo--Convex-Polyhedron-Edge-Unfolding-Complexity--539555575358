@@ -7,21 +7,20 @@ public import ConvexUnfolding.Development.MaskAdapter
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The non-overlap half `geo` of the target checker (FROZEN)
+# The non-overlap half `geo` of the target checker
 
 `MaskAdapter.check m mask` is, by its definition,
 `checkMesh m && checkRoute m mask r && DeterministicTreeChecker.check (records m r)` with
 `r = traversal m mask`. This module fixes the third conjunct as the non-overlap predicate
-`geo` used by `Interface.CheckSpec` and `Interface.UbSpec`, exactly as recommended in
-the design notes §3:
+`geo` used by `Interface.CheckSpec` and `Interface.UbSpec`:
 
 * `geoOf mesh x m := DeterministicTreeChecker.check (records (mesh x) (traversal (mesh x) m))`
   for an arbitrary mesh family `mesh : W → MaskAdapter.Mesh`;
 * `geoData bodyData := geoOf (fun x => Interface.meshOf (bodyData x))`.
 
-The binding name `CanB.geo` of the interface is `geoData (Con.bodyData Ext.coeffHeight)`;
-it cannot be written down here because `Con.bodyData` and `Ext.coeffHeight` do not exist yet
-(see the design notes). Every theorem of this component is stated for `geoOf mesh`
+The name `CanB.geo` of the interface is `geoData (Con.bodyData Ext.coeffHeight)`;
+it is not written down here because `Con.bodyData` and `Ext.coeffHeight` belong to modules that
+this one does not import. Every theorem about `geo` is stated for `geoOf mesh`
 with `mesh` arbitrary, so the instantiation is a substitution.
 
 Proved here: `check_split` (the definitional splitting of `MaskAdapter.check`) and its two
@@ -34,7 +33,7 @@ namespace ConvexUnfolding.SectionI.CanB
 
 open ConvexUnfolding.SectionI.Interface
 
-/-- **The frozen body of `geo`.** The non-overlap (layout) half of `MaskAdapter.check`
+/-- **The body of `geo`.** The non-overlap (layout) half of `MaskAdapter.check`
 for the mesh family `mesh`: the deterministic tree checker on the records of the
 breadth-first traversal of the retained graph of `m`. -/
 def geoOf (mesh : W → MaskAdapter.Mesh) (x m : W) : Bool :=

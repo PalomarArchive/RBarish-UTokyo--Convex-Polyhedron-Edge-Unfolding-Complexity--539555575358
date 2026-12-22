@@ -7,19 +7,18 @@ public import ConvexUnfolding.Nets.Registered.BudgetSpecs
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The constructor with REG4's evaluators plugged in
+# The constructor with the budgeted evaluators plugged in
 
 Module `ConvexUnfolding.Nets.Registered.WithReg4`.
 
-REG4 delivered `Reg4.pointsValW` and `Reg4.recordsValW sortLabelW` with
+The budgeted evaluators are `Reg4.pointsValW` and `Reg4.recordsValW sortLabelW`, with
 `Reg4.reg4_pieces : SortLabelWSpec sortLabelW → PolyTime sortLabelW → PointsValSpec' … ∧
 RecordsValSpec' … ∧ PolyTime … ∧ PolyTime …`. This module fixes those two pieces of
-`CorePieces`. The remaining pieces are:
-* REG: `ntW`, `constructW`, `labelsW`;
-* REG2: `certW`, `cpcvW`, `sqW`, `vertW`, `sortW`, `sortLabelW`.
+`CorePieces`. The other pieces are `ntW`, `constructW`, `labelsW`, `certW`, `cpcvW`, `sqW`, `vertW`,
+`sortW` and `sortLabelW`.
 
-Proved: `reg_contract4w`, the three REG obligations of `Interface.reduction_from_contract` for
-`bodyW4` (`ConvexUnfolding.Nets.Registered.CoreAssembly4`, REG2's bounded interfaces), from the remaining pieces'
+Proved: `reg_contract4w`, the three constructor obligations of `Interface.reduction_from_contract` for
+`bodyW4` (`ConvexUnfolding.Nets.Registered.CoreAssembly4`, bounded interfaces), from the other pieces'
 specifications and polynomial time, `KBoundG`, `EvalFitG` and `EvalFitC`.
 -/
 
@@ -29,7 +28,7 @@ namespace ConvexUnfolding.SectionI.Reg
 open Complexity
 open ConvexUnfolding.SectionI.Interface
 
-/-- Core pieces with REG4's evaluators. -/
+/-- Core pieces with the budgeted evaluators. -/
 def piecesWith (ntW constructW labelsW certW cpcvW sqW vertW sortW sortLabelW : W → W) : CorePieces :=
   ⟨ntW,constructW,labelsW,Reg4.pointsValW,Reg4.recordsValW sortLabelW,certW,cpcvW,sqW,vertW,sortW⟩
 

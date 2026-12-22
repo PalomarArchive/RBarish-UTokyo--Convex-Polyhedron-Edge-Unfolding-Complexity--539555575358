@@ -19,7 +19,7 @@ The constructor is assembled as
 `H` as an exponent: `L = compressionBits H`, `ξ = 2^-(2H+12)`, `k = squeezePower …`), and `encW`
 is the registered CUN-v1 encoder of `ConvexUnfolding.Nets.Registered.EncodeW`.
 
-Proved here, with `heightW` and `coreW` arbitrary (to be instantiated with `Ext.heightW`
+Proved here, with `heightW` and `coreW` arbitrary (for example `Ext.heightW`
 and the registered physical-body program):
 * `sanitizeW_polyTime`, `sanitizeW_valid` (identity on valid words), `sanitizeW_parse`
   (always a valid word);
@@ -30,7 +30,7 @@ and the registered physical-body program):
   `coreW (pairWords x (replicate (H x) true))` represents `body H x` on valid words, then
   `Interface.BodyMeaning (bodyWOf c d heightW coreW) encodeData (fun x => (body H x).data)`.
 * `bodyWOf_contract`: the same with `body := Con.physicalBody`-shaped arguments and
-  `Interface.EncodeSpec`, i.e. everything REG owes to `reduction_from_contract` except the
+  `Interface.EncodeSpec`, i.e. the constructor obligations of `reduction_from_contract` except the
   core program.
 
 -/
@@ -219,10 +219,10 @@ theorem bodyWOf_meaning (c d : Nat) (heightW coreW : W → W) (H : W → Nat)
   rw [bodyWOf_valid c d heightW coreW H h (hv x src h) (hb x src h)]
   exact encW_spec (hcore x src h)
 
-/-- **What REG delivers to `reduction_from_contract`, modulo the core program.**
+/-- **The constructor obligations of `reduction_from_contract`, modulo the core program.**
 For any height program with the `Ext` value/bound properties and any polynomial-time core
 program representing `body H x` on valid words, the generic constructor satisfies the three
-REG obligations `PolyTime bodyW`, `EncodeSpec encodeData`, `BodyMeaning bodyW encodeData bodyData`
+obligations `PolyTime bodyW`, `EncodeSpec encodeData`, `BodyMeaning bodyW encodeData bodyData`
 with `bodyData x = (body H x).data` (Interface: `Con.bodyData H x = (Con.physicalBody H x).data`). -/
 theorem bodyWOf_contract (c d : Nat) (heightW coreW : W → W) (H : W → Nat)
     (body : (W → Nat) → W → PhysicalBody)

@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.Exterior.CrossAssembly
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Proposition C, item 3 (first pieces): box separation and first-order acceptance
+# Proposition C: box separation and first-order acceptance
 
 Proved here:
 

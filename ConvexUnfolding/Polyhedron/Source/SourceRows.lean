@@ -4,7 +4,7 @@ public import ConvexUnfolding.Polyhedron.Source.SourceLabelAllocation
 public import ConvexUnfolding.Polyhedron.Source.SourceRootedFan
 
 /-! Copyright (c) 2026 Robert D. Barish. Apache-2.0.
-Literal independent source point rows, unordered normal rows, and labelled
+Literal independent source point rows, unordered normal rows, and labeled
 cells. Every new point is the two-plane expression of source_family; no old
 point AST is substituted into its formula. -/
 

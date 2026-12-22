@@ -9,9 +9,9 @@ public import ConvexUnfolding.Nets.Assembly.SourceShape
 # The selection and schedule programs on the source word
 
 `nW = 3 * |triplesW x|` is the registered `N = srcN x`
-(`nW_value`). Every other input is a registered program supplied by its owning component: the padded
-target `targetW` (REG), `H` (EXT, in unary for `xi`, in binary for `k`), and `A`, `A0`, `Cv`, `Cp`
-(CON/REG). Each program below is `PolyTime` whenever the supplied programs are. On valid words its
+(`nW_value`). Every other input is a registered program given as an argument: the padded
+target `targetW`, `H` (in unary for `xi`, in binary for `k`), and `A`, `A0`, `Cv`, `Cp`. Each program
+below is `PolyTime` whenever the supplied programs are. On valid words its
 meaning is the Lean selection (`Con.boxPoint`, `ReliefSelection.upperRelief`, ...), or the schedule's
 `k`, as soon as the supplied programs have the stated values.
 -/

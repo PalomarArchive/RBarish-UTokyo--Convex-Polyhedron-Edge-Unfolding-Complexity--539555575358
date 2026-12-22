@@ -6,14 +6,12 @@ public import ConvexUnfolding.Nets.Exterior.UnionFind
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Fixed decode data regenerated from the production Python, and kernel comparisons
+# Fixed decode data of the Python constructor, and kernel comparisons
 
-The literals below were produced by
-the reference program (the production `ExteriorBlueprint` of
-the reference program on the instance
-`construct([1,1,1], 1)`, `N = 3` sources, labels mapped back to `N = 0` by removing the
-source shift) and written by the reference program. They are untrusted; the theorems
-compare them with the Lean definitions by `decide +kernel`:
+The literals below come from the `ExteriorBlueprint` of the reference program on the instance
+`construct([1,1,1], 1)`, `N = 3` sources, with labels mapped back to `N = 0` by removing the
+source shift. They are untrusted; the theorems compare them with the Lean definitions by
+`decide +kernel`:
 
 * `required_py`: the Python `required` set (36 edges) equals the Lean `required0` as a set;
 * `guard_verts_py`: the 13 Python guard vertex sets (`mapping.values()`, in the order
@@ -26,11 +24,10 @@ compare them with the Lean definitions by `decide +kernel`:
 * `rims_py`: Python rim edges are `rimEdge a`, and the Python lower face of each rim equals
   the Lean `(I0 x).2` at the rim label.
 
-Also proved (no data): `treeParts_selEdges`, the union-find comparison specialised to every
+Also proved (no data): `treeParts_selEdges`, the union-find comparison specialized to every
 `treeParts` call of `decode`.
 
-Checked by script only (the reference program output compared in
-the reference program): Python source-free faces and exterior edges equal the literal
+Checked only by the reference program, and not used in Lean: Python source-free faces and exterior edges equal the literal
 lists in order; Python guard and baseline face lists equal the Lean `inGuard`/`inBaseline`
 filters; Python upper/lower face sets are `[0,561)` and `[561,1797)`.
 -/

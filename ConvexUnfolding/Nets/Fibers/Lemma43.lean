@@ -8,19 +8,19 @@ public import ConvexUnfolding.Nets.Fibers.ReachTools
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# AMB Lemma 4.3 (descendants of a root) on the actual upper footprint
+# Lemma 4.3 (descendants of a root) on the actual upper footprint
 
-AMB Lemma 4.3: in the upper cut forest of an accepted mask, the parent edge of the root `X_c`
+Lemma 4.3: in the upper cut forest of an accepted mask, the parent edge of the root `X_c`
 is an interior edge of its own guard, and `Desc(X_c)` consists of `X_c`, the sources owned by
 `c`, helpers of that guard and possibly the baseline vertex `C_c`.
 
 **Formal setting.** `K u v` is "the upper edge `uv` is cut" (any symmetric relation). For the
 parent edge `X_c y`, `Desc K x y w` means that `w` is reachable from `x` by cut edges other than
-`xy`. The *saturated topology* of an accepted mask (AMB Lemma 4.1, which uses **H1**, and
+`xy`. The *saturated topology* of an accepted mask (Lemma 4.1, which uses **H1**, and
 Lemma 4.2) enters only through two hypotheses: `hfree` (no stop vertex — rim vertex, and for
-`c = 2` the corner `9` — lies in `Desc`, i.e. `X_c y` is the edge towards the rim) and `hreach`
-(the cut component of `X_c` contains a rim vertex). H1C has not yet published a statement of
-H1; these two hypotheses are exactly the consequences of Lemma 4.1 used here, so the theorem is
+`c = 2` the corner `9` — lies in `Desc`, i.e. `X_c y` is the edge toward the rim) and `hreach`
+(the cut component of `X_c` contains a rim vertex). The statement of H1 is not used here;
+these two hypotheses are exactly the consequences of Lemma 4.1 used here, so the theorem is
 parametric in H1 through them. The decoded-exterior facts used are D1 (`hreq`: required edges
 are retained), D2+D4 (`hC`: the only cut edge at `C_c` is `X_cC_c`) and Lemma 3.6.2 (`hXsrc`,
 `hS`: cut source edges join vertices of equal owner).
@@ -28,13 +28,13 @@ are retained), D2+D4 (`hC`: the only cut edge at `C_c` is `X_cC_c`) and Lemma 3.
 Proved:
 * `closure`, `split_reach`, `exclusion`: generic facts about reachability without one edge;
 * `lemma43`: for any `K`, the parent `y` is a helper of the own guard, and every `w ∈ Desc` is
-  `X_c`, an owned source, `C_c` or a helper of the own guard (abstract neighbour hypotheses);
+  `X_c`, an owned source, `C_c` or a helper of the own guard (abstract neighbor hypotheses);
 * `dataX0..2`, `dataH0..2`, `base_vals` (`decide +kernel` on the inherited footprint `ExteriorMesh.extFaces0`, the
-  `required0` list, `baselineRows` and the guards): every neighbour of `X_c` in an upper
-  source-free face is a required neighbour, `C_c` or a helper of the own guard; every upper
+  `required0` list, `baselineRows` and the guards): every neighbor of `X_c` in an upper
+  source-free face is a required neighbor, `C_c` or a helper of the own guard; every upper
   face containing a helper of guard `c` is a face of guard `c`; the other corners of the guard
   are stop vertices (rim vertices `3..8`, or `9`);
-* `lemma43_mesh`: `lemma43` with the neighbour hypotheses at `X_c` and at helpers derived from
+* `lemma43_mesh`: `lemma43` with the neighbor hypotheses at `X_c` and at helpers derived from
   the data theorems, D1 and the hypothesis that every cut edge at `X_c` or at a helper is an upper edge;
   the parent is then a **G4 candidate** (`G4.candidates c`), so `G4.g4_spec` applies to it.
 -/
@@ -79,7 +79,7 @@ theorem split_reach {K : Nat → Nat → Prop} {x y r : Nat} (h : Reach K x r) :
       · exact Or.inl (Reach.step h ⟨hij, he⟩)
       · exact Or.inr (Reach.step h ⟨hij, he⟩)
 
-/-- A neighbour `y` whose side is trapped in a stop-free set `T` (that can only leave to `x`)
+/-- A neighbor `y` whose side is trapped in a stop-free set `T` (that can only leave to `x`)
 cannot be the parent of `x` when the cut component of `x` contains a stop vertex. -/
 theorem exclusion {K : Nat → Nat → Prop} {x y : Nat} (T Stop : Nat → Prop) (hy : T y)
     (hT : ∀ u v, T u → avoid K x y u v → T v ∨ v = x) (hTs : ∀ v, T v → ¬ Stop v)
@@ -101,9 +101,9 @@ theorem exclusion {K : Nat → Nat → Prop} {x y : Nat} (T Stop : Nat → Prop)
     · exact hTs r h' hr
     · exact hfree r h' hr
 
-/-! ## Lemma 4.3, abstract neighbour form -/
+/-! ## Lemma 4.3, abstract neighbor form -/
 
-/-- **AMB Lemma 4.3 (abstract).** The parent is neither an owned source nor `C_c`, hence a
+/-- **Lemma 4.3 (abstract).** The parent is neither an owned source nor `C_c`, hence a
 helper; the descendants lie in `{X_c} ∪ owned sources ∪ {C_c} ∪ helpers`. -/
 theorem lemma43 (K : Nat → Nat → Prop) (c Cc y : Nat) (Src : Nat → Prop) (own : Nat → Nat)
     (Help Stop : Nat → Prop)
@@ -174,7 +174,7 @@ def reqNbr (c v : Nat) : Bool := ExteriorDecode.required0.contains (min c v, max
 /-- Stop vertices: rim vertices `3..8` and the corner `9`. -/
 def stopB (v : Nat) : Bool := decide (3 ≤ v) && decide (v ≤ 9)
 
-/-- Neighbours of `X_c` in upper source-free faces are required neighbours, `C_c` or helpers. -/
+/-- Neighbors of `X_c` in upper source-free faces are required neighbors, `C_c` or helpers. -/
 def dataX (c : Nat) : Bool :=
   upperFaces.all (fun f => !(inFace f c) ||
     [f.1, f.2.1, f.2.2].all (fun v => v == c || reqNbr c v || v == baseOf c || isHelper (guardOf c) v))
@@ -267,7 +267,7 @@ theorem dataH_spec (c : Nat) (hc : c = 0 ∨ c = 1 ∨ c = 2) (u v : Nat)
 
 /-! ## Lemma 4.3 on the actual footprint -/
 
-/-- **AMB Lemma 4.3 on the actual upper footprint**, `c ∈ {0,1,2}`. `K` is the cut relation of
+/-- **Lemma 4.3 on the actual upper footprint**, `c ∈ {0,1,2}`. `K` is the cut relation of
 the upper disk of a mask; `SrcEdge` are the source-patch edges. Hypotheses: every cut edge at
 `X_c` is an upper source-free edge or a source edge (`hKX`), every cut edge at a helper of the
 own guard is an upper source-free edge (`hKH`, helpers lie in no other face); D1 (`hreq`),

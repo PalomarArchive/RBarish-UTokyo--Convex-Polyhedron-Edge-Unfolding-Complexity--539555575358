@@ -12,8 +12,7 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.Heights.RowExpansion`,
 namespace `ConvexUnfolding.SectionI.HGT`.
 
-Literal Lean ports of three production Python functions
-:
+Literal Lean ports of three Python functions:
 
 * `DiagRow` = Python `DiagonalRow(constant, coefficients)` (the row
   `c + Σ_j a_j R_j^2` in the 136 absolute birth reliefs);
@@ -22,7 +21,7 @@ Literal Lean ports of three production Python functions
   `result[0] = c + Σ a_j R0_j^2`, `result[j] += 2 a_j R0_j d`, `result[2j] += a_j d^2`
   (`j = 1..m`, colliding indices added, exactly as the Python list updates);
 * `coefHt p` = Python `coefficient_height(p) = max(1, max_c max(bitlen|num c|, bitlen den c))`,
-  written with CON's `Con.ratBits` and `Con.maxList`;
+  written with `Con.ratBits` and `Con.maxList`;
 * `streamHeight rows base d` = the height fold of Python
   `reduction_pipeline.stream_coefficient_bound` (`height = 1`, then `max` over rows).
 
@@ -32,13 +31,13 @@ Python returns. Python sums `result[0]` left to right, Lean with `foldr`; the
 values are equal (exact rational arithmetic).
 
 What is proved: the closed-form height bound `expandRow_height` for a row whose base
-reliefs share a common factor `ρ` (`base = rs.map (ρ * ·)`, the production form
+reliefs share a common factor `ρ` (`base = rs.map (ρ * ·)`, the form
 `R0_j = ρ_U r_j`), and its consequences `coefHt_expandRow_le` and `streamHeight_le`.
 Heights are the inherited `RationalHeight.Height B q` (`|num| ≤ 2^B`, `den ≤ 2^B`);
 `ratBits_le_of_height` converts to Python bit lengths.
 
 Nothing here defines the exterior rows themselves (Python `all_exterior_rows`); no
-statement about which rows the production pipeline emits is made here.
+statement about which rows the Python program emits is made here.
 -/
 
 @[expose] public section
@@ -120,7 +119,7 @@ def streamHeight (rows : List DiagRow) (base : List Rat) (d : Rat) : Nat :=
 
 /-! ## 3. Height lemmas -/
 
-/-- `Con.maxList` on a cons (by `rfl`; no equation lemma of CON's definition is generated here). -/
+/-- `Con.maxList` on a cons (by `rfl`). -/
 theorem maxList_cons (a : Nat) (l : List Nat) : Con.maxList (a::l)=max a (Con.maxList l) := rfl
 
 theorem height_getD {h : Nat} {l : List Rat} (hl : ∀ a, a∈l → Height h a) (j : Nat) :

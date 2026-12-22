@@ -11,11 +11,11 @@ Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.PropW.TreeCert`, namespace `ConvexUnfolding.SectionI.PropW.TreeCert`.
 
-EXT's `ufTreeParts n Vl es` (Python `tree_parts`) is cubic when evaluated by the kernel
+`ufTreeParts n Vl es` (Python `tree_parts`) is cubic when evaluated by the kernel
 (quick-find renaming plus `minima`). This module replaces the evaluation by a certificate that a
 kernel `decide` checks with two-level (64-block) lookups only:
 
-* a labelling `L` (component minima) that is constant on every pair, with `L q ≤ q`;
+* a labeling `L` (component minima) that is constant on every pair, with `L q ≤ q`;
 * a reach certificate per face (`certQ`): parent `P q`, index `I q` of the pair joining `q` to its
   parent, depth `D (P q) < D q`, same label;
 * the forest count `#pairs + #roots = n`.
@@ -122,7 +122,7 @@ theorem reach_of_certQ (es : List (Nat × Nat)) (n m : Nat) (hes : ∀ p, p∈es
       rw [hl] at this
       exact reach_trans (reach_single hadj) this
 
-/-- A labelling constant on every pair is constant along paths. -/
+/-- A labeling constant on every pair is constant along paths. -/
 theorem label_of_reach (es : List (Nat × Nat)) (L : Nat → Nat) (hst : ∀ p, p∈es → L p.1=L p.2)
     {u v : Nat} (h : Reach (Adj es) u v) : L u=L v :=
   reach_label L (fun a b hab => by

@@ -13,17 +13,17 @@ Released under Apache-2.0.
 **Why a second form.** `FwdA.TData` (used by `FwdA.TFwdSpec`, `FwdA.Lemma72RejSpec` and all of
 `FwdB`'s hypotheses) is mesh-indexed: it asks for a `MaskUnfolding` `X` in the mesh's corner
 order with `Counterclockwise (X f)` for every mesh face. This module restates the forward forms in
-the tree indexing of TT's Corollary T (`F = CT.trF m mask`, TT's `Unfolding (CT.trIn m mask)`),
-as FIB4b's `CT.DevData`/`CT.DevData5` do, and allows a per-face corner reordering:
+the tree indexing of Corollary T (`F = CT.trF m mask`, `Unfolding (CT.trIn m mask)`),
+as `CT.DevData`/`CT.DevData5` do, and allows a per-face corner reordering:
 * `TData2 m mask X Lay V Adm C Γ`: some `Unfolding (CT.trIn m mask) X0`, a corner reordering `X` of
   it (same open triangles), `CorTF (trF m mask) X Lay V Adm C Γ`, `X`, `Lay` counterclockwise,
   `U3`, `P3` admissible;
-* `tData2_of_devData`: **FIB4b's/TT's `CT.DevData` (any threshold, e.g. `CT.C5`) gives `TData2`**
+* `tData2_of_devData`: **`CT.DevData` (any threshold, e.g. `CT.C5`) gives `TData2`**
   with `Adm = AdmW Bw`, once `3 ≤ Bw` and each developed face has the orientation sign of its layout
   face (reorder corners by `(0,2,1)` where the layout face is clockwise; `CP.corTF_pt`).
 
-**Face classification (AMB §7.1).** `refOf H x f` is the reference index (in `fullFaces N`) of mesh
-face `f` (CANB's renumbering `σ` of `facesRealise_of_perm`); `isSrcOf` = "not in `Ext.fixedL N`";
+**Face classification.** `refOf H x f` is the reference index (in `fullFaces N`) of mesh
+face `f` (the renumbering `σ` of `facesRealize_of_perm`); `isSrcOf` = "not in `Ext.fixedL N`";
 `asmOf H x e f` = the part of `x2`'s `ufTreeParts … (retainedPairs N e)` containing `refOf f`
 (`false` = the part of face 0), `none` off `fixedL`. `kindsOK2_con`: **`KindsOK` holds for this
 classification** (non-strip faces are exactly `fixedL`). The classification depends on `e` (the
@@ -34,13 +34,12 @@ Proved (only `propext`, `Classical.choice`, `Quot.sound`):
 * `check_of_tree`: for a decoded exterior, a pairwise interior-disjoint tree unfolding of the
   forward mask makes `MaskAdapter.check` accept; `check_false_of_tData2`: an overlap rejects;
 * `uaForward2_of_lemmas`: `Fib.UaForwardSpec` from `ExtMeaning`, `ParseSpec`, `Class1FwdSpec`,
-  `TFwdSpec2`, `Lemma72RejSpec2` (TriSAT is now proved, `FwdT.triSAT`, and no longer a hypothesis);
+  `TFwdSpec2`, `Lemma72RejSpec2` (TriSAT is proved, `FwdT.triSAT`, and is not a hypothesis);
 * `pairwise2_of_lemmas`, `ubForward2_of_lemmas`: `Fib.UbForwardSpec (meshCon H) extW` from the
   tree-indexed U(b) hypotheses (`Class1DisjSpec2`, `Lemma72CertSpec2`, `Lemma73Spec2`, `Lemma74Spec2`,
   `R1StarSpec2`, `FanDisjSpec2`), `KindsOK2`, `TFwdSpec2`, with the concrete classification allowed.
 
-The global geometric NP/#P classification is **not**
-proved here.
+The global NP/#P classification is proved in `ConvexUnfolding.Nets.Assembly.Classification`.
 -/
 
 @[expose] public section
@@ -65,8 +64,8 @@ open ConvexUnfolding.SectionI.Fib.CT ConvexUnfolding.SectionI.Fib.CP
 
 /-! ## 1. The face classification -/
 
-/-- Reference index (in `fullFaces N`) of mesh face `f` of CON's body (CANB's renumbering `σ`,
-`facesRealise_of_perm`). -/
+/-- Reference index (in `fullFaces N`) of mesh face `f` of the constructed body (the renumbering `σ`,
+`facesRealize_of_perm`). -/
 def refOf (H : W → Nat) (x : W) (f : Nat) : Nat :=
   ((ExteriorMesh.fullFaces (srcN x)).map Con.sortLabel).idxOf
     ((BinaryTarget.faceLabels (Con.bodyData H x)).getD f ⟨0, 0, 0⟩)
@@ -74,7 +73,7 @@ def refOf (H : W → Nat) (x : W) (f : Nat) : Nat :=
 /-- Source faces: mesh faces whose reference face is not one of `x2`'s fixed faces. -/
 def isSrcOf (H : W → Nat) (x : W) (f : Nat) : Bool := !(Ext.fixedL (srcN x)).contains (refOf H x f)
 
-/-- The fixed assembly of a mesh face (AMB §7.1): `x2`'s part containing it (`false` = the part of
+/-- The fixed assembly of a mesh face: `x2`'s part containing it (`false` = the part of
 face 0, `true` = the other part); `none` for source (strip) faces. -/
 def asmOf (H : W → Nat) (x e : W) (f : Nat) : Option Bool :=
   if (Ext.fixedL (srcN x)).contains (refOf H x f) then
@@ -106,8 +105,8 @@ def mfOf (m : MaskAdapter.Mesh) (mask : List Bool) (i : Nat) : Nat :=
 
 /-! ## 2. Tree-indexed development data -/
 
-/-- **Development data of a forward tree, tree indexing** (TT's `F = trF m mask`), with a corner
-reordering `X` of TT's unfolding `X0`. -/
+/-- **Development data of a forward tree, tree indexing** (`F = trF m mask`), with a corner
+reordering `X` of the unfolding `X0`. -/
 def TData2 (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Rat)
     (V : Nat → Fin 3 → Point Rat) (Adm : Wt → Prop) (C Γ : Rat) : Prop :=
   ∃ X0 : Nat → Triangle Rat, Unfolding (trIn m mask) X0 ∧
@@ -159,7 +158,7 @@ theorem admW_U3 (Bw : Rat) (hB : 1 ≤ Bw) : ∀ w ∈ U3, AdmW Bw w := by
   · exact a1
   · exact a2
 
-/-- **FIB4b's/TT's `CT.DevData` gives `TData2`** (any thresholds; e.g. `CT.DevData5` with `C5`), once
+/-- **`CT.DevData` gives `TData2`** (any thresholds; e.g. `CT.DevData5` with `C5`), once
 `3 ≤ Bw` and every developed face has the orientation sign of its layout face. -/
 theorem tData2_of_devData (m : MaskAdapter.Mesh) (mask : List Bool) (X0 Lay0 : Nat → Triangle Rat)
     (V0 : Nat → Fin 3 → Point Rat) (Bw C Γ : Rat) (hD : DevData m mask X0 Lay0 V0 Bw C Γ) (hB : 3 ≤ Bw)
@@ -206,7 +205,7 @@ theorem check_of_tree (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H)) (x : 
   have hL : LabelPartition (layoutOf x).nE (layoutOf x).nX (3*srcN x) (layoutOf x).extPos
       (layoutOf x).srcPos (layoutOf x).posLabel := ExteriorMesh.label_partition (srcN x)
   have hroute := (checkRoute_iff_fullTree (meshCon H x) (srcN x) (layoutOf x) hval hL
-    (realises_con H hV x src hp) _ (fwd_length H x e σ β)).mpr hft
+    (realizes_con H hV x src hp) _ (fwd_length H x e σ β)).mpr hft
   have hr := (MaskAdapter.checkRoute_correct _ _ _).mp hroute
   have hg : MaskAdapter.Geometric (K:=Rat) (meshCon H x) (fwd (meshCon H x) x e σ β) :=
     (MaskAdapter.records_geometric_iff (K:=Rat) _ _ _ hr).mp ⟨X0, hu.1, hu.2.1, hdis⟩
@@ -231,7 +230,7 @@ def TFwdSpec2 (mesh : W → MaskAdapter.Mesh) (ds dr : W → Rat) : Prop :=
     β.length=(BinarySource.compileSource src).triples →
     ∃X Lay V Adm C Γ, TData2 (mesh x) (fwd (mesh x) x e σ β) X Lay V Adm C Γ ∧ C<ds x ∧ Γ<dr x
 
-/-- **AMB Lemma 7.2, rejection half, tree indexing** (as `FwdA.Lemma72RejSpec`, faces are tree
+/-- **Lemma 7.2, rejection half, tree indexing** (as `FwdA.Lemma72RejSpec`, faces are tree
 faces `i < trF m mask`). -/
 def Lemma72RejSpec2 (mesh : W → MaskAdapter.Mesh) (x1 : W → W → Bool) (ds dr : W → Rat) : Prop :=
   ∀x src, BinarySource.parse x=some src → ∀e σ β : W, ExteriorDecode.decode (srcN x) e=true →
@@ -358,7 +357,7 @@ theorem disjX_of_X0 (F : Nat) (X X0 : Nat → Triangle Rat) (hI : ∀ i, i < F �
     (i j : Nat) (hi : i < F) (hj : j < F) (h : InteriorsDisjoint (X0 i) (X0 j)) : InteriorsDisjoint (X i) (X j) :=
   fun p ⟨a, b⟩ => h p ⟨(hI i hi p).mp a, (hI j hj p).mp b⟩
 
-/-- **The class split of AMB §7.4 (b), tree indexing.** -/
+/-- **The class split, tree indexing.** -/
 theorem pairwise2_of_lemmas (mesh : W → MaskAdapter.Mesh) (extW : W → W) (x1 : W → W → Bool)
     (bodyW : W → W) (asm : W → W → Nat → Option Bool) (isSrc : W → Nat → Bool) (ds dr : W → Rat)
     (hE : ExtMeaning extW x1 bodyW) (hP : ParseSpec bodyW mesh) (hK : KindsOK2 mesh asm isSrc)
@@ -438,7 +437,7 @@ theorem pairwise2_of_lemmas (mesh : W → MaskAdapter.Mesh) (extW : W → W) (x1
     · exact cd i j hi hj h
     · exact disj_symm _ _ (cd j i hj hi h)
 
-/-- **Prop. U(b) on forward masks for CON's body, tree indexing**, every coefficient height `H`. -/
+/-- **Prop. U(b) on forward masks for the constructed body, tree indexing**, every coefficient height `H`. -/
 theorem ubForward2_of_lemmas (H : W → Nat) (extW : W → W) (x1 : W → W → Bool) (bodyW : W → W)
     (asm : W → W → Nat → Option Bool) (isSrc : W → Nat → Bool) (ds dr : W → Rat)
     (hV : TheoremVSpec (Con.bodyData H)) (hE : ExtMeaning extW x1 bodyW) (hP : ParseSpec bodyW (meshCon H))

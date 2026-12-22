@@ -94,13 +94,13 @@ theorem h1_actual_guard_displacements (x : W) (src : BinarySource.Source) (hx : 
       rowGap x < -(eps*det (sub (p 4) (p 3)) v) ∧ rowGap x < -(eps*det (sub (p 14) (p 3)) v)) := by
   intro N P Q V u p eps
   let r := (h1GuardSign j : Rat)*h1GuardRho j (inputParameters x)
-  let k := fun z => eps*Hol.kap p u h1LeftFace z (h1Neighbours z)
+  let k := fun z => eps*Hol.kap p u h1LeftFace z (h1Neighbors z)
   let k' := fun z => eps*starCurv p (h1Star z) (fun w => refH o (guardLabel N j w))
   have heq (z : Nat) (hz : IsHelper z) : k z=k' z :=
     congrArg (eps*·) (h1_actual_field_kappa x src hx o ho mask hr q hq ord hord U hU.2 j hj hc z hz)
   obtain ⟨hn,hs⟩ := h1_actual_local_geometry x src hx o ho mask hr q hq ord hord U hU.2 j hj hc
   have hgl := h1_actual_spoke_glued x src hx mask hr ord hord U hU.1 (P (guardOff j)) (Q (guardOff j)) j hj
-  have hcomp (z : Nat) (hz : IsHelper z) (w : Nat) (hw : w∈h1Neighbours z) :=
+  have hcomp (z : Nat) (hz : IsHelper z) (w : Nat) (hw : w∈h1Neighbors z) :=
     h1_local_spoke_compat p (fun v => refH o (guardLabel N j v)) u hn hs z hz w hw
   have hp (z : Nat) (hz : z<71) : p z=fpPt (SectionC.FixedGuardData.guardVertex (guardSpec j) z) :=
     (actual_footprint coeffHeight x src hx o ho) _ (h1_guard_vertex_lt j z hj hz)
@@ -111,9 +111,9 @@ theorem h1_actual_guard_displacements (x : W) (src : BinarySource.Source) (hx : 
   · intro t ht hfire a b v
     have hz : IsHelper a := h1_edge_tag_helper ht
     have hpar : par a=b := hfire.1
-    have hnb := (h1_guard_neighbours a hz).2.1 _ (hf.1 a hz)
+    have hnb := (h1_guard_neighbors a hz).2.1 _ (hf.1 a hz)
     rw [hpar] at hnb
-    have hsize := h1_guard_edge_bound j hj p hp a b hz.2 ((h1_guard_neighbours a hz).2.2.2 b hnb).1
+    have hsize := h1_guard_edge_bound j hj p hp a b hz.2 ((h1_guard_neighbors a hz).2.2.2 b hnb).1
     let S := h1Subtree par a
     let e := sub (p b) (p a)
     let mass := Hol.lsum S k
@@ -132,7 +132,7 @@ theorem h1_actual_guard_displacements (x : W) (src : BinarySource.Source) (hx : 
     have hol := h1_subtree_holonomy N mask j hj par hf hcut p u hgl (fun z h w h' _ => hcomp z h w h') a hz e (Hol.ept (p a) (p b) h1EdgeLambda)
     rw [hpar,Hol.phi_cut _ _ _ _ _ (hcomp a hz b hnb).1] at hol
     change rowGap x<eps*det e (sub (v (h1LeftFace b a)) (v (h1LeftFace a b)))
-    change det e (sub (v (h1LeftFace b a)) (v (h1LeftFace a b))) = -Hol.qS p u h1LeftFace h1Neighbours S e _ at hol
+    change det e (sub (v (h1LeftFace b a)) (v (h1LeftFace a b))) = -Hol.qS p u h1LeftFace h1Neighbors S e _ at hol
     rw [hol]
     grind only
   · intro t ht hfire v

@@ -1,7 +1,7 @@
 module
 public import ConvexUnfolding.Nets.Tables.ReliefCoarsePath
 public import ConvexUnfolding.Nets.Tables.ReliefPacketAxis
-public import ConvexUnfolding.Nets.Heights.Localise
+public import ConvexUnfolding.Nets.Heights.Localize
 
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.

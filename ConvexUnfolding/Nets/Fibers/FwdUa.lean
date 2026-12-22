@@ -9,32 +9,32 @@ Released under Apache-2.0.
 
 # Proposition U(a) on forward masks (T′ case 1), reduced to lemma-level hypotheses
 
-AMB §7.4 (a): let `e` be decoded, `σ` a padded solution, `β` routing bits, and suppose the
-forward mask `m = F(σ, β, e)` is accepted. X2 holds because class-1 pairs are exact (§7.1). If X1
+Let `e` be decoded, `σ` a padded solution, `β` routing bits, and suppose the
+forward mask `m = F(σ, β, e)` is accepted. X2 holds because class-1 pairs are exact. If X1
 failed, Lemma 7.2 (with Lemmas 5.1, 6.8, 6.10) would give a first-order rejection of a pair of
 source-free faces in different assemblies, and by T (case 1 of T′) the developed triangles would
 overlap, contradicting acceptance.
 
-Exterior acceptance is read through EXT's meaning theorem (`Ext.extWOfP_meaning`,
+Exterior acceptance is read through the meaning theorem (`Ext.extWOfP_meaning`,
 `Ext.extWOf_asm_meaning`): `extAccOf extW x e = decode (srcN x) e && accP x1 bodyW x e`, with
 `accP x1 bodyW x e = x1 x e && x2 (mesh x) (srcN x) e` once `parseMesh (bodyW x) = mesh x`.
 
-Named lemma-level hypotheses (exact statements below; proof routes in the docstrings and in
-the design notes, section FIB4c):
-* `ExtMeaning` (EXT; proved by `Ext.extWOfP_meaning` for `extWOfP x1W x2W bodyW`);
+Named lemma-level hypotheses (exact statements below; proof routes in the docstrings):
+* `ExtMeaning` (proved by `Ext.extWOfP_meaning` for `extWOfP x1W x2W bodyW`);
 * `ParseSpec` (interface `hParse_of_contract`);
-* `Class1FwdSpec` — AMB §7.1 "class 1 is exact" (X2 from acceptance of the forward mask);
-* `TFwdSpec` — Corollary T as a parameter for forward masks (TT's `CorTF`, `corT_con_body`),
+* `Class1FwdSpec` — "class 1 is exact" (X2 from acceptance of the forward mask);
+* `TFwdSpec` — Corollary T as a parameter for forward masks (`CorTF`, `corT_con_body`),
   with the development, flat layout and first-order field of the tree (`TData`), and the
-  thresholds `ds x` (`δ_ref`) and `dr x` (`μ_*`) above TT's `C` and `Γ`;
-* `Lemma72RejSpec` — the rejection half of AMB Lemma 7.2 (with Lemmas 5.1, 6.8, 6.10 and the
+  thresholds `ds x` (`δ_ref`) and `dr x` (`μ_*`) above `C` and `Γ`;
+* `Lemma72RejSpec` — the rejection half of Lemma 7.2 (with Lemmas 5.1, 6.8, 6.10 and the
   definition of X1): if X1 fails on a decoded exterior, some pair of distinct faces of the
   forward tree has a first-order rejection (`FwdK.Rejection`) in its flat layout and field;
 * `FwdK.TriSAT` — the separating-axis converse for triangles (pure plane geometry).
 
 Proved: `uaForward_of_lemmas : … → Fib.UaForwardSpec mesh extW` (for any mesh family) and
-`uaForward_con` (for CON's mesh at any `H`). The global geometric NP/#P classification is **not**
-proved here, and none of the named hypotheses is discharged.
+`uaForward_con` (for the constructed mesh at any `H`). None of the named hypotheses is
+discharged in this module. The global NP/#P classification is proved in
+`ConvexUnfolding.Nets.Assembly.Classification`.
 -/
 
 @[expose] public section
@@ -51,9 +51,9 @@ open ConvexUnfolding.TriangleSemantics ConvexUnfolding.PlaneRigidity
 open ConvexUnfolding.SectionI.TheoremT
 open ConvexUnfolding.SectionI.Fib.FwdK ConvexUnfolding.SectionI.Fib.FwdC
 
-/-! ## EXT's meaning and the parsed mesh -/
+/-! ## The meaning of `extW` and the parsed mesh -/
 
-/-- EXT's meaning of `extW` (the conclusion of `Ext.extWOfP_meaning` / `extWOf_asm_meaning`). -/
+/-- The meaning of `extW` (the conclusion of `Ext.extWOfP_meaning` / `extWOf_asm_meaning`). -/
 def ExtMeaning (extW : W → W) (x1 : W → W → Bool) (bodyW : W → W) : Prop :=
   ∀x src, BinarySource.parse x=some src → ∀e : W,
     extAccOf extW x e=(ExteriorDecode.decode (srcN x) e && Ext.accP x1 bodyW x e)
@@ -80,10 +80,10 @@ theorem acc_iff (extW : W → W) (x1 : W → W → Bool) (bodyW : W → W) (mesh
   rw [hP x src hp]
   simp only [Bool.and_eq_true]
 
-/-! ## Development data of a tree (TT's side), and Corollary T as a parameter -/
+/-! ## Development data of a tree (the development side), and Corollary T as a parameter -/
 
-/-- The first-order field is glued across the retained labelled edges of the mask (TT's
-`FieldGlued` in the original face numbering). -/
+/-- The first-order field is glued across the retained labeled edges of the mask
+(`FieldGlued` in the original face numbering). -/
 def FieldGluedMask (m : MaskAdapter.Mesh) (mask : List Bool) (V : Nat → Fin 3 → Point Rat) : Prop :=
   ∀ei, ei<m.edges.length → mask.getD ei false=true →
     V (MaskAdapter.edgeAt m ei).face0 (MaskAdapter.edgeAt m ei).left0 =
@@ -91,9 +91,9 @@ def FieldGluedMask (m : MaskAdapter.Mesh) (mask : List Bool) (V : Nat → Fin 3 
       V (MaskAdapter.edgeAt m ei).face0 (MaskAdapter.edgeAt m ei).right0 =
         V (MaskAdapter.edgeAt m ei).face1 (MaskAdapter.edgeAt m ei).right1
 
-/-- **Development data of the tree `mask`** (FHT §4.1, AMB hypothesis T): a mask unfolding `X`
+/-- **Development data of the tree `mask`** (hypothesis T): a mask unfolding `X`
 (the development `Dev(m)`), a flat layout `Lay` glued along the retained hinges, a first-order
-field `V` of the tree itself (glued, strain of the corner heights `Hgt`), TT's Corollary T
+field `V` of the tree itself (glued, strain of the corner heights `Hgt`), Corollary T
 (`CorTF`) with constants `C`, `Γ` and admissible weights `Adm`, counterclockwise developed and
 layout faces, and admissibility of the corner weights and of the three parallel weights. -/
 def TData (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Rat)
@@ -105,7 +105,7 @@ def TData (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Ra
 
 /-- **Corollary T on forward masks (parameter; T′).** Every forward mask of a decoded exterior,
 a padded solution and routing bits has development data whose constants lie below the
-thresholds `ds x` (for `δ_ref`) and `dr x` (for `μ_*`). TT: `corT_con_body` (with its named
+thresholds `ds x` (for `δ_ref`) and `dr x` (for `μ_*`): `corT_con_body` (with its named
 reference-level hypotheses) gives `CorTF` with `C = power(25+2·bitLength(1799+2N))·tSched H x`,
 `Γ = GammaFHT (gammaExponent p) N T`; `Γ < μ_*` follows from `HSchedule.gamma_lines`, `C < δ_ref`
 from (K-ref)/(K-det) of `HSchedule.rows`. -/
@@ -118,10 +118,10 @@ def TFwdSpec (mesh : W → MaskAdapter.Mesh) (ds dr : W → Rat) : Prop :=
 
 /-! ## The lemma-level hypotheses of U(a) -/
 
-/-- **Class 1 is exact (AMB §7.1), on forward masks.** If the forward mask is accepted, X2
+/-- **Class 1 is exact, on forward masks.** If the forward mask is accepted, X2
 holds. Proof route: each fixed assembly is a subtree of `m` (Lemma 3.8.4: `x2`'s two parts and
 port conditions are combinatorial consequences of D5–D7 and the source patch); the development
-of a subtree is the restriction of `Dev(m)` (TT S1, `mask_disjoint_of_check`, gives pairwise
+of a subtree is the restriction of `Dev(m)` (`mask_disjoint_of_check` gives pairwise
 disjointness of `Dev(m)`); `ViewExtract.viewMesh` is that subtree with its hinges, so
 `MaskAdapter.check_correct` on the view mesh gives each part's check. -/
 def Class1FwdSpec (mesh : W → MaskAdapter.Mesh) : Prop :=
@@ -131,7 +131,7 @@ def Class1FwdSpec (mesh : W → MaskAdapter.Mesh) : Prop :=
     β.length=(BinarySource.compileSource src).triples →
     MaskAdapter.check (mesh x) (fwd (mesh x) x e σ β)=true → Ext.x2 (mesh x) (srcN x) e=true
 
-/-- **AMB Lemma 7.2, rejection half (with Lemmas 5.1, 6.8, 6.10 and the definition of X1).**
+/-- **Lemma 7.2, rejection half (with Lemmas 5.1, 6.8, 6.10 and the definition of X1).**
 For the forward tree of a decoded exterior with loads `(T, 2T, 0)` (a padded solution) and any
 development data, if X1 rejects `e` then some pair of distinct faces has a first-order rejection
 in the flat layout and the first-order field of the tree, with thresholds `ds x`, `dr x`.
@@ -154,7 +154,7 @@ def Lemma72RejSpec (mesh : W → MaskAdapter.Mesh) (x1 : W → W → Bool) (ds d
 
 /-! ## The reduction -/
 
-/-- **X1 on an accepted forward mask** (AMB §7.4 (a), "implication", X1 part). -/
+/-- **X1 on an accepted forward mask** ("implication", X1 part). -/
 theorem x1_of_accepted (mesh : W → MaskAdapter.Mesh) (x1 : W → W → Bool) (ds dr : W → Rat)
     (hT : TFwdSpec mesh ds dr) (h72 : Lemma72RejSpec mesh x1 ds dr) (hSAT : TriSAT)
     (x : W) (src : BinarySource.Source) (hp : BinarySource.parse x=some src) (e σ β : W)
@@ -184,7 +184,7 @@ theorem uaForward_of_lemmas (mesh : W → MaskAdapter.Mesh) (extW : W → W) (x1
   exact ⟨hd, x1_of_accepted mesh x1 ds dr hT h72 hSAT x src hp e σ β hd hσl hσT hβ hc,
     hX2 x src hp e σ β hd hσl hσT hβ hc⟩
 
-/-- **Prop. U(a) on forward masks for CON's body**, every coefficient height `H`. -/
+/-- **Prop. U(a) on forward masks for the constructed body**, every coefficient height `H`. -/
 theorem uaForward_con (H : W → Nat) (extW : W → W) (x1 : W → W → Bool) (bodyW : W → W)
     (ds dr : W → Rat) (hE : ExtMeaning extW x1 bodyW) (hP : ParseSpec bodyW (meshCon H))
     (hX2 : Class1FwdSpec (meshCon H)) (hT : TFwdSpec (meshCon H) ds dr)

@@ -21,7 +21,7 @@ their compiled code depends on the relief value. Here `R` becomes slot `12`:
   `S.points`, `S.normals` and `S.prog.length`, and does **not** depend on the relief;
 * `sStepR S o`: emits `.constant o.birth.relief` and then the block of `sCore` (whose slot `12` is
   that constant register);
-* **`sStepR_rel`** / **`sHistoryR_rel`**: the analogues of `sStep_rel`/`sHistory_rel` (`SRel` is
+* **`sStepR_rel`** / **`sHistoryR_rel`**: the analogs of `sStep_rel`/`sHistory_rel` (`SRel` is
   preserved under `StepAnn`/`HistAnn`);
 * `sBlocks`: the list of blocks along a history, and `sHistoryR_prog`: the final program is
   `S.prog ++ flatMap (fun (R, B) => .constant R :: B) (reliefs.zip blocks)`.

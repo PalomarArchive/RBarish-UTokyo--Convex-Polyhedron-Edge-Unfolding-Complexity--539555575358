@@ -11,7 +11,7 @@ Released under Apache-2.0.
 
 For a mesh `m`, a mask and a route `r` with `MaskAdapter.RouteValid m mask r` (which
 `MaskAdapter.check m mask = true` gives for `r = traversal m mask`, by the inherited
-`checkRoute_correct`), consider the dual graph on face indices whose edges are the retained labelled
+`checkRoute_correct`), consider the dual graph on face indices whose edges are the retained labeled
 edges (`mask.getD e false = true`). `AdjX m mask p f g` says that a retained edge **other than the edge
 index `p`** joins the faces `f` and `g`; `RT` is the reflexive–transitive closure.
 

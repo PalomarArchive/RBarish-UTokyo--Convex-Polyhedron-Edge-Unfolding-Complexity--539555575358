@@ -7,7 +7,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 # Exact source-port phases of the actual checker field
 Every geometric and field input of the capped-source identity is supplied
-from the same labelled checker development. The conclusion uses its actual
+from the same labeled checker development. The conclusion uses its actual
 curvatures and moments; no nominal mass equality is imposed.
 -/
 

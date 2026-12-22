@@ -11,15 +11,15 @@ Released under Apache-2.0.
 
 `x2` reads actual face indices as positions in
 `sortedFaces N` (sorted label triples of the `fullFaces N`, sorted lexicographically;
-Python `face_order_map`). This module proves that this is exactly the facet order of the frozen
-constructor body, for every coefficient height `H` and every valid source word:
+Python `face_order_map`). This module proves that this is exactly the facet order of
+the constructor body, for every coefficient height `H` and every valid source word:
 
 * `bodyFaces`: `BinaryTarget.faceLabels (Con.bodyData H x) = (sortedFaces (srcN x)).map toFL`;
 * `actIdx_body`: for every face `f` of `fullFaces (srcN x)`, the position of its sorted label in
   the body's facet list is `actIdx (srcN x) f`.
 
-Uses CANB's `spliceLabels_perm`/`faceLabels_bodyData_perm` (CON's facets are a permutation of
-`fullFaces N`) and CON's `physicalBody_spec` (the records are sorted by `labelLE`). The sorted
+Uses `spliceLabels_perm`/`faceLabels_bodyData_perm` (the constructed facets are a permutation of
+`fullFaces N`) and `physicalBody_spec` (the records are sorted by `labelLE`). The sorted
 list is unique because `labelLE` is antisymmetric.
 -/
 

@@ -13,13 +13,13 @@ Module `ConvexUnfolding.Nets.Strong.StrictCert`,
 namespace `ConvexUnfolding.SectionI.Strong.StrictCert`.
 
 This is the exact planar core of the strong notion's finite-height arguments:
-the design notes Lemma 3.3 (a separating certificate with only type (s)/(r) comparisons
-separates the *closed* triangles), and §4.2 (B⁺2)–(B⁺3) (in a certificate of a non-glued pair
+Lemma 3.3 of the design notes (a separating certificate with only type (s)/(r) comparisons
+separates the *closed* triangles), and (B⁺2)–(B⁺3) (in a certificate of a non-glued pair
 every zero comparison is row-certified, hence strictly positive at finite height; the only
 comparisons allowed to stay zero are identities between identified corners).
 
-**Certificate.** `GlueCert E o s t g`: with `side E o p = det(E, p − o)` (W's
-`PropW.side`), every corner of `s` has `side ≤ 0`, every corner of `t` has `side ≥ 0`, and every
+**Certificate.** `GlueCert E o s t g`: with `side E o p = det(E, p − o)`
+(`PropW.side`), every corner of `s` has `side ≤ 0`, every corner of `t` has `side ≥ 0`, and every
 corner of `t` with `side = 0` *coincides with a corner of `s` marked by `g`*. With `g` the glue
 mask, the third clause says exactly: "every comparison that is zero is an identity between
 identified corners". If `t` has no zero corner (all comparisons strict, Lemma 3.3), the third
@@ -31,12 +31,12 @@ Proved (exact, over `ℚ`):
   (closed triangles meet only inside the hull of the marked corners of `s`);
 * `contactGlued_of_strict`: strict separation gives `ContactGlued s t g` for every `g`
   (closed disjointness: Lemma 3.3's conclusion);
-* `glueCert_weak`: a certificate is a weak separator in W's sense, so W's
+* `glueCert_weak`: a certificate is a weak separator, so
   `geometric_of_separated` applies (strong obligations imply the weak ones);
-* **`strong_check_of_certs`** (strong analogue of W's `geometric_of_separated`): on a valid
+* **`strong_check_of_certs`** (strong analog of `geometric_of_separated`): on a valid
   mesh with a valid route, a rational development `q` in the original numbering with the
-  retained labelled edges glued (`MaskGlued`), the physical metrics, and, after an injective
-  combination-preserving normalisation `f`, a certificate for every ordered pair of distinct
+  retained labeled edges glued (`MaskGlued`), the physical metrics, and, after an injective
+  combination-preserving normalization `f`, a certificate for every ordered pair of distinct
   faces with the **union-find glue mask in the original numbering**
   (`MeshGlue.meshGlueB m mask i j`), gives `StrongTarget.check m mask = true` (hence also the
   weak `MaskAdapter.check`).
@@ -225,7 +225,7 @@ theorem glueCert_weak (E o : Point Rat) (s t : Triangle Rat) (g : Fin 3 → Bool
       0≤side E o t.a ∧ 0≤side E o t.b ∧ 0≤side E o t.c :=
   ⟨h.1 0, h.1 1, h.1 2, h.2.1 0, h.2.1 1, h.2.1 2⟩
 
-/-! ### The mesh-level statement (strong analogue of W's `geometric_of_separated`) -/
+/-! ### The mesh-level statement (strong analog of `geometric_of_separated`) -/
 
 /-- **Certificates in the original numbering, with the union-find glue mask, give strong
 acceptance.** -/

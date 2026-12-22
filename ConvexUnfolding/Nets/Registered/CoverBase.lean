@@ -15,8 +15,8 @@ Module `ConvexUnfolding.Nets.Registered.CoverBase`.
 
 Proved here (all generic, nothing about the actual construction):
 * `ESub a e`: `a` is a (reflexive, transitive) subterm of `e`; `esub_refl`, `esub_trans`,
-  `allSub_esub` (CON's `Expr.AllSub P e` gives `P a` for every subterm `a`), `allSub_of_esub`;
-* the `annSize`/`AnnFit`/`JetsFit` conversion (analogue of `regBound_nodesFit`):
+  `allSub_esub` (`Expr.AllSub P e` gives `P a` for every subterm `a`), `allSub_of_esub`;
+* the `annSize`/`AnnFit`/`JetsFit` conversion (analog of `regBound_nodesFit`):
   `oSize_le`, **`annSize_le`** (`UB a U → annSize a ≤ 2·ratBits jv + 2·ratBits js + 4·U + 3`),
   `annFit_of_bound`, `jetsFit_of_annFit`, `nodesFit_of_bound`;
 * uniqueness: `represents_unique`, `instrRep_unique`, `progRel_unique`, `encodeList_inj`, and
@@ -86,7 +86,7 @@ theorem esub_trans {a b : Expr} (hab : ESub a b) : ∀ {c : Expr}, ESub b c → 
     · cases h; exact hab
     · exact esub_inv (esub_trans hab h)
 
-/-- CON's `AllSub` reaches every subterm. -/
+/-- `AllSub` reaches every subterm. -/
 theorem allSub_esub {P : Expr → Prop} {a : Expr} : ∀ {e : Expr}, Con.Expr.AllSub P e → ESub a e → P a
   | .const _, h, hs => by cases hs; exact h
   | .param, h, hs => by cases hs; exact h
@@ -138,7 +138,7 @@ theorem annSize_eq (a : SectionC.AnalyticCircuit.Annotation) :
     Reg2.annSize a=ratSize a.jet.value+ratSize a.jet.slope+Reg2.oSize a.bounds.value+
       Reg2.oSize a.bounds.first+Reg2.oSize a.bounds.second+(natBits a.domain).length := rfl
 
-/-- **`annSize` from CON's annotation bound `UB` and the two jet bit bounds.** -/
+/-- **`annSize` from the annotation bound `UB` and the two jet bit bounds.** -/
 theorem annSize_le (a : SectionC.AnalyticCircuit.Annotation) (U : Nat) (h : Con.UB a U) :
     Reg2.annSize a≤2*Con.ratBits a.jet.value+2*Con.ratBits a.jet.slope+4*U+3 := by
   obtain ⟨h1,h2,h3,h4⟩ := h

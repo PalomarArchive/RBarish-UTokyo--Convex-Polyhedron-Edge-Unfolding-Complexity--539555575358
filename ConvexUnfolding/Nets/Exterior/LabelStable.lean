@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.Exterior.ExteriorDecode
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The relaxation sweeps of `treeParts` always stabilise
+# The relaxation sweeps of `treeParts` always stabilize
 
 This module proves that
 the stability test never fails:
@@ -276,8 +276,8 @@ theorem labels_le (n : Nat) (es : List (Nat × Nat)) (q : Nat) : labAt (labels n
 theorem labels_lt (n : Nat) (es : List (Nat × Nat)) (q : Nat) (hq : q<n) : labAt (labels n es) q<n :=
   Nat.lt_of_le_of_lt (labels_le n es q) hq
 
-/-- **The 1797-sweep relaxation always stabilises** (generic form): for every list of pairs
-with both endpoints below `n`, the labelling after `n` sweeps is stable on every pair. -/
+/-- **The 1797-sweep relaxation always stabilizes** (generic form): for every list of pairs
+with both endpoints below `n`, the labeling after `n` sweeps is stable on every pair. -/
 theorem labels_stable (n : Nat) (es : List (Nat × Nat)) (hes : ∀ p, p∈es → p.1<n ∧ p.2<n) :
     stableB es (labels n es)=true := by
   unfold stableB

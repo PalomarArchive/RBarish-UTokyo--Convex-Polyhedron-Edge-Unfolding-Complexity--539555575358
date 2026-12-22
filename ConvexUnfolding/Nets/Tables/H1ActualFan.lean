@@ -28,7 +28,7 @@ theorem h1_local_spoke_compat (p : Nat → Q2) (H : Nat → Rat) (u : Nat → Na
       let z := HGT.corner (h1FaceAt q) a.val
       let w := HGT.corner (h1FaceAt q) b.val
       2*dot (sub (p w) (p z)) (sub (u q w) (u q z))=(H w-H z)*(H w-H z))
-    (z : Nat) (hz : IsHelper z) (w : Nat) (hw : w∈h1Neighbours z) :
+    (z : Nat) (hz : IsHelper z) (w : Nat) (hw : w∈h1Neighbors z) :
     SectionI.Fib.Hol.EdgeCompat p u h1LeftFace z w := by
   obtain ⟨hl,a,b,hab,ha,hb⟩ := h1_spoke_face z hz w hw _ (Or.inl rfl)
   obtain ⟨hr,c,d,_,hc,hd⟩ := h1_spoke_face z hz w hw _ (Or.inr rfl)
@@ -39,10 +39,10 @@ theorem h1_local_spoke_compat (p : Nat → Q2) (H : Nat → Rat) (u : Nat → Na
   · simpa only [ha,hb] using hs _ hl a b
   · simpa only [hc,hd] using hs _ hr c d
 
-theorem h1_spoke_faces_ne (z : Nat) (hz : IsHelper z) (w : Nat) (hw : w∈h1Neighbours z) :
+theorem h1_spoke_faces_ne (z : Nat) (hz : IsHelper z) (w : Nat) (hw : w∈h1Neighbors z) :
     h1LeftFace z w≠h1LeftFace w z := by
-  have hh := List.all_eq_true.mp h1NeighbourChecks z (List.mem_range'_1.mpr ⟨hz.1,hz.2⟩)
-  simp only [h1NeighbourCheck,Bool.and_eq_true,List.all_eq_true] at hh
+  have hh := List.all_eq_true.mp h1NeighborChecks z (List.mem_range'_1.mpr ⟨hz.1,hz.2⟩)
+  simp only [h1NeighborCheck,Bool.and_eq_true,List.all_eq_true] at hh
   have hi := (hh.2 w hw).2
   simp only [h1IncidenceCheck,Bool.and_eq_true,decide_eq_true_eq] at hi
   intro he
@@ -64,7 +64,7 @@ theorem h1_actual_spoke_glued (x : W) (src : BinarySource.Source) (hx : BinarySo
       (DeterministicTreeChecker.left (trIn (Labels.mesh x) mask))
       (DeterministicTreeChecker.right (trIn (Labels.mesh x) mask)) U)
     (s t : Triangle Rat) (j : Nat) (hj : j<13)
-    (z : Nat) (hz : IsHelper z) (w : Nat) (hw : w∈h1Neighbours z)
+    (z : Nat) (hz : IsHelper z) (w : Nat) (hw : w∈h1Neighbors z)
     (hk : KeptM (srcN x) mask (guardLabel (srcN x) j z) (guardLabel (srcN x) j w)) :
     let u := h1GuardUField j (exteriorFrameField s t x mask ord U)
     u (h1LeftFace z w) z=u (h1LeftFace w z) z ∧ u (h1LeftFace z w) w=u (h1LeftFace w z) w := by
@@ -95,7 +95,7 @@ theorem h1_actual_spoke_glued (x : W) (src : BinarySource.Source) (hx : BinarySo
     change (extFaces N).idxOf (externalFace N (guardOff j+f))=(extFaces N).idxOf (externalFace N (guardOff j+g)) at hi
     rw [fi,gi] at hi
     exact h1_spoke_faces_ne z hz w hw (Nat.add_left_cancel hi)
-  have hrw := (h1_guard_neighbours z hz).2.2.2 w hw
+  have hrw := (h1_guard_neighbors z hz).2.2.2 w hw
   have hzw : guardLabel N j z≠guardLabel N j w :=
     fun h => hrw.2.2.1 (guardLabel_inj N j hj hz.2 hrw.1 h)
   have adj : Dual.Adj mem3 (KeptM N mask) (· ∈guardFaces N j) F G := by

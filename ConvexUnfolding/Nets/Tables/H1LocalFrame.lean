@@ -125,7 +125,7 @@ theorem h1_actual_field_kappa (x : W) (src : BinarySource.Source) (hx : BinarySo
     let V := exteriorFrameField (P (guardOff j)) (Q (guardOff j)) x mask ord U
     let H := fun w => refH o (guardLabel N j w)
     let pos := fun w => refP o (guardLabel N j w)
-    Fib.Hol.kap pos (h1GuardUField j V) h1LeftFace z (h1Neighbours z) = starCurv pos (h1Star z) H := by
+    Fib.Hol.kap pos (h1GuardUField j V) h1LeftFace z (h1Neighbors z) = starCurv pos (h1Star z) H := by
   intro N P Q V H pos
   obtain ⟨hn,hs⟩ := h1_actual_local_geometry x src hx o ho mask hr q hq ord hord U hU j hj hc
   exact h1_field_curvature pos H (h1GuardUField j V) hn hs z hz

@@ -14,7 +14,7 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.Body.Interface`.
 
 This module fixes the shared *data* types, the *Prop-valued specifications* that
-each component must prove about the functions it owns, and one assembly
+the parts of the construction satisfy, and one assembly
 theorem, `reduction_from_contract`, which shows that the specifications together
 give `MultiplicativePolyReduction BinarySource.count BinaryTarget.count` through the
 unchanged theorem `Reduction.Geometry.reduction_from_geometry`.
@@ -97,7 +97,7 @@ def Kext : Nat := 2697
 
 /-! ## 2. Target data -/
 
-/-- The labelled mesh of target data, read off the unchanged `meshFromData`
+/-- The labeled mesh of target data, read off the unchanged `meshFromData`
 (the empty mesh when `meshFromData` fails). -/
 def meshOf (d : BinaryTarget.Data) : MaskAdapter.Mesh :=
   (BinaryTarget.meshFromData d).getD ⟨[],[]⟩
@@ -166,7 +166,7 @@ def ReliefSpec (relief : Nat → Nat → Rat → Nat → Rat) : Prop :=
 
 /-- The relief rule is the Theorem A box relief at a box point `(t0,t1,t2,ε)` that
 depends only on `(N,T)` (Python: baseline reliefs from `floor_sqrt`, `ρ_U = 2^-768/T`,
-`ε = 2^-100000/((N+1)^4 T^4)`), and on `ξ` only through `boxRelief`. Owned by CON. -/
+`ε = 2^-100000/((N+1)^4 T^4)`), and on `ξ` only through `boxRelief`. -/
 def BoxRule (relief : Nat → Nat → Rat → Nat → Rat) (boxPoint : Nat → Nat → Rat × Rat × Rat × Rat) :
     Prop :=
   ∀N T : Nat, ∀xi : Rat, relief N T xi=
@@ -205,7 +205,7 @@ def scheduleInputs (x : W) (s : Schedule) : SectionB.FiniteSchedule.Inputs :=
 
 /-- The arithmetic rules linking the schedule fields (Python `source_parameters`,
 `coordinate_certificate`, `build_schedule`), given the certificate of the reference
-family. The values of `H`, `Cp`, `Cv` are fixed by their owners' definitions. -/
+family. The values of `H`, `Cp`, `Cv` are fixed by their own definitions. -/
 def ScheduleRule (x : W) (cert : SectionC.LiteralBodyCertificate.Certificate) (s : Schedule) : Prop :=
   1≤s.H ∧ s.L=SectionB.FiniteSchedule.compressionBits s.H ∧
     s.xi=1/SectionC.DyadicBounds.power (SectionB.FiniteSchedule.reliefExponent s.H) ∧
@@ -300,7 +300,7 @@ theorem hParse_of_contract (bodyW : W → W) (enc : BinaryTarget.Data → W)
   | none => rw [hm] at hs; simp at hs
   | some m => simp [meshOf,hm]
 
-/-- **The reduction from the contract.** If the components deliver
+/-- **The reduction from the contract.** Given
 
 * `bodyW` with `PolyTime bodyW`, an encoder `enc`, a functional body record `bodyData`
   with `EncodeSpec enc`, `BodyMeaning bodyW enc bodyData`, `TheoremVSpec bodyData`;

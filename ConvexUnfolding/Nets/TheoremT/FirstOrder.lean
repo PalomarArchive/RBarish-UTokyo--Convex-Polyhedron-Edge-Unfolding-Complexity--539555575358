@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.TheoremT.Statement
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Theorem T: first-order fields of a tree (FHT §4.1, AMB §1.6)
+# Theorem T: first-order fields of a tree
 
 Module `ConvexUnfolding.Nets.TheoremT.FirstOrder`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
@@ -18,13 +18,13 @@ Proved (over `ℚ`):
   an infinitesimal motion `W_k = ω J P_k + b`, with the explicit `ω = det(e₁, ΔW₁)/|e₁|²`;
 * **`field_diff_killing`**: two glued fields with the same strains (same `Hgt`, same `κ`) on a glued
   layout of nondegenerate triangles differ by **one** global infinitesimal motion `p ↦ ω J p + b`;
-* **`D1_independent`**: hence `D1` (FHT §4.1) is the same for both (the motion contributes
+* **`D1_independent`**: hence `D1` is the same for both (the motion contributes
   `ω (det(Jx, y) + det(x, Jy)) = 0`);
 * **`D1_dilate`**: adding the dilation `p ↦ (κ/2) p` changes `D1` by exactly `κ·D0`;
 * `dilate_glued`, `dilate_strain`: a glued field with strain coefficient `κ` becomes, after the
-  dilation, a first-order field in FHT's sense (`κ = 0`); `dilate_firstOrder`.
+  dilation, a first-order field with `κ = 0`; `dilate_firstOrder`.
 
-So FHT's `D1` (field of the tree itself) is computable from any glued field with the right strains up to
+So `D1` (for the field of the tree itself) is computable from any glued field with the right strains up to
 a global dilation, by `D1_FHT = D1(V) + κ·D0`; for `D0 = 0` the two coincide.
 -/
 
@@ -340,7 +340,7 @@ theorem dilate_firstOrder (F : Nat) (parent : Nat → Nat) (left right : Nat →
     FirstOrderField F parent left right Lay Hgt (dilate κ Lay V) :=
   ⟨dilate_glued F parent left right Lay κ V htree hVg, dilate_strain F Lay Hgt κ V hV⟩
 
-/-- **FHT's `D1` from a scaled field.** If `U` is any first-order field of the tree and `V` a glued
+/-- **`D1` from a scaled field.** If `U` is any first-order field of the tree and `V` a glued
 field with strain coefficient `κ`, then `D1(U) = D1(V) + κ·D0`. -/
 theorem D1_of_scaled (F : Nat) (parent : Nat → Nat) (left right : Nat → Fin 3)
     (Lay : Nat → Triangle Rat) (Hgt : Nat → Fin 3 → Rat) (κ : Rat) (U V : Nat → Fin 3 → Point Rat)

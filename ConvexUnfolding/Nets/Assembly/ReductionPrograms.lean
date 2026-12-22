@@ -7,7 +7,7 @@ public import ConvexUnfolding.Nets.Assembly.TargetClassificationFromReduction
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Registered query and factor programs around the missing constructor
+# Registered query and factor programs around an arbitrary constructor
 
 Proved here, unconditionally and for every input word:
 
@@ -163,8 +163,8 @@ theorem reduction_from_count_identity (body gRaw : W → W)
     rw [queryW_valid body x src h,hcount x src h,factorW_value_valid gRaw x src h]
 
 /-- **Reduction from Theorems B and C.** `hB`: the normalizer is positive
-(prose Theorem B, `G_raw ≥ 1`); `hC`: the count identity
-`count (body x) = 2^r · G_raw · #SAT(x)` (prose Theorem C with V). -/
+(Theorem B, `G_raw ≥ 1`); `hC`: the count identity
+`count (body x) = 2^r · G_raw · #SAT(x)` (Theorem C with V). -/
 theorem reduction_from_theorems_B_C (body gRaw : W → W)
     (hbody : PolyTime body) (hg : PolyTime gRaw)
     (hB : ∀x src, BinarySource.parse x=some src → 0<value (gRaw x))

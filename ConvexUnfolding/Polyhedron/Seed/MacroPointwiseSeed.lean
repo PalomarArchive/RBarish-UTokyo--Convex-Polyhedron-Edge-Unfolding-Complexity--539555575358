@@ -30,7 +30,7 @@ theorem macro_plane_geometry (s : Rat) (V : Nat → Rat)
   · exact h.1 f hu
   · exact hl f hd
 
-/-- The fixed macro's previously explicit pointwise seed invariant is derived
+/-- The fixed macro's pointwise seed invariant is derived
 on the very same domain computed for the actual completed literal history.
 The initial jet invariant is not substituted for ordinary-parameter geometry. -/
 theorem checked_macro_seed_good (s : Rat) (env : List Node) (ss : List Step)

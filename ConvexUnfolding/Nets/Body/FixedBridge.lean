@@ -10,7 +10,7 @@ public import ConvexUnfolding.Polyhedron.Source.SourceReferenceSplice
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Keyed-to-cyclic bridge: the actual reference is the splice of F's fixed output and the source fan
+# Keyed-to-cyclic bridge: the actual reference is the splice of the fixed output and the source fan
 
 Module `ConvexUnfolding.Nets.Body.FixedBridge`, namespace `ConvexUnfolding.SectionI.Con`.
 
@@ -19,15 +19,14 @@ For every valid source word, every compression `L` and parameter `xi`, with
 
 * `reference_decomposition`: there are cells `cs` (the inherited `FixedAssociation.fixed_keyed_association`
   cells) with
-  - `CyclicHistory.history (MacroCircuitLift.facets o.environment) (fixedActions (relief N T xi)) = some (cs.map Cell.facet)`
-,
+  - `CyclicHistory.history (MacroCircuitLift.facets o.environment) (fixedActions (relief N T xi)) = some (cs.map Cell.facet)`,
   - `cs.map Cell.labels = labels14.map (mapLabels (sourceShift N))`, `Frame o.fixedState cs`, `cs.length = 1798`,
   - `o.facets = splice ((referenceCells cs _).map Cell.facet) (macroSourceFan o.environment Ts L w (initialBits Ts N L))`
     with `Ts = o.compiled.target = srcT x`, `w = o.compiled.weights`;
 * `mem_referenceCells_facet`: every reference-order fixed facet is a cyclic rotation `rotate t f` of a facet
   `f ∈ cs.map Cell.facet` (same plane, same corner set);
-* `actual_fixed_supports` (for `0 ≤ xi ≤ 1`): `FixedSupports (cs.map Cell.facet)` (F's
-  `fixed_supports_of_reliefSpec` with S's `relief_spec`) and F's `fixed_source_cross_supports` for the
+* `actual_fixed_supports` (for `0 ≤ xi ≤ 1`): `FixedSupports (cs.map Cell.facet)`
+  (`fixed_supports_of_reliefSpec` with `relief_spec`) and `fixed_source_cross_supports` for the
   actual source data (`Ts`, `L`, `w`) of the same construction, box target `T = srcT x = Ts`.
 
 -/
@@ -102,7 +101,7 @@ theorem mem_referenceCells_facet (cs : List Cell) (hlen : cs.length=1798) (g : E
     ∃ t f, f∈cs.map Cell.facet ∧ g=rotate t f :=
   mem_reorder_facet cs hlen forward turn g hg
 
-/-- **Fixed supports for the actual reference** (F's theorems instantiated at the construction). -/
+/-- **Fixed supports for the actual reference** (the fixed-support theorems instantiated at the construction). -/
 theorem actual_fixed_supports (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x=some src)
     (L : Nat) (xi : Rat) (hxi0 : 0≤xi) (hxi1 : xi≤1) (o : Output)
     (h : Interface.referenceOf relief x L xi=some o) :

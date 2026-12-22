@@ -8,11 +8,11 @@ public import ConvexUnfolding.Nets.Strong.StrongVerifier
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
-# Strong unfolding: concrete conditional assembly and exact open list
+# Strong unfolding: concrete conditional assembly and its exact hypotheses
 
-Nine explicit hypotheses remain. The two forward U premises concern the weak exterior;
-the additional vertex and unglued contact premises concern the strong exterior. No
-unconditional classification, or new correctness field, is introduced.
+The theorems have nine explicit hypotheses, which `ConvexUnfolding.Nets.Assembly.Classification`
+supplies. The two forward U premises concern the weak exterior; the additional vertex and
+unglued contact premises concern the strong exterior. No new correctness field is introduced.
 -/
 
 @[expose] public section
@@ -59,7 +59,7 @@ theorem strong_reduction_of_open_hypotheses
     Reg.encodeData_spec hMean body_valid x1Observation_spec Ext.asmW_spec body_check
     hDecoded hH2a hH2b hUa hUb CanB.decode_e0 hX1Observed hX2 hNG hSF
 
-/-- The requested positive multiplicative convention, with nine explicit open obligations. -/
+/-- The positive multiplicative convention, with nine explicit hypotheses. -/
 theorem strong_classification_of_open_hypotheses
     (hX1 : ∀ x src, BinarySource.parse x = some src → Ext.x1 height x CanB.e0 = true)
     (hX2 : ∀ x src, BinarySource.parse x = some src →

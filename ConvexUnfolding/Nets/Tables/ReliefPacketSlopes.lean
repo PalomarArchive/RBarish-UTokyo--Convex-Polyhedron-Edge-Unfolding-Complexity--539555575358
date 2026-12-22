@@ -1,5 +1,5 @@
 module
-public import ConvexUnfolding.Nets.Heights.LocaliseValues
+public import ConvexUnfolding.Nets.Heights.LocalizeValues
 public import ConvexUnfolding.Nets.Tables.ReliefPacketStrain
 
 /-!

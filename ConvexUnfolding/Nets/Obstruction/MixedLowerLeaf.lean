@@ -7,7 +7,7 @@ public import ConvexUnfolding.Nets.TheoremT.ExteriorForwardRows
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
-At either active baseline centre the decoded disk has exactly one cut
+At either active baseline center the decoded disk has exactly one cut
 spoke. Its jump at the source root is the signed curvature of that leaf.
 -/
 @[expose] public section

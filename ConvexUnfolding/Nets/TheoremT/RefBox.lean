@@ -22,12 +22,12 @@ Module `ConvexUnfolding.Nets.TheoremT.RefBox`, namespace `ConvexUnfolding.Sectio
 * `boxCoord_unit`: `0 ≤ boxCoord i T ≤ 1` for `T ≥ 1` (from `floorSqrt_bounds` and one literal inequality
   per root, `boxCoef_le`);
 * `fixed_box`: the reference point of every fixed label (`sourceShift N j`, `j < 901`) lies in the box,
-  from REF's `refPoint_box_reference` (closed form with the box point and `DOk`);
-* `source_box`: the reference point of every source label `285+i`, `i < N`, lies in the box, from FIB's
+  from `refPoint_box_reference` (closed form with the box point and `DOk`);
+* `source_box`: the reference point of every source label `285+i`, `i < N`, lies in the box, from
   `SPos.refPoint_source` (sample points `(1/2, y, z)` of the actual source heights), the order `0 < y < rootY`
   and the comparison bound `HeightBound` (`actual_height_bound`);
 * **`refPoint_box`**: `RBox (Con.refPoint o v)` for **every** label `v` (beyond the vertex range the point is
-  `0`, REF's `refPoint_outside`; the cover is REF's `notSrc_shift`);
+  `0`, `refPoint_outside`; the cover is `notSrc_shift`);
 * **`facet_box`**: for every facet `f ∈ o.facets`: `n1 (faceU (f.value 0)) ≤ 8`, `n1 (faceV …) ≤ 8`,
   `|faceA …| ≤ 8`, `|faceB …| ≤ 8` (so the box hypotheses `hu hv ha hb : … ≤ 16` of `corT_con_body5` hold).
 
@@ -339,7 +339,7 @@ theorem refPoint_box (H : Interface.W → Nat) (x : Interface.W) (src : BinarySo
 theorem abs_diff_le (a b : Rat) (M : Rat) (ha : a.abs ≤ M) (hb : b.abs ≤ M) : (b-a).abs ≤ 2*M := by
   have := abs_sub_le b a; grind
 
-/-- **Box of every facet of CON's reference** (so `P = 16` with room to spare). -/
+/-- **Box of every facet of the reference** (so `P = 16` with room to spare). -/
 theorem facet_box (H : Interface.W → Nat) (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o)
     (f : LiteralStellarBirth.EFacet) (hf : f∈o.facets) :

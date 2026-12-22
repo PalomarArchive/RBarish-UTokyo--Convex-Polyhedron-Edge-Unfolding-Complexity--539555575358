@@ -14,7 +14,7 @@ Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.PropW.X2Reduce`, namespace `ConvexUnfolding.SectionI.PropW`.
 
-CANB's `canonical_extWOfP` (theorem_b/CanonicalExt.lean) leaves the hypothesis
+`canonical_extWOfP` (`ConvexUnfolding.Nets.Canonical.CanonicalExt`) leaves the hypothesis
 `hX2 : ∀ x src, parse x = some src → Ext.x2 (meshOf (Con.bodyData H x)) (srcN x) CanB.e0 = true`.
 
 * `WComb N` (combinatorial, depends on `N` only): Python `fixed_face_forest` on the canonical mask
@@ -30,11 +30,11 @@ Proved:
 * `x2_of_obligations`: `WComb N ∧ (∀ part ∈ parts, WValid ∧ WGeom) → x2 m N e0 = true`
   (in fact for any mask `e`);
 * **`geometric_of_separated`**: `WGeom` follows from any glued developing layout `q` together with
-  one combination-preserving map `f` (e.g. the similarity `simil` normalising the root edge) and,
+  one combination-preserving map `f` (e.g. the similarity `simil` normalizing the root edge) and,
   for every ordered pair of distinct faces, one weakly separating line for the images (the
-  strict/edge/virtual/box certificates of the design notes Lemma 8, after Lemma 12's
-  perturbation), with both images nondegenerate;
-* **`propW_of_obligations`**: the CANB hypothesis `hX2` for the frozen body `Con.bodyData H`
+  strict/edge/virtual/box certificates of Lemma 8 of the design notes, after the
+  perturbation of Lemma 12), with both images nondegenerate;
+* **`propW_of_obligations`**: the hypothesis `hX2` for the constructed body `Con.bodyData H`
   (every `H`), from `WComb` for every `N ≥ 1` and `WValid`/`WGeom` for every valid word and every
   part.
 
@@ -101,7 +101,7 @@ theorem geometric_of_separated (m : Mesh) (mask : List Bool) (q : Nat → Triang
   obtain ⟨E, o, hE, hni, hnj, a1, a2, a3, b1, b2, b3⟩ := hsep i j hi hj hij
   exact separated_disjoint E o _ _ hE hni hnj a1 a2 a3 b1 b2 b3
 
-/-- **Proposition W, reduced.** CANB's hypothesis `hX2` of `canonical_extWOfP` for the frozen body
+/-- **Proposition W, reduced.** The hypothesis `hX2` of `canonical_extWOfP` for the constructed body
 at any coefficient height `H`, from the named obligations. -/
 theorem propW_of_obligations (H : W → Nat)
     (h : ∀ x src, BinarySource.parse x=some src → ∃ parts, WComb (srcN x) CanB.e0 parts ∧

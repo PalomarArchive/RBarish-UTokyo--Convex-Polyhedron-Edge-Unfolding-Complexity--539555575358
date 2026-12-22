@@ -13,7 +13,7 @@ Module `ConvexUnfolding.Nets.Body.Spec`, namespace `ConvexUnfolding.SectionI.Con
 Proved (every valid source word, every `H`, every compression `L` and parameter `xi`):
 
 * `construct_spec` / `reference_spec` / `preliminary_spec`: the reference construction succeeds
-  and its output is literally the assembly at S's relief rule, with
+  and its output is literally the assembly at the relief rule, with
   `o.compiled = compileSource src`, `nOf o = srcN x`, `o.compiled.target = srcT x`, the keyed history,
   `readFaces (pointStore o L) (facetLabels o) = some o.facets`, `1798 + 2N` facets, the certificate
   `checkBody o.facets = some o.certificate` with `SemanticBounds`, the store domain `v < 901 + N`,
@@ -31,7 +31,7 @@ Proved (every valid source word, every `H`, every compression `L` and parameter 
 * `physical_near_reference`: every coordinate of every vertex at `t = s²` is within
   `2^A t²` of `refPoint` (from `checkBody_sound`).
 
-The global classification is open.
+The global NP/#P classification is proved in `ConvexUnfolding.Nets.Assembly.Classification`.
 -/
 
 @[expose] public section

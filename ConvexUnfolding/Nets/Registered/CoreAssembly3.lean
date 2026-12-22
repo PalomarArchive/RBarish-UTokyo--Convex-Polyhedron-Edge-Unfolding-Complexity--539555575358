@@ -8,12 +8,11 @@ Released under Apache-2.0.
 
 # Core assembly with generic budget programs; quadratic size bounds
 
-Module `ConvexUnfolding.Nets.Registered.CoreAssembly3`. The modules `ConvexUnfolding.Nets.Registered.CoreAssembly` and
-`ConvexUnfolding.Nets.Registered.CoreAssembly2` are kept.
+Module `ConvexUnfolding.Nets.Registered.CoreAssembly3`.
 
-CON reports that `C_v` grows like `N·L`, so the linear `Con.SizeBoundsStatement` is very likely
-false. The bound is now `Con.SizeBoundsQuadStatement`: the right-hand side is
-`c·(|x|+H)^2 + d`. To avoid further churn, the budgets of the core program are now **arbitrary
+`C_v` grows like `N·L`, so this module does not use the linear `Con.SizeBoundsStatement`. The
+bound is `Con.SizeBoundsQuadStatement`: the right-hand side is
+`c·(|x|+H)^2 + d`. The budgets of the core program are **arbitrary
 registered programs** `budK` (clamp of the unary squeeze power) and `budE` (evaluation budget).
 They come with the generic hypotheses:
 
@@ -22,7 +21,7 @@ They come with the generic hypotheses:
   `ratSize ≤ |budE (pairWords x 1^H)|`.
 
 The quadratic budget `quadW c d a = replicate (c*|a|^2+d) true` is registered (`quadW_spec`,
-`quadW_polyTime`), and `kBoundQ_of` derives `KBoundG (quadW …)` from REG2's `SqueezeBound`,
+`quadW_polyTime`), and `kBoundQ_of` derives `KBoundG (quadW …)` from `SqueezeBound`,
 the quadratic size fit `SizeFitQ` (that is `Con.SizeBoundsQuadStatement`), and `TBitBound`.
 
 Proved: `quadW_spec`, `quadW_polyTime`, `coreWOfG_polyTime`, **`coreWOfG_spec`**, `kBoundQ_of`,
@@ -207,7 +206,7 @@ theorem coreWOfG_spec (P : CorePieces) (budK budE : W → W) (H : W → Nat) (hs
   obtain ⟨hnt,hcon,hlab,hpts,hrec,hcert,hcpcv,hsq,hvert,hsort⟩ := hs
   intro x src hx
   obtain ⟨o,ho⟩ := reference_some H hx
-  -- CON facts about o
+  -- Constructor facts about o
   obtain ⟨p,hp,_,hn,_,_,_,_,hflen,_,hcheck,_,hdom,hstore,_⟩ :=
     Con.construct_spec x src hx (SectionB.FiniteSchedule.compressionBits (H x))
       (1/SectionC.DyadicBounds.power (SectionB.FiniteSchedule.reliefExponent (H x)))
@@ -338,7 +337,7 @@ theorem kBoundQ_exists (c d cT dT : Nat) (H : W → Nat) (hq : SqueezeBound c d)
   obtain ⟨cS,dS,hf⟩ := sizeFitQ_of_statement hs
   exact ⟨_,_,kBoundQ_of c d cS dS cT dT H hq (hf H) ht⟩
 
-/-! ## The constructor at HGT's height (generic budgets) -/
+/-! ## The constructor at the coefficient height (generic budgets) -/
 
 def bodyWG (P : CorePieces) (budK budE : W → W) : W → W :=
   bodyWOf 528 1413866 Ext.heightW (coreWOfG P budK budE)
@@ -354,7 +353,7 @@ theorem bodyWG_meaning (P : CorePieces) (budK budE : W → W) (hs : P.AllSpecs' 
     (fun x _ _ => Ext.heightW_value_all x) (fun x _ _ => Ext.coeffHeight_le_linear x)
     (coreWOfG_spec P budK budE Ext.coeffHeight hs hk hfit)
 
-/-- **REG's three obligations of `Interface.reduction_from_contract`** (generic budgets). -/
+/-- **The three constructor obligations of `Interface.reduction_from_contract`** (generic budgets). -/
 theorem reg_contractG (P : CorePieces) (budK budE : W → W) (hp : P.AllPolyTime)
     (hK : PolyTime budK) (hE : PolyTime budE) (hs : P.AllSpecs' Ext.coeffHeight)
     (hk : KBoundG budK Ext.coeffHeight) (hfit : EvalFitG P.constructW budE Ext.coeffHeight) :

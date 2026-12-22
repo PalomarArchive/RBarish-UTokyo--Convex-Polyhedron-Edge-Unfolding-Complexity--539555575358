@@ -13,14 +13,14 @@ Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.PropW.Statement`, namespace `ConvexUnfolding.SectionI.PropW`.
 
-This module contains **definitions only** (no theorem): the objects and the four statements that the
-component proves in the later modules (see the design notes):
+This module contains **definitions only** (no theorem): the objects and the four statements that
+later modules prove:
 
 * G3 (per-face shape-ratio expansion of the final body): `footRatio`, `finalRatio`, `firstRatio`,
   `g3Const`, `FaceAlgebraStatement` (generic, square-root free), `FinalFaceStatement` (the final body of
   `Con.reference H x`, every facet);
-* G2 (reference heights and box certificates): `FixedHeightStatement` (Lemma 3 of
-  the design notes for the Lean `Con.refPoint` of the 901 fixed vertices, in the closed form of the certified table), `BaselineOK` (Lemma 3 item 1), `RowPoly` and its Lemma 5 quantities,
+* G2 (reference heights and box certificates): `FixedHeightStatement` (Lemma 3 for
+  the Lean `Con.refPoint` of the 901 fixed vertices, in the closed form of the certified table), `BaselineOK` (Lemma 3 item 1), `RowPoly` and its Lemma 5 quantities,
   `RowLowerStatement`, `rowCertOK`.
 
 Nothing is proved here. -/
@@ -137,7 +137,7 @@ def BaselineOK (T i : Nat) (t : Rat) : Prop :=
   nu*(baselineLoad i:Rat)+eta T-eta T/power 60<baselineLambda i*(t/power 350*(t/power 350)/baselineFactor i) ∧
   baselineLambda i*(t/power 350*(t/power 350)/baselineFactor i)≤nu*(baselineLoad i:Rat)+eta T
 
-/-- Window of the source curvature `W` (prose: `3ν − (256/10^6) η ≤ W ≤ 3ν`). -/
+/-- Window of the source curvature `W` (`3ν − (256/10^6) η ≤ W ≤ 3ν`). -/
 def WWindow (T : Nat) (Wv : Rat) : Prop := 3*nu-(256/1000000)*eta T≤Wv ∧ Wv≤3*nu
 
 /-- A row polynomial in the Lean box parameters: `c + q0 t0² + q1 t1² + q2 t2² + q3 t3² + kw W`. -/
@@ -153,7 +153,7 @@ structure RowPoly where
 def RowPoly.eval (R : RowPoly) (t0 t1 t2 t3 Wv : Rat) : Rat :=
   R.c+R.q0*(t0*t0)+R.q1*(t1*t1)+R.q2*(t2*t2)+R.q3*(t3*t3)+R.kw*Wv
 
-/-- `b_i = q_i 2^700 c_i/λ_i` (prose `b_i = q_i c_i/λ_i` in the relief variable `r_i = t_i/2^350`). -/
+/-- `b_i = q_i 2^700 c_i/λ_i` (`b_i = q_i c_i/λ_i` in the relief variable `r_i = t_i/2^350`). -/
 def bCoef (q : Rat) (i : Nat) : Rat := q*power 700*baselineFactor i/baselineLambda i
 def RowPoly.b0 (R : RowPoly) : Rat := bCoef R.q0 0
 def RowPoly.b1 (R : RowPoly) : Rat := bCoef R.q1 1
@@ -175,7 +175,7 @@ def RowLowerStatement : Prop :=
   ∀ (R : RowPoly) (T : Nat) (t0 t1 t2 Wv : Rat), 1≤T → BaselineOK T 0 t0 → BaselineOK T 1 t1 →
     BaselineOK T 2 t2 → WWindow T Wv → 0≤R.K → 0<R.mLo → eta T*R.mLo≤R.eval t0 t1 t2 (1/(T:Rat)) Wv
 
-/-- The margin `μ = 2^-1997` of the design notes (6.1). -/
+/-- The margin `μ = 2^-1997`. -/
 def muC : Rat := 1/power 1997
 
 /-- Kernel-decidable certificate: either the `η·m` branch with `m ≥ 2^-1391`, or a pure `t3²` row with

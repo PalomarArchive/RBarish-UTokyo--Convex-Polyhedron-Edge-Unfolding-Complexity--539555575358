@@ -8,7 +8,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 # A stop-free descendant component for each actual root, before D2
 
 An owned source cannot lead to another root. A baseline spoke incident to
-the root ends at a vertex with at most one cut neighbour by D4. D1 leaves
+the root ends at a vertex with at most one cut neighbor by D4. D1 leaves
 the own-guard helpers as the remaining route from the root to the stopping
 set. Every such route first meets the unique stopping corner of the local
 cut component. Removing the first edge toward this corner disconnects it.

@@ -18,12 +18,13 @@ are the already-filtered inputs (Python skips selected hinges that do not have b
 Proved here, for every `n`, every vertex predicate `V` and every pair list `es` whose pairs
 have both ends `< n` and in `V` (with `Vl = (List.range n).filter V`):
 
-* `treeParts_eq_uf`: `treeParts n V es = (ufTreeParts n Vl es).map List.length`. * `uf_some_inv`: on success, Python blocks = connected components (`Reach (Adj es)`);
+* `treeParts_eq_uf`: `treeParts n V es = (ufTreeParts n Vl es).map List.length`;
+* `uf_some_inv`: on success, Python blocks = connected components (`Reach (Adj es)`);
 * `uf_some_label`: on success, two faces lie in one Python block iff they have the same
   label;
 * `roots_eq_minima`, `minima_congr`, `partIdx_eq_iff`, `partIdx_eq_idx`: the part index of a
   face in the Python output (`{f: i for i, part in enumerate(parts) for f in part}`) and the
-  roots of the labelling.
+  roots of the labeling.
 -/
 
 @[expose] public section
@@ -194,7 +195,7 @@ theorem J_skip (n : Nat) (rep : List Nat) (d : List (Nat × Nat)) (p : Nat × Na
       · exact reach_trans (reach_trans h1 (hsy h12)) h2
   · simp at hj
 
-/-! ### The totalised run (skips and counts redundant pairs) -/
+/-! ### The totalized run (skips and counts redundant pairs) -/
 
 def qfRun : List Nat → List (Nat × Nat) → List Nat × Nat
   | rep, [] => (rep, 0)
@@ -360,7 +361,7 @@ theorem minima_merge (c c' : Nat → Nat) (Vl : List Nat) (hnd : Vl.Nodup) (a b 
   rw [List.filter_congr hclaim]
   exact (filter_remove_one Vl hnd hMV hMM).symm
 
-/-- Counting through the totalised run: each joining pair removes one block. -/
+/-- Counting through the totalized run: each joining pair removes one block. -/
 theorem qf_count (n : Nat) (Vl : List Nat) (hnd : Vl.Nodup) (hVl : ∀ v, v∈Vl → v<n) :
     ∀ (es d : List (Nat × Nat)) (rep : List Nat), (∀ p, p∈es → p.1∈Vl ∧ p.2∈Vl) → J n rep d →
       (minima (ufFind (qfRun rep es).1) Vl).length+es.length=
@@ -392,7 +393,7 @@ theorem qf_count (n : Nat) (Vl : List Nat) (hnd : Vl.Nodup) (hVl : ∀ v, v∈Vl
             ufFind_map _ _ v (by have := hVl v hv; omega), relabel_eq _ _ _ _ hne])
         omega
 
-/-! ### Roots of the labelling are the block minima -/
+/-! ### Roots of the labeling are the block minima -/
 
 theorem roots_eq_minima (n : Nat) (V : Nat → Bool) (es : List (Nat × Nat))
     (hes : ∀ p, p∈es → p.1<n ∧ p.2<n ∧ V p.1=true ∧ V p.2=true) :

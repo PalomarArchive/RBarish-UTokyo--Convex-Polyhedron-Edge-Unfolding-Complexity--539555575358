@@ -366,7 +366,7 @@ theorem asmW_spec (x e : W) : asmW (pairWords x e)=asmWordOf (asmData (srcN x) e
     rw [tmplOf_take]
     exact instAll_spec (M+1) (by omega) e
 
-/-! ### The registered X2 and EXT acceptance with only X1 as a parameter -/
+/-! ### The registered X2 and exterior acceptance with only X1 as a parameter -/
 
 /-- **Registered X2**, on `pairWords x (pairWords bits e)`. -/
 def x2W : Word → Word := x2WOf asmW

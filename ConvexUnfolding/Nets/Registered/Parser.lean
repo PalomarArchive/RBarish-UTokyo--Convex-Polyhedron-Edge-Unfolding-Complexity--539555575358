@@ -30,7 +30,7 @@ Proved (every `PolyTime` on all input words):
   encoded list of literal words `pairWords [l.positive] v` with `value v = l.var`, `v` canonical;
 * `mN_spec`: `mN x = unary src.variables` on valid words.
 
-Only the success path is analysed: nothing is claimed about `srcClausesW` on malformed words
+Only the success path is analyzed: nothing is claimed about `srcClausesW` on malformed words
 except `PolyTime`.
 -/
 

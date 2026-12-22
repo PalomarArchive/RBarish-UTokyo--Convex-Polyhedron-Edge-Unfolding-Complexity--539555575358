@@ -7,8 +7,8 @@ public import Init
 
 The value of a digit list is read least significant digit first. Equal-length
 lists with digits strictly below the radix have equal values exactly when
-their digits agree. These lemmas are the arithmetic part of both the former
-base-four exact-one encoding and the simpler base-eight SAT encoding.
+their digits agree. These lemmas are the arithmetic part of the base-four
+exact-one encoding and of the base-eight SAT encoding.
 -/
 
 @[expose] public section

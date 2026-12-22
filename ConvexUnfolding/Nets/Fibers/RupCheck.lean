@@ -8,9 +8,8 @@ Released under Apache-2.0.
 
 Core Lean only, no imports.
 
-Purpose: a checked format for the guard-obstruction refutation (H1, Lemma H1.1 of
-the design notes) whose
-kernel replay is cheap. Clauses and hint lists are stored as *packed natural numbers*
+Purpose: a checked format for the guard-obstruction refutation (H1, Lemma H1.1 of the design
+notes) whose kernel replay is cheap. Clauses and hint lists are stored as *packed natural numbers*
 inside a few large `Nat` literals ("blocks"), so that the kernel works almost only with its
 GMP-accelerated `Nat` operations (`>>>`, `%`, `/`, `|||`, `testBit`); the set of literals
 falsified so far is a bitset `F : Nat`.
@@ -35,8 +34,9 @@ Proved here (no hypothesis beyond the stated ones):
 * `clauseAt_zero`: the packed empty clause is unsatisfiable.
 
 Nothing here is about geometry; nothing is assumed about the data. Correctness of a
-particular certificate is established only by a kernel evaluation of `rangeOK` (see the
-chunk modules `ConvexUnfolding.Nets.Fibers.GuardRup*`).
+particular certificate is established only by a kernel evaluation of the checker. The guard
+certificates are checked by the memoizing variant in `ConvexUnfolding.Nets.Guards.Checker`,
+which uses the literal semantics defined here.
 -/
 
 @[expose] public section

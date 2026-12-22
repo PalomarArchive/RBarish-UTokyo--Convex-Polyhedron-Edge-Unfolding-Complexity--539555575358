@@ -8,13 +8,13 @@ public import ConvexUnfolding.Nets.Registered.Adapters
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The registered X1 with REG2's vertex lookup and REG3's labels
+# The registered X1 with the registered vertex lookup and labels
 
 `x1W' constructW budE := x1WOf constructW (Reg2.vertWOf Reg3.labelsW) budE`. **Proved:**
 `x1W'_polyTime` (given `PolyTime constructW`, `PolyTime budE`) and `x1W'_meaning` (given
 `Reg.ConstructSpec constructW Ext.coeffHeight` and `X1W.X1RefFit constructW budE`); the vertex
-hypotheses are discharged by REG2's `vertWOf_spec'`/`vertWOf_polyTime` and REG3's
-`labelsW_specU`/`labelsW_polyTime`. Remaining parameters: REG's `constructW` and the budget `budE`.
+hypotheses are discharged by `vertWOf_spec'`/`vertWOf_polyTime` and
+`labelsW_specU`/`labelsW_polyTime`. Remaining parameters: `constructW` and the budget `budE`.
 -/
 
 @[expose] public section

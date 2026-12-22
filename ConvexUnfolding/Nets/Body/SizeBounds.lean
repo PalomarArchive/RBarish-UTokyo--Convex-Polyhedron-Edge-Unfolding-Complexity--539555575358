@@ -10,8 +10,8 @@ Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.Body.SizeBounds`, namespace `ConvexUnfolding.SectionI.Con`.
 
-* `SizeBoundsStatement`: the design notes `size_bounds` statement, as a `Prop` (so that REG
-  can take it as an explicit hypothesis).
+* `SizeBoundsStatement`: the linear `size_bounds` statement, as a `Prop` that can be
+  used as an explicit hypothesis.
 * `certificate_le`: if every facet of `fs` satisfies `FacetBound D E` (its coordinate annotations
   have domain `≤ D` and second exponent `≤ E`, its normal annotations domain `≤ D`, its sign
   conditions sign-domain `≤ D`), then `checkBody fs = some cert` has `cert.domain ≤ D` and
@@ -20,7 +20,6 @@ Module `ConvexUnfolding.Nets.Body.SizeBounds`, namespace `ConvexUnfolding.Sectio
 * `size_bounds_of_facet_bounds`: per-facet and per-vertex linear bounds imply `SizeBoundsStatement`.
 * `vertexCount_le`, `facets_length_le`: the vertex and facet counts are linear in `|x|`.
 
-See the design notes §4.
 -/
 
 @[expose] public section
@@ -34,7 +33,7 @@ open ConvexUnfolding.SectionC.LiteralStellarHistory
 open ConvexUnfolding.SectionI.Interface (W srcN srcT)
 open ConvexUnfolding.SectionD.BinarySourceAssembly (Output)
 
-/-- The design notes `size_bounds`, as a proposition. -/
+/-- The linear size bound, as a proposition. -/
 def SizeBoundsStatement : Prop :=
   ∃ c d : Nat, ∀ x src o (H : W → Nat), BinarySource.parse x=some src →
     reference H x=some o → o.certificate.error+o.certificate.domain+Cv o≤c*(x.length+H x)+d
@@ -213,13 +212,13 @@ theorem facets_length_le (H : W → Nat) (x : W) (o : Output) (hr : reference H 
     o.facets.length≤1798+24*x.length :=
   BinarySourceAssembly.actual_face_bound x _ _ o hr
 
-/-! ## Quadratic form (the linear form is contradicted by exact measurement)
+/-! ## Quadratic form
 
-The reference program measures
-`unsqueezed_height_bits` growing like `(N+7)·L` (slope in `L`: 18.9, 31.0, 55.4, 103.2 at
-`N = 12, 24, 48, 96`), i.e. `Cv = Θ(N·L)`; with `N ≤ 12|x|` and `L = 545H+3329` this is quadratic in
-`|x|+H`, so `SizeBoundsStatement` (linear) is expected to be false. The quadratic form below is the one
-REG should consume. -/
+In the reference program, `unsqueezed_height_bits` grows like `(N+7)·L` (slope in `L`: 18.9, 31.0,
+55.4, 103.2 at `N = 12, 24, 48, 96`), i.e. `Cv = Θ(N·L)`; with `N ≤ 12|x|` and `L = 545H+3329` this
+is quadratic in `|x|+H`. The registered constructor therefore uses the quadratic form below, which is
+proved as `size_bounds_quad` in `ConvexUnfolding.Nets.Body.SizeBoundsFinal`, and not the linear
+`SizeBoundsStatement`. -/
 
 /-- `size_bounds` with a quadratic right-hand side. -/
 def SizeBoundsQuadStatement : Prop :=

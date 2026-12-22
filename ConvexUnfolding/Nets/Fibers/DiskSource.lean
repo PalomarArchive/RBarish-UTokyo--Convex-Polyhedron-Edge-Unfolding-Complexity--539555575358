@@ -19,13 +19,13 @@ counterclockwise.
 Definitions:
 * `lfP N rest a b`: the face (full-mesh index) containing the directed edge `a → b` of the source
   patch, closed form; `rest a b` for the other directed edges (fixed part, not used here);
-* `prevS v`, `nbS N v`: the counterclockwise neighbour list of the source `v`:
+* `prevS v`, `nbS N v`: the counterclockwise neighbor list of the source `v`:
   `[P_k, X_0, A_{k+1}, X_1]` (interior) and `[P_{N−1}, X_0, X_1]` (terminal).
 
 Proved, for every `N` and every source `v = 285 + k`, `k < N`:
 * `lfP_src_face`: `lfP` returns a source face (`≤ 2N`) for each star edge;
 * `nbS_nodup`, `cyc_src` (**`Hol.Cyclic`: the star of every source is closed**),
-  `sym_src` (consecutive sources are mutual neighbours), `root_mem_nbS` (`X_0, X_1 ∈ nbS`),
+  `sym_src` (consecutive sources are mutual neighbors), `root_mem_nbS` (`X_0, X_1 ∈ nbS`),
   `not_src_root`;
 * `star_faces`: the value of `lfP` on every edge of the star (the explicit face indices),
   so that the corner bindings of a cut face can be read from `gen`.
@@ -63,7 +63,7 @@ def lfP (N : Nat) (rest : Nat → Nat → Nat) (a b : Nat) : Nat :=
 /-- The previous vertex of the source chain `X_2, A_0, A_1, …`. -/
 def prevS (v : Nat) : Nat := if v = 285 then 2 else v - 1
 
-/-- Counterclockwise neighbours of the source `v`. -/
+/-- Counterclockwise neighbors of the source `v`. -/
 def nbS (N v : Nat) : List Nat := if v + 1 < 285 + N then [prevS v, 0, v+1, 1] else [prevS v, 0, 1]
 
 theorem sf1 (N : Nat) (rest : Nat → Nat → Nat) (k : Nat) (hk : k < N) : lfP N rest 0 (285+k) = 2*k := by
@@ -163,7 +163,7 @@ theorem cyc_src (N : Nat) (rest : Nat → Nat → Nat) (k : Nat) (hk : k < N) :
     · show lfP N rest 1 (285+k) = lfP N rest (285+k) 0; rw [h4, h3]; split <;> omega
     · show lfP N rest (prevS (285+k)) (285+k) = lfP N rest (285+k) 1; rw [h6, h2]
 
-/-- Consecutive sources are mutual neighbours. -/
+/-- Consecutive sources are mutual neighbors. -/
 theorem sym_src (N k : Nat) (hk : k + 1 < N) :
     285+k+1 ∈ nbS N (285+k) ∧ 285+k ∈ nbS N (285+k+1) := by
   constructor

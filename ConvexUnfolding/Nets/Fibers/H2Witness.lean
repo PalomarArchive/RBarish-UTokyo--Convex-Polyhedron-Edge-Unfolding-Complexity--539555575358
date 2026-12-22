@@ -7,20 +7,20 @@ public import ConvexUnfolding.Nets.Fibers.H2Scores
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# FHT Theorem H2 (the cut-edge midpoint witness), with Theorem T as a parameter
+# Theorem H2 (the cut-edge midpoint witness), with Theorem T as a parameter
 
-FHT Theorem H2 (with P1 C2): at a cut edge `xy` with faces `L = (x,y,w)` and `Rt = (y,x,w')`
+Theorem H2: at a cut edge `xy` with faces `L = (x,y,w)` and `Rt = (y,x,w')`
 and the point `p = p_x + λ(p_y − p_x)` carried by both, the midpoint of the two developed copies
 of `p` is interior to both developed faces, so the unfolding overlaps. Its inputs are:
-Theorem T in corollary form (TT, the design notes (S3) `corT_i`, `corT_ii`), the
-cut-holonomy value `D1 = −q(p) ≥ μ/2` (FHT Lemma H2.1 with `Scores.h2_step`), and the side
-reserves `D0 > C` (FHT §5.2, (R-bits), (K-det)).
+Theorem T in corollary form (`corT_i`, `corT_ii`), the
+cut-holonomy value `D1 = −q(p) ≥ μ/2` (Lemma H2.1 with `Scores.h2_step`), and the side
+reserves `D0 > C` ((R-bits), (K-det)).
 
-**Theorem T is a parameter.** `CorT X Lay V Adm C Γ` is the positive half of TT's `corT_i`
-and `corT_ii` (S3) for the body development `X`, the flat layout `Lay` and the first-order field
-`V` (corner-value form, TT's `D1val`), for every admissible triple of barycentric weights
-(`Adm` stands for TT's side conditions: barycentric, `ℓ¹` mass and radius bounds). TT's module
-`ConvexUnfolding.Nets.TheoremT.Transfer` is not yet compiled; when it is, `CorT` is to be instantiated from it.
+**Theorem T is a parameter.** `CorT X Lay V Adm C Γ` is the positive half of `corT_i`
+and `corT_ii` for the body development `X`, the flat layout `Lay` and the first-order field
+`V` (corner-value form, `D1val`), for every admissible triple of barycentric weights
+(`Adm` stands for the side conditions: barycentric, `ℓ¹` mass and radius bounds). The module
+`ConvexUnfolding.Nets.TheoremT.CorTBridge` proves the cut-edge witness from Theorem T for the faces of the tree.
 
 Proved (no other hypothesis):
 * `orient_mid`, `interior_mid`, `overlap_of_mid`: the midpoint of two points is interior to a
@@ -29,7 +29,7 @@ Proved (no other hypothesis):
   the developed faces, `0 < λ < 1`, `Γ < D1` on both cut sides and `C < D0` on the four other
   sides, the two developed faces at the cut edge have a common interior point
   (`TheoremT.OverlapWitness`);
-* `cut_check_false`: with TT's proved overlap link `mask_check_false_of_overlap`, if `X` is a
+* `cut_check_false`: with the proved overlap link `mask_check_false_of_overlap`, if `X` is a
   `MaskUnfolding` of the mask then `MaskAdapter.check` rejects the mask.
 
 -/
@@ -87,7 +87,7 @@ theorem dval_orient (X : Nat → Triangle Rat) (f g : Nat) (wa wb wc : Rat × Ra
     Dval X f g wa wb wc = orient (carry (X f) wa) (carry (X f) wb) (carry (X g) wc) := by
   unfold Dval orient det sub; grind
 
-/-- **Theorem T, corollary form, positive half (parameter; TT (S3) `corT_i`, `corT_ii`).** -/
+/-- **Theorem T, corollary form, positive half (parameter; `corT_i`, `corT_ii`).** -/
 def CorT (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat)
     (Adm : Rat × Rat × Rat → Prop) (C Γ : Rat) : Prop :=
   (∀ f g wa wb wc, Adm wa → Adm wb → Adm wc → C < Dval Lay f g wa wb wc → 0 < Dval X f g wa wb wc) ∧
@@ -105,7 +105,7 @@ theorem orient_point_ca (t : Triangle Rat) (al be : Rat) (h : al + be = 1) :
     orient t.c t.a (carry t (al, be, 0)) = be * orient t.a t.b t.c := by
   unfold carry combination orient; simp only; grind
 
-/-- **FHT Theorem H2, the cut-edge witness (Theorem T as parameter).** `L` has corners
+/-- **Theorem H2, the cut-edge witness (Theorem T as parameter).** `L` has corners
 `(x, y, w)`, `Rt` has corners `(y, x, w')` in both the layout and the development; the point `p`
 has weights `wL = (1−λ, λ, 0)` in `L` and `wR = (λ, 1−λ, 0)` in `Rt`. -/
 theorem cut_witness (F : Nat) (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat)
@@ -160,7 +160,7 @@ theorem cut_witness (F : Nat) (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 
   · rw [o5]; grind
   · rw [o6]; grind
 
-/-- With TT's proved overlap link: a mask whose unfolding has such a cut edge is rejected. -/
+/-- With the proved overlap link: a mask whose unfolding has such a cut edge is rejected. -/
 theorem cut_check_false (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Rat)
     (hu : MaskUnfolding m mask X) (V : Nat → Fin 3 → Point Rat)
     (Adm : Rat × Rat × Rat → Prop) (C Γ : Rat) (hT : CorT X Lay V Adm C Γ)

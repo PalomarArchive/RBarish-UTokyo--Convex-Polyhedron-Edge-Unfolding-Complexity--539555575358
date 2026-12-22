@@ -59,7 +59,7 @@ theorem reflection_good (s : Rat) (f : GeoFacet) (h : PlaneGood s f) : PlaneGood
     reflected_tangent f.normal f.p0 f.p1 h.2.1⟩
 
 /-- The theorem concerns exactly the actually lifted face list, including the
-lower-face ordering and its normal pairing, rather than a relabelled body. -/
+lower-face ordering and its normal pairing, rather than a relabeled body. -/
 theorem actual_facets_values (u : Rat) (env : List Node) :
     (MacroCircuitLift.facets env).map (fun f => f.value u)=
       upperFacets (fun i => PointwiseEvaluation.value u (MacroCircuitLift.expressionAt env i)) ++

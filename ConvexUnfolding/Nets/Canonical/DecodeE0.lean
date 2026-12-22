@@ -15,12 +15,12 @@ Released under Apache-2.0.
 Proved here:
 
 * **`decode_e0 : ExteriorDecode.decode 1 e0 = true`** (tests D1–D7 of the unchanged `decode`). The 19 `treeParts` calls (13 guards, 3 baselines, upper, lower, all faces) and the
-  labellings used by D5/D6 are replaced by the kernel-checked certificates of
+  labelings used by D5/D6 are replaced by the kernel-checked certificates of
   `ConvexUnfolding.Nets.Canonical.DecodeData*` (`tp_cert`); the rest is evaluated by the kernel;
-* `decode_e0_all : ∀ N, 1 ≤ N → decode N e0 = true` (with EXT's `Ext.decode_indep`);
-* `canonical_extWOfP'`: Theorem B for EXT's `extWOfP` and CON's body with the hypothesis `hDec`
-  of `canonical_extWOfP` discharged; what remains are X1 (`hX1`) and X2 (`hX2`) and the
-  parameter-program meanings / `hParse`.
+* `decode_e0_all : ∀ N, 1 ≤ N → decode N e0 = true` (with `Ext.decode_indep`);
+* `canonical_extWOfP'`: Theorem B for `extWOfP` and the constructed body with the hypothesis `hDec`
+  of `canonical_extWOfP` discharged; its hypotheses are X1 (`hX1`), X2 (`hX2`), the
+  parameter-program meanings and `hParse`.
 -/
 
 @[expose] public section
@@ -58,7 +58,7 @@ theorem decode_e0 : decode 1 e0=true := by
 theorem decode_e0_all (N : Nat) (hN : 1≤N) : decode N e0=true := by
   rw [Ext.decode_indep N hN]; exact decode_e0
 
-/-- **Theorem B for EXT's decider and CON's body, `decode` discharged.** -/
+/-- **Theorem B for the exterior decider and the constructed body, `decode` discharged.** -/
 theorem canonical_extWOfP' (H : W → Nat) (x1 : W → W → Bool) (x1W x2W bodyW : W → W)
     (h1 : ∀x e, (x1W (pairWords x e)).headD false=x1 x e)
     (h2 : ∀x bits e, (x2W (pairWords x (pairWords bits e))).headD false=

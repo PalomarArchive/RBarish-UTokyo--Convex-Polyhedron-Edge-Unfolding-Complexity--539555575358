@@ -28,7 +28,7 @@ Proved:
 * `accepts_weak`, `acceptsPadded_weak`: strong acceptance implies weak acceptance;
 * `count_le : StrongTarget.count bits ≤ BinaryTarget.count bits`;
 * `padded_count_eq`, `accepted_padded_unique`, `count_positive_iff`,
-  `framework_count_eq`, `language_iff_framework_witness` (the strong analogues
+  `framework_count_eq`, `language_iff_framework_witness` (the strong analogs
   of the counting facts, used for NP and #P membership);
 * `accepts_iff` (**exact characterization**, any ordered field `K`): strong
   acceptance holds iff the mesh parses, the mask is a spanning tree of the dual

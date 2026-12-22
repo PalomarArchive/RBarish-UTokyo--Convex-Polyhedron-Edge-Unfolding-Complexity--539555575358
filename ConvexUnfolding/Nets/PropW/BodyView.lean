@@ -20,17 +20,17 @@ Proved here:
   of a hull share at most one edge);
 * `body_faces` (constructor body, valid word, `meshFromData` succeeding): the mesh has
   `nFaces N` faces; `actIdx N` is a bijection of `[0, nFaces N)` and the facet at `actIdx N f` is the
-  sorted label triple of face `f` of `fullFaces N` (CANB's identification, EXT's `bodyFaces`);
+  sorted label triple of face `f` of `fullFaces N` (`bodyFaces`);
 * `body_edge_of_label`: a label carried by exactly the two faces `q.1, q.2` of `fullFaces N` gives a
   body edge joining `actIdx N q.1` and `actIdx N q.2`;
-* `retained_label`: every retained pair of X2 is such a pair (exterior labels by CANB's
-  `incid_ext_two`, the hinge `(2, 285)` by CANB's `incid_src`);
+* `retained_label`: every retained pair of X2 is such a pair (exterior labels by
+  `incid_ext_two`, the hinge `(2, 285)` by `incid_src`);
 * **`wvalid_body`**: `WValid (meshOf (Con.bodyData H x)) (srcN x) e0 part` for both canonical parts,
   for every `H` and every valid `x`, assuming only `TheoremVSpec (Con.bodyData H)` (of which only
-  `meshFromData … isSome` is used; VAL);
-* **`comb_valid`**: the combinatorial half of CANB's `hX2` for every valid input:
+  `meshFromData … isSome` is used);
+* **`comb_valid`**: the combinatorial half of `hX2` for every valid input:
   `∃ parts, WComb (srcN x) e0 parts ∧ ∀ part ∈ parts, WValid …`;
-* **`x2_of_wgeom`**: CANB's `hX2` (`Ext.x2 (meshOf (Con.bodyData H x)) (srcN x) e0 = true` on every
+* **`x2_of_wgeom`**: `hX2` (`Ext.x2 (meshOf (Con.bodyData H x)) (srcN x) e0 = true` on every
   valid word) from `TheoremVSpec (Con.bodyData H)` and `WGeom` of the two explicit canonical parts.
 
 -/
@@ -330,7 +330,7 @@ theorem retained_label (N : Nat) (hN : 1≤N) (e : W) (q : Nat × Nat) (hq : q�
 
 theorem fixedL_nodup (N : Nat) : (fixedL N).Nodup := List.nodup_range.filter _
 
-/-- **Goal (2): `WValid` for both canonical parts**, for every `H` and valid `x`, from Theorem V. -/
+/-- **`WValid` for both canonical parts**, for every `H` and valid `x`, from Theorem V. -/
 theorem wvalid_body (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H)) (x : W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (part : List Nat) (hp : part∈partsN (srcN x)) :
     WValid (meshOf (Con.bodyData H x)) (srcN x) e0 part := by
@@ -366,7 +366,7 @@ theorem comb_valid (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H)) :
       ∀ part, part∈parts → WValid (meshOf (Con.bodyData H x)) (srcN x) e0 part :=
   fun x src hx => ⟨partsN (srcN x), wcomb_valid x src hx, fun part hp => wvalid_body H hV x src hx part hp⟩
 
-/-- **CANB's `hX2` from Theorem V and `WGeom` of the two explicit canonical parts.** -/
+/-- **`hX2` from Theorem V and `WGeom` of the two explicit canonical parts.** -/
 theorem x2_of_wgeom (H : W → Nat) (hV : TheoremVSpec (Con.bodyData H))
     (hG : ∀ x src, BinarySource.parse x=some src → ∀ part, part∈partsN (srcN x) →
       WGeom (meshOf (Con.bodyData H x)) (srcN x) e0 part) :

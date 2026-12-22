@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.FixedSupport.CertTable
 
 # Support rows of the actual inherited fixed geometry
 
-`fixed_support_of_rows` is the binding theorem of goal (b): for the actual macro
+`fixed_support_of_rows` is the binding theorem: for the actual macro
 execution, EVERY box relief `boxRelief (1/T) t0 t1 t2 ε ξ` (Theorem A box), the
 actual inherited fixed output `out` of `CyclicHistory.history`, and facets
 `out[i]`, `out[k]` with inherited labels `labels14[i] = t`, `labels14[k] = u`:
@@ -114,8 +114,8 @@ theorem actual_facet_table (env : List Node) (hrun : run [] MacroCircuitData.pro
     show RFacet.mk (fx.p0.map _) (fx.p1.map _) (fx.p2.map _)=_
     rw [ea,eb,ec]
 
-/-- Goal (b): certificate rows positive ⟹ the inherited support functional is
-strictly negative at every corner of another facet not labelled on the facet. -/
+/-- Certificate rows positive ⟹ the inherited support functional is
+strictly negative at every corner of another facet not labeled on the facet. -/
 theorem fixed_support_of_rows (env : List Node) (hrun : run [] MacroCircuitData.program=some env)
     (T t0 t1 t2 eps xi : Rat) (hT : 1≤T)
     (h0lo : (glob.f0n:Rat)/glob.f0d/T≤t0) (h0hi : t0<1/2)

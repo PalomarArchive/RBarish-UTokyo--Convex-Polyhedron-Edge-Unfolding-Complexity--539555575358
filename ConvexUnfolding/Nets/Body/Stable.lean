@@ -7,11 +7,11 @@ public import ConvexUnfolding.Nets.Heights.Congruence
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# `PointsStable` and `HeightsSelected` (HGT's CON facts) for every `H` and every word
+# `PointsStable` and `HeightsSelected` (the two constructor facts) for every `H` and every word
 
 Module `ConvexUnfolding.Nets.Body.Stable`, namespace `ConvexUnfolding.SectionI.Con.RefSem`.
 
-Proved, with HGT's exact definitions (`ConvexUnfolding.Nets.Heights.Congruence` §8):
+Proved, with the exact definitions (`ConvexUnfolding.Nets.Heights.Congruence` §8):
 
 * **`pointsStable : ∀ H x, Ext.PointsStable H x`**: at every non-source label the final reference
   `Con.reference H x` has the footprint of the preliminary reference `Con.preliminary x`;
@@ -22,9 +22,9 @@ Proved, with HGT's exact definitions (`ConvexUnfolding.Nets.Heights.Congruence` 
 
 Ingredients:
 * `fixedPt_xy`: the footprints of the label replay do not depend on the relief function;
-* `z_ptRun`, `heightsAt_eq`: the heights of the label replay, and HGT's `heightsAt`, are the
-  same fold `hrun` of HGT's `birthStep`;
-* `hrun_outside`, `hrun_agree` (a fold reads only the labels it has not yet overwritten);
+* `z_ptRun`, `heightsAt_eq`: the heights of the label replay, and `heightsAt`, are the
+  same fold `hrun` of `birthStep`;
+* `hrun_outside`, `hrun_agree` (a fold reads only the labels it has not overwritten);
 * four kernel checks on the inherited plan labels (`decide +kernel`, Nat comparisons only):
   the active births read only macro or earlier active labels, the 751 later births never read
   an active label, the two vertex sets are disjoint, and all active labels are `< 285`;
@@ -72,9 +72,9 @@ theorem fixedPt_xy (r r' : Nat → Rat) (w : Nat) :
     (fixedPt r w).x=(fixedPt r' w).x ∧ (fixedPt r w).y=(fixedPt r' w).y :=
   ptRun_xy r r' 0 plan macroPt macroPt (fun _ => ⟨rfl,rfl⟩) w
 
-/-! ## 2. Heights as a fold of HGT's `birthStep` -/
+/-! ## 2. Heights as a fold of `birthStep` -/
 
-/-- HGT's birth record `(vertex, parents, β)` of a recipe (as in `Ext.activeBirths`). -/
+/-- The birth record `(vertex, parents, β)` of a recipe (as in `Ext.activeBirths`). -/
 def bOf (rc : Recipe) : Nat × (Nat × Nat × Nat) × (Rat × Rat × Rat) :=
   let c := coefficientAt coefficients rc.coefficient rc.swap
   (rc.address.vertex,rc.address.parent,(c.b0,c.b1,c.b2))
@@ -84,7 +84,7 @@ def zItems (rr : Nat → Rat) : Nat → List Recipe → List ((Nat × (Nat × Na
   | _,[] => []
   | k,rc::rcs => (bOf rc,rr k)::zItems rr (k+1) rcs
 
-/-- The height fold of HGT's `birthStep`. -/
+/-- The height fold of `birthStep`. -/
 def hrun (H : Nat → Rat) (bs : List ((Nat × (Nat × Nat × Nat) × (Rat × Rat × Rat)) × Rat)) : Nat → Rat :=
   bs.foldl (fun H p => Ext.birthStep H p.1 p.2) H
 
@@ -161,7 +161,7 @@ theorem foldl_zipIdx (R : Nat → Rat) : ∀ (l : List Recipe) (k : Nat) (H : Na
     rw [List.map_cons,List.zipIdx_cons,List.foldl_cons,foldl_zipIdx R rcs (k+1)]
     rfl
 
-/-- HGT's `heightsAt` is the fold over the first 136 births. -/
+/-- `heightsAt` is the fold over the first 136 births. -/
 theorem heightsAt_eq (Hh R : Nat → Rat) : Ext.heightsAt Hh R=hrun Hh (zItems R 0 (plan.take 136)) := by
   have ha : Ext.activeBirths=(plan.take 136).map bOf := rfl
   unfold Ext.heightsAt
@@ -286,7 +286,7 @@ theorem not_late_of (u : Nat) (h : inLate u=false) : u∉lateVerts := by
 /-! ## 5. The core height identity (unshifted labels) -/
 
 /-- **Core identity.** If two relief functions agree on the births `k ≥ 136`, the heights of the
-second label replay are HGT's `heightsAt` of the first replay's heights at the second reliefs. -/
+second label replay are `heightsAt` of the first replay's heights at the second reliefs. -/
 theorem heights_core (r r' : Nat → Rat) (hr : ∀ k, 136≤k → r k=r' k) (w : Nat) :
     (fixedPt r' w).z=Ext.heightsAt (zOf (fixedPt r)) r' w := by
   have hsplit : plan=plan.take 136++plan.drop 136 := (List.take_append_drop 136 plan).symm
@@ -344,7 +344,7 @@ theorem heights_core (r r' : Nat → Rat) (hr : ∀ k, 136≤k → r k=r' k) (w 
       rw [hrun_outside IB _ w (by rw [vB]; exact hwl),hrun_outside IB _ w (by rw [vB]; exact hwl),
         hrun_outside IA' _ w (by rw [vA']; exact hw),hrun_outside IA _ w (by rw [vA]; exact hw)]
 
-/-! ## 6. Reliefs, shift, and the two CON facts -/
+/-! ## 6. Reliefs, shift, and the two constructor facts -/
 
 /-- `Con.relief N T ξ k` does not depend on `ξ` for the births `k ≥ 136`. -/
 theorem relief_late (N T : Nat) (xi : Rat) (k : Nat) (hk : 136≤k) :
@@ -399,7 +399,7 @@ theorem output_parse {x : W} {L : Nat} {xi : Rat} {o : Output}
     cases h'
   | some src => exact ⟨src,rfl⟩
 
-/-- **HGT's `PointsStable`, for every `H` and every word.** -/
+/-- **`PointsStable`, for every `H` and every word.** -/
 theorem pointsStable (H : W → Nat) (x : W) : Ext.PointsStable H x := by
   intro o o' ho ho' v hv
   obtain ⟨src,hx⟩ := output_parse ho
@@ -413,7 +413,7 @@ theorem pointsStable (H : W → Nat) (x : W) : Ext.PointsStable H x := by
     rw [toQ3_x,toQ3_x,toQ3_y,toQ3_y,ex,ey]
   · rw [refPoint_outside x src hx _ _ o' ho' v (by omega),refPoint_outside x src hx _ _ o ho v (by omega)]
 
-/-- **HGT's `HeightsSelected`, for every `H` and every word.** -/
+/-- **`HeightsSelected`, for every `H` and every word.** -/
 theorem heightsSelected (H : W → Nat) (x : W) : Ext.HeightsSelected H x := by
   intro o o' ho ho' v hv
   obtain ⟨src,hx⟩ := output_parse ho

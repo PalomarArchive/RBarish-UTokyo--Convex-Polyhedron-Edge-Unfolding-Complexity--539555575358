@@ -13,7 +13,7 @@ Module `ConvexUnfolding.Nets.Registered.ConstructWSpec` (split from
 
 Proved: `baseBlocks_length`, the word lemmas `histPartW_spec`, `srcPartW_spec`, `srcFacetsW_spec`,
 **`constructWOf_spec : ReliefWSpec reliefW H → SamplesWSpec samplesW H → ConstructSpec (constructWOf reliefW samplesW) H`**,
-`constructW_spec` and `constructW_polyTime` (REG3's `reliefW`).
+`constructW_spec` and `constructW_polyTime` (`reliefW`).
 -/
 
 @[expose] public section
@@ -243,7 +243,7 @@ theorem constructWOf_spec (reliefW samplesW : W → W) (H : W → Nat) (hr : Rel
     unfold fullRegs fixedFWs
     exact listRel_splice (lr_facetWords fixedRegs) hfrel
 
-/-- With REG3's unconditional `reliefW`. -/
+/-- With the unconditional `reliefW`. -/
 theorem constructW_spec (samplesW : W → W) (H : W → Nat) (hs : SamplesWSpec samplesW H) :
     ConstructSpec (constructWOf Reg3.reliefW samplesW) H :=
   constructWOf_spec _ _ H (Reg3.reliefW_spec H) hs

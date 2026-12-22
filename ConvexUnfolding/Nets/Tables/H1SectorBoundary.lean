@@ -45,11 +45,11 @@ private theorem h1_forest_no_parent_in_sector (par : Nat → Nat) (hpar : IsRimF
 
 theorem h1_sector_cut_exit (N : Nat) (m : List Bool) (j : Nat) (hj : j<13)
     (par : Nat → Nat) (hf : IsRimForest par) (hc : GuardCut N m j par)
-    (s z w : Nat) (hz : Sec par s z) (hn : w∈h1Neighbours z) (hw : ¬ Sec par s w)
+    (s z w : Nat) (hz : Sec par s z) (hn : w∈h1Neighbors z) (hw : ¬ Sec par s w)
     (hcut : ¬ KeptM N m (guardLabel N j z) (guardLabel N j w)) :
     w=3 ∧ par z=3 ∧ arcB z=(s==1) := by
   obtain ⟨hz',hz3⟩ := sec_helper hz
-  obtain ⟨hw71,_,hie⟩ := (h1_guard_neighbours z hz').2.2.2 w hn
+  obtain ⟨hw71,_,hie⟩ := (h1_guard_neighbors z hz').2.2.2 w hn
   have hi := (transfer_ie template_good (guard_relabel N j hj) hz'.2 hw71).mpr hie
   rcases (hc z w hz'.2 hw71).mp ⟨hi,hcut⟩ with ⟨_,hp⟩ | ⟨hw',hp⟩
   · cases hz with
@@ -63,12 +63,12 @@ theorem h1_sector_cut_exit (N : Nat) (m : List Bool) (j : Nat) (hj : j<13)
 
 private theorem h1_hub_spoke_kept (N : Nat) (m : List Bool) (j : Nat) (hj : j<13)
     (par : Nat → Nat) (hc : GuardCut N m j par) (s z : Nat)
-    (hpar : arcB (par 3) = !(s==1)) (hn : z ∈ h1Neighbours 3)
+    (hpar : arcB (par 3) = !(s==1)) (hn : z ∈ h1Neighbors 3)
     (ha : arcB z = (s==1)) (hz : ¬ Sec par s z) :
     KeptM N m (guardLabel N j 3) (guardLabel N j z) := by
   apply Classical.byContradiction
   intro hcut
-  obtain ⟨hz71,_,hie⟩ := (h1_guard_neighbours 3 ⟨by decide,by decide⟩).2.2.2 z hn
+  obtain ⟨hz71,_,hie⟩ := (h1_guard_neighbors 3 ⟨by decide,by decide⟩).2.2.2 z hn
   have hi := (transfer_ie template_good (guard_relabel N j hj) (by decide : 3<71) hz71).mpr hie
   rcases (hc 3 z (by decide) hz71).mp ⟨hi,hcut⟩ with ⟨_,hp⟩ | ⟨hzh,hp⟩
   · rw [hp,ha] at hpar
@@ -80,17 +80,17 @@ theorem h1_sector_holonomy (N : Nat) (m : List Bool) (j : Nat) (hj : j<13)
     (par : Nat → Nat) (hf : IsRimForest par) (hc : GuardCut N m j par) (s : Nat)
     (hpar : arcB (par 3) = !(s==1))
     (p : Nat → Point Rat) (u : Nat → Nat → Point Rat)
-    (hglue : ∀ z, IsHelper z → ∀ w ∈ h1Neighbours z,
+    (hglue : ∀ z, IsHelper z → ∀ w ∈ h1Neighbors z,
       KeptM N m (guardLabel N j z) (guardLabel N j w) →
       u (h1LeftFace z w) z = u (h1LeftFace w z) z ∧ u (h1LeftFace z w) w = u (h1LeftFace w z) w)
-    (hcomp : ∀ z, IsHelper z → ∀ w ∈ h1Neighbours z, IsHelper w → Hol.EdgeCompat p u h1LeftFace z w)
+    (hcomp : ∀ z, IsHelper z → ∀ w ∈ h1Neighbors z, IsHelper w → Hol.EdgeCompat p u h1LeftFace z w)
     (e : Point Rat) :
-    Hol.lsum (h1Neighbours 3) (fun z => if arcB z = (s==1) then
+    Hol.lsum (h1Neighbors 3) (fun z => if arcB z = (s==1) then
         Hol.Phi p u h1LeftFace e (p 3) 3 z else 0) =
-      Hol.qS p u h1LeftFace h1Neighbours (h1Sector par s) e (p 3) := by
+      Hol.qS p u h1LeftFace h1Neighbors (h1Sector par s) e (p 3) := by
   classical
   let S := h1Sector par s
-  let nb := h1Neighbours
+  let nb := h1Neighbors
   let φ := Hol.Phi p u h1LeftFace e (p 3)
   have hS : S.Nodup := (show (List.range' 3 68).Nodup by decide).filter _
   have mem (z : Nat) : z∈S ↔ Sec par s z := h1_sector_mem par s z
@@ -98,7 +98,7 @@ theorem h1_sector_holonomy (N : Nat) (m : List Bool) (j : Nat) (hj : j<13)
   have h3 : IsHelper 3 := ⟨by decide,by decide⟩
   have no3 : 3∉S := fun h => sec_three ((mem 3).mp h)
   have symm (z w : Nat) (h : IsHelper z) (hn : w∈nb z) (h' : IsHelper w) : z∈nb w :=
-    ((h1_guard_neighbours z h).2.2.2 w hn).2.1 h'
+    ((h1_guard_neighbors z h).2.2.2 w hn).2.1 h'
   have zero_of_keep (z w : Nat) (h : IsHelper z) (hn : w∈nb z)
       (hk : KeptM N m (guardLabel N j z) (guardLabel N j w)) : φ z w=0 :=
     Hol.hinge_zero p u h1LeftFace e (p 3) z w (hglue z h w hn hk).1 (hglue z h w hn hk).2
@@ -118,7 +118,7 @@ theorem h1_sector_holonomy (N : Nat) (m : List Bool) (j : Nat) (hj : j<13)
             exact h3w (h1_sector_cut_exit N m j hj par hf hc s z w ((mem z).mp h) hn
               (fun hsec => hw ((mem w).mpr hsec)) hnkeep).1
           simp [hw,h3w,zero_of_keep z w (hz z h) hn hk,Rat.add_zero]
-    have hnd := (h1_guard_neighbours z (hz z h)).1
+    have hnd := (h1_guard_neighbors z (hz z h)).1
     rw [Hol.lsum_congr _ _ _ full,Hol.lsum_add,Hol.lsum_filter_swap (nb z) S hnd hS,
       Hol.lsum_ite_eq (nb z) hnd 3]
     by_cases hzn : 3∈nb z
@@ -145,7 +145,7 @@ theorem h1_sector_holonomy (N : Nat) (m : List Bool) (j : Nat) (hj : j<13)
     rw [← Hol.lsum_neg]
     apply Hol.lsum_congr
     intro z h
-    have eq := Hol.star_sum p u h1LeftFace e (p 3) z (nb z) (h1_guard_neighbours z (hz z h)).2.2.1
+    have eq := Hol.star_sum p u h1LeftFace e (p 3) z (nb z) (h1_guard_neighbors z (hz z h)).2.2.1
     change Hol.lsum (nb z) (Hol.Phi p u h1LeftFace e (p 3) z) = _
     rw [eq]
     grind
@@ -167,7 +167,7 @@ theorem h1_sector_holonomy (N : Nat) (m : List Bool) (j : Nat) (hj : j<13)
         simp [hs,ha,zero_of_keep 3 z h3 hn hk]
       · simp [hs,ha]
   rw [Hol.lsum_congr _ _ _ split,Hol.lsum_add,cancel,Rat.zero_add,
-    Hol.lsum_filter_swap S (nb 3) hS (h1_guard_neighbours 3 h3).1,
+    Hol.lsum_filter_swap S (nb 3) hS (h1_guard_neighbors 3 h3).1,
     Hol.lsum_congr _ _ _ harc,Hol.lsum_neg] at star
   grind only
 
@@ -175,10 +175,10 @@ theorem h1_sector_holonomy (N : Nat) (m : List Bool) (j : Nat) (hj : j<13)
 The two complementary arc sums are opposite differences of their hub displacements. -/
 theorem h1_arc_telescope (p : Nat → Point Rat) (u : Nat → Nat → Point Rat)
     (e : Point Rat) (s : Nat) :
-    Hol.lsum (h1Neighbours 3) (fun z => if arcB z=(s==1) then
+    Hol.lsum (h1Neighbors 3) (fun z => if arcB z=(s==1) then
       Hol.Phi p u h1LeftFace e (p 3) 3 z else 0) =
       (if s==1 then -1 else 1 : Rat)*det e (sub (u 38 3) (u 2 3)) := by
-  have hnp : h1Neighbours 3 = [2,0,4,5,1,11,17,14,15,48,49,47,16,50,52,51] := by decide +kernel
+  have hnp : h1Neighbors 3 = [2,0,4,5,1,11,17,14,15,48,49,47,16,50,52,51] := by decide +kernel
   have key (z) : Hol.Phi p u h1LeftFace e (p 3) 3 z =
       det e (u (h1LeftFace z 3) 3) - det e (u (h1LeftFace 3 z) 3) := by
     simp only [Hol.Phi,Hol.sigS,sub,dot,Rat.sub_self,Rat.mul_zero,Rat.add_zero]

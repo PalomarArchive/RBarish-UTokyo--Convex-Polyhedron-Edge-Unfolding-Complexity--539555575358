@@ -7,7 +7,7 @@ public import ConvexUnfolding.Polyhedron.AnalyticCircuit
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# SSA foundation for the registered `construct` (item 2: `constructW`)
+# SSA foundation for the registered `construct` (`constructW`)
 
 Module `ConvexUnfolding.Nets.Registered.SSA`.
 
@@ -28,12 +28,12 @@ generic, input-independent part of that compilation:
   and `annotate (t.subst σ)` succeeds (no zero-jet inverse), then running the compiled
   instructions extends the nodes and the result register holds exactly `t.subst σ`.
 
-How the pieces will be used: the fixed macro circuit `MacroCircuitData.program` is the literal
-prefix (CON's `construct_spec` gives `run [] program = some o.environment`). The initial keyed
+How the pieces are used: the fixed macro circuit `MacroCircuitData.program` is the literal
+prefix (`construct_spec` gives `run [] program = some o.environment`). The initial keyed
 store is given by register indices (`MacroCircuitData.pointRegisters`, `normalRegisters`). Every
 birth of `KeyedInterpreter.history (fixedOperations n relief)` is one template (`birthPoint`,
 `side*.normal` as `VExpr` over the 12 parent registers, with the constants `b0 b1 b2 R`), compiled
-at the current program length. The relief values enter only as `const` leaves. Not yet done:
+at the current program length. The relief values enter only as `const` leaves. Not covered here:
 the templates for `scalar`/`apex` and their substitution lemmas, the shadow keyed store, the
 source overlay, `readFaces`, the registered versions, and `ConstructSpec`.
 -/

@@ -9,12 +9,11 @@ Released under Apache-2.0.
 # Rim forests of the template satisfy the structural clauses (Lemma H1.1, combinatorial part)
 
 A *rim forest* of the 71-vertex template (`IsRimForest par`) assigns to every helper `z`
-(`3 ≤ z < 71`) a parent `par z` among its template neighbours, such that some height function
+(`3 ≤ z < 71`) a parent `par z` among its template neighbors, such that some height function
 decreases along parent edges (so iterating `par` from a helper reaches a corner `0, 1, 2`).
-This is the cut forest of Lemma H1.1 of
-the design notes, §6.1 (and
-`IsRimForest` of the Dürer formalisation); that the cut edges of a spanning tree of the dual graph
-of the 137 faces form such a forest (Lemma H2.1 there) is **not** proved here.
+This is the cut forest of Lemma H1.1 of the design notes (and `IsRimForest` of the Dürer
+formalization); that the cut edges of a spanning tree of the dual graph of the 137 faces form such
+a forest is proved in `ConvexUnfolding.Nets.Guards.TemplateForest`.
 
 Its truth assignment `forestAsg par` on names (see `ConvexUnfolding.Nets.Guards.GuardFormula`): `P_z_w` iff
 `par z = w`; `D_z_x` iff `x` is a proper helper ancestor of `z` (`Anc par x z`); `R_z_r` iff the

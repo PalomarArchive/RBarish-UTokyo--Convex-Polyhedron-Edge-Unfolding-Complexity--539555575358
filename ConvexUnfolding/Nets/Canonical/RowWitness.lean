@@ -9,7 +9,7 @@ Released under Apache-2.0.
 # Row checks on a proved recurrence table
 
 The finite row tests include every face/corner bound needed to substitute a
-locally certified table into the unchanged W4 slot checker.
+locally certified table into the slot checker.
 -/
 
 @[expose] public section

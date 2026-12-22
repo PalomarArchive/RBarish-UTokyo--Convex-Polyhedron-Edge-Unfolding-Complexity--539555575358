@@ -59,7 +59,7 @@ theorem edge_beq_map (g : Nat → Nat) (S : List Nat) (hinj : ∀ x, x∈S → �
     · exact Or.inl ⟨rfl, rfl⟩
     · exact Or.inr ⟨rfl, rfl⟩
 
-/-- An injective relabelling keeps the incidence of a face with an edge. -/
+/-- An injective relabeling keeps the incidence of a face with an edge. -/
 theorem hasEdge_map (g : Nat → Nat) (S : List Nat) (hinj : ∀ x, x∈S → ∀ y, y∈S → g x=g y → x=y)
     (t : Tri) (ht : ∀ v, v∈triList t → v∈S) (u v : Nat) (hu : u∈S) (hv : v∈S) :
     hasEdge (g t.1, g t.2.1, g t.2.2) (edgeOf (g u) (g v))=hasEdge t (edgeOf u v) := by

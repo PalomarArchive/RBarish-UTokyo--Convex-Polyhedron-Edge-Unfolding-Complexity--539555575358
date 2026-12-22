@@ -22,18 +22,18 @@ public import ConvexUnfolding.Nets.Guards.Chunk16
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The frozen guard CNF is unsatisfiable (assembly of the 17 chunk checks)
+# The fixed guard CNF is unsatisfiable (assembly of the 17 chunk checks)
 
 Proved here:
 * `guard_cert_ranges : rangeR craw hraw 53094 22095 = true` (the chunk theorems chained with
   `Checker.rangeR_append`; no new kernel evaluation of the checker);
 * `guard_empty : craw 75188 = 0` (the last lemma is the empty clause);
-* `guard_cnf_unsat : ∀ a, ∃ i < numCnf, clauseSat a (guardCnf i) = false`: the frozen CNF
+* `guard_cnf_unsat : ∀ a, ∃ i < numCnf, clauseSat a (guardCnf i) = false`: the fixed CNF
   `full_guard_netless.cnf`, held as Lean data
   `guardCnf i = clauseAt craw i`, has no satisfying assignment.
 
-That `guardCnf` is the frozen DIMACS file (clause `i` = line `i+1`, literal codes `2v`, `2v+1`) is
-checked by the reference program (also checks the file hash); that it is the
+That `guardCnf` is the fixed DIMACS file (clause `i` = line `i+1`, literal codes `2v`, `2v+1`) is
+checked by the reference program; that it is the
 clause list of the stated rim-forest template generator is the kernel theorem of `ConvexUnfolding.Nets.Guards.CnfGen`.
 -/
 
@@ -79,7 +79,7 @@ theorem guard_cert_ranges : rangeR craw hraw 53094 22095 = true := by
 
 theorem guard_empty : craw 75188 = 0 := by decide +kernel
 
-/-- **The frozen guard CNF is unsatisfiable.** -/
+/-- **The fixed guard CNF is unsatisfiable.** -/
 theorem guard_cnf_unsat (a : Nat → Bool) : ∃ i, i < numCnf ∧ clauseSat a (guardCnf i) = false :=
   unsat_of_range craw hraw 53094 22095 guard_cert_ranges (by decide) guard_empty a
 

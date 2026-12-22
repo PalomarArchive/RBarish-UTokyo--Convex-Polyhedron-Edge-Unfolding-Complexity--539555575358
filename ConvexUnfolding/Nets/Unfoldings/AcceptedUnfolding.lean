@@ -62,7 +62,7 @@ theorem mask_opposite_of_disjoint (m : Mesh) (mask : List Bool) (hm : MeshValid 
   · simpa only [Nondegenerate, hingeView, ha, hb] using hn1
   · simpa only [hingeView, ha, hb] using hviews
 
-/-- Acceptance alone supplies a rational unfolding of the original labelled mesh. -/
+/-- Acceptance alone supplies a rational unfolding of the original labeled mesh. -/
 theorem mask_unfolding_exists_of_check (m : Mesh) (mask : List Bool)
     (hc : MaskAdapter.check m mask = true) :
     ∃ q : Nat → Triangle Rat, MaskUnfolding m mask q := by

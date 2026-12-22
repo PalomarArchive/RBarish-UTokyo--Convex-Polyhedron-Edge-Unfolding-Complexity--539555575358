@@ -7,7 +7,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 # Recovering an anchored facet in the actual cyclic link
 
-The strict-hull vertex and edge lemmas identify the two neighbouring labels
+The strict-hull vertex and edge lemmas identify the two neighboring labels
 of a supported facet in the cyclic vertex link. Retaining the cycle index
 lets a developed fan start at its actual facet.
 -/
@@ -88,7 +88,7 @@ theorem supported_edge {vs : List Q3} {fs : List FacetLabel} (hf : ∀f, f∈fs 
 
 
 /-- For a strictly supported anchored triangular facet the two endpoints
-of the recovered cycle edge are its two physical neighbours. -/
+of the recovered cycle edge are its two physical neighbors. -/
 theorem facet_position {vs : List Q3} {fs : List FacetLabel} (hf : ∀f, f∈fs → FaceOK vs f)
     {a b c : Nat} {cyc : List Nat} (hc : LinkCycle fs a cyc)
     (hb : b<vs.length) (hcn : c<vs.length) (hab : a≠b) (hac : a≠c) (hbc : b≠c)

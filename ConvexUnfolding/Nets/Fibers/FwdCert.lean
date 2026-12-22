@@ -6,9 +6,9 @@ public import ConvexUnfolding.Nets.TheoremT.CorTBridge
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# First-order certificates and rejections (AMB Definition 7.1) through Corollary T
+# First-order certificates and rejections (Definition 7.1) through Corollary T
 
-AMB §7.2 (the design notes, Definition 7.1) compares a corner `c` of a face `g` with a
+Definition 7.1 compares a corner `c` of a face `g` with a
 line through two points `a, b` carried by a face `f`: type (s) if `|D0| ≥ δ_ref`, type (r) if
 `D0 = 0` and `|D1| ≥ μ_*`, with the sign that matters. A *certificate* is a line all of whose
 `g`-corners are of type (s)/(r) with the separating sign while the `f`-corners are weakly on the
@@ -16,8 +16,8 @@ other side in the layout; a *rejection* gives, for each of the twelve candidate 
 line or its parallel through the third corner, for the six edges), a corner of the other face of
 type (s)/(r) with the non-separating sign.
 
-Here everything is stated with TT's `Dval`, `D1val` and carried weights, and Corollary T enters
-as TT's `CorTF` (`ConvexUnfolding.Nets.TheoremT.ConBody`; positive half only, the negative half is derived by swapping
+Here everything is stated with `Dval`, `D1val` and carried weights, and Corollary T enters
+as `CorTF` (`ConvexUnfolding.Nets.TheoremT.ConBody`; positive half only, the negative half is derived by swapping
 the two line points, `dval_swap`, `d1val_swap`). Thresholds are parameters `ds` (for `δ_ref`)
 and `dr` (for `μ_*`); the transfer needs `C < ds` and `Γ < dr`.
 
@@ -26,18 +26,18 @@ Proved (only `propext`, `Classical.choice`, `Quot.sound`):
   development `X`;
 * `dval_self`: for barycentric weights, `Dval T f f wa wb wc = bdet wa wb wc · orient (T f)`
   (the development is affine on `f`, so `f`'s corners keep their sides);
-* `cert_disjoint`: a certificate and `CorTF` give `InteriorsDisjoint (X f) (X g)` (AMB §7.2,
-  "a certificate implies that the two triangles of `Dev(m)` have disjoint interiors");
+* `cert_disjoint`: a certificate and `CorTF` give `InteriorsDisjoint (X f) (X g)`
+  (a certificate implies that the two triangles of `Dev(m)` have disjoint interiors);
 * `rej_overlap`: a rejection, `CorTF` and the separating-axis converse `TriSAT` give a common
-  interior point (`OverlapWitness`), hence (`rej_check_false`, TT's
+  interior point (`OverlapWitness`), hence (`rej_check_false`,
   `mask_check_false_of_overlap`) `MaskAdapter.check = false`.
 
 Proof route: Farkas' lemma for the six strict edge inequalities of
 `TriangleDecision.constraints` (two variables), or the classical argument "a weakly separating
 line of two interior-disjoint triangles can be translated and rotated to a line parallel to an
 edge of one of them, which then is an edge line or the parallel through the opposite corner".
-Type (id) comparisons of Definition 7.1 are not modelled (no use of them is needed below).
-The global geometric NP/#P classification is **not** proved here.
+Type (id) comparisons of Definition 7.1 are not modeled (no use of them is needed below).
+The global NP/#P classification is proved in `ConvexUnfolding.Nets.Assembly.Classification`.
 -/
 
 @[expose] public section
@@ -122,7 +122,7 @@ theorem dval_self (T : Nat → Triangle Rat) (f : Nat) (wa wb wc : Wt) (ha : Bar
 
 /-! ## Certificates -/
 
-/-- **A first-order separating certificate** (AMB Definition 7.1, types (s), (r)): the line
+/-- **A first-order separating certificate** (Definition 7.1, types (s), (r)): the line
 `(wa, wb)` carried by `f`; every corner of `g` compares of type (s)/(r) with sign `s`; every
 corner of `f` lies weakly on the other side in the layout. -/
 def Cert (Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat) (f g : Nat) (wa wb : Wt)
@@ -136,7 +136,7 @@ theorem bary_U3 (w : Wt) (hw : w ∈ U3) : Bary w := by
   · show (0:Rat) + 1 + 0 = 1; rw [Rat.add_zero, Rat.zero_add]
   · show (0:Rat) + 0 + 1 = 1; rw [Rat.add_zero, Rat.zero_add]
 
-/-- **A certificate gives disjoint developed interiors** (AMB §7.2, via Corollary T). -/
+/-- **A certificate gives disjoint developed interiors** (via Corollary T). -/
 theorem cert_disjoint (F : Nat) (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat)
     (Adm : Wt → Prop) (C Γ : Rat) (hT : CorTF F X Lay V Adm C Γ) (f g : Nat) (hf : f < F) (hg : g < F)
     (wa wb : Wt) (hBa : Bary wa) (hBb : Bary wb) (hAa : Adm wa) (hAb : Adm wb)
@@ -218,7 +218,7 @@ def CandFail (Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat) (f g
   (∃ w ∈ U3, CompOK Lay V f g uvw.1 uvw.2.1 w 1 ds dr) ∧
   (∃ w ∈ U3, CompOK Lay V f g uvw.2.2 (parW uvw.1 uvw.2.1 uvw.2.2) w (-1) ds dr)
 
-/-- **A first-order rejection** (AMB Definition 7.1): all twelve candidates fail. -/
+/-- **A first-order rejection** (Definition 7.1): all twelve candidates fail. -/
 def Rejection (Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat) (f g : Nat) (ds dr : Rat) : Prop :=
   ∀ uvw ∈ edges3, CandFail Lay V f g uvw ds dr ∧ CandFail Lay V g f uvw ds dr
 
@@ -262,7 +262,7 @@ theorem candFail_X (F : Nat) (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 �
 /-- The six extra weights used by the parallel candidates. -/
 def P3 : List Wt := [parW e0 e1 e2, parW e1 e2 e0, parW e2 e0 e1]
 
-/-- **A rejection gives a common developed interior point** (AMB §7.2, via Corollary T and
+/-- **A rejection gives a common developed interior point** (via Corollary T and
 the separating-axis converse). -/
 theorem rej_overlap (F : Nat) (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 → Point Rat)
     (Adm : Wt → Prop) (C Γ : Rat) (hT : CorTF F X Lay V Adm C Γ) (f g : Nat) (hf : f < F) (hg : g < F)
@@ -294,7 +294,7 @@ theorem rej_overlap (F : Nat) (X Lay : Nat → Triangle Rat) (V : Nat → Fin 3 
   obtain ⟨p, hp1, hp2⟩ := hSAT (X f) (X g) hXf hXg ⟨a0, a1, a2, b0, b1, b2⟩
   exact ⟨f, g, p, hf, hg, hfg, hp1, hp2⟩
 
-/-- **A rejected pair makes `MaskAdapter.check` reject** (TT's `mask_check_false_of_overlap`). -/
+/-- **A rejected pair makes `MaskAdapter.check` reject** (`mask_check_false_of_overlap`). -/
 theorem rej_check_false (m : MaskAdapter.Mesh) (mask : List Bool) (X Lay : Nat → Triangle Rat)
     (hu : MaskUnfolding m mask X) (V : Nat → Fin 3 → Point Rat) (Adm : Wt → Prop) (C Γ : Rat)
     (hT : CorTF m.faces.length X Lay V Adm C Γ) (f g : Nat) (hf : f < m.faces.length)

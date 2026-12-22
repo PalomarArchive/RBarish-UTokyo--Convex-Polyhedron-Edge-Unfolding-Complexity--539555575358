@@ -15,9 +15,9 @@ namespace `ConvexUnfolding.SectionI.SizeBounds`.
 **Proved (no hypotheses):** `regBits_statement : Con.RegBitsStatement` — there are `c d` such that every
 subexpression `e'` of every circuit of `Con.facetExprs g` of every facet `g` of `reference H x` has
 `ratBits (value (squeezeOf k · squeezeOf k) e') ≤ c·(k + n²) + d`, `n = |x| + H x`, for every `k`.
-Assembled by CON's `regBits_of_split` from CON's `regBits_fixed` (fixed part, `ConvexUnfolding.Nets.Body.RegFinal`) and
+Assembled by `regBits_of_split` from `regBits_fixed` (fixed part, `ConvexUnfolding.Nets.Body.RegFinal`) and
 `source_reg_bits` (source part, `ConvexUnfolding.Nets.Heights.SourceRegBits`). `regBits_statement_explicit` gives the constants
-(the fixed-part ones are CON's closed recursions `pB 887`, `qB 887`, never evaluated).
+(the fixed-part ones are the closed recursions `pB 887`, `qB 887`, never evaluated).
 -/
 
 @[expose] public section
@@ -44,7 +44,7 @@ theorem regBits_statement_explicit : ∀ x src (H : Interface.W → Nat), Binary
       (Con.regBits_fixed_explicit x src H hx o hr cs hlen hcyc k g (List.mem_of_mem_drop hf) e he) ?_
     rw [Nat.add_mul]; omega
 
-/-- **`RegBitsStatement`** (the register-level statement for REG). -/
+/-- **`RegBitsStatement`** (the register-level statement for all facets). -/
 theorem regBits_statement : Con.RegBitsStatement := by
   obtain ⟨c1,d1,h1⟩ := Con.regBits_fixed
   exact Con.regBits_of_split c1 d1 2159394272 30950745 h1 source_reg_bits

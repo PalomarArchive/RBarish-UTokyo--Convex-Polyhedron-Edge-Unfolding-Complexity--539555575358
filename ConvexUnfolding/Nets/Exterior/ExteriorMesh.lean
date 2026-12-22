@@ -14,12 +14,12 @@ Released under Apache-2.0.
 # The exterior mesh, its labels and incidences; `hFrame` and `hLabels`
 
 Concrete Lean definitions, for every number
-`N` of sources, of the labelled mesh used by the design notes Section 1.3
+`N` of sources, of the labeled mesh used by the design notes (Section 1.3)
 and by the Python `ExteriorBlueprint`:
 
 * `extFaces N`: the 1797 source-free faces = the inherited literal
   reference face list `ReferenceOrderData.referenceArray` without its first face
-  `(0,1,2)`, relabelled by the inherited `sourceShift N`;
+  `(0,1,2)`, relabeled by the inherited `sourceShift N`;
 * `srcFaces N`: the source patch, the inherited emission
   `SourceRows.labels 2 285 N`; `fullFaces N = srcFaces N ++ extFaces N`;
 * `extEdges N` (Python `exterior_edges`), `srcEdge j` (label `3i+k`),
@@ -39,8 +39,8 @@ Proved here:
   strictly sorted lists of the edges (Python `sorted(set(...))`), `upper_spec`.
 
 The fixed `N = 0` facts are checked by kernel evaluation of Boolean checkers on the
-literal certificate data of `ExteriorMeshData` (`decide +kernel`, about 25 s of CPU in
-total on this machine); the passage to every `N` is by proof (the shift is strictly
+literal certificate data of `ExteriorMeshData` (`decide +kernel`); the
+passage to every `N` is by proof (the shift is strictly
 monotone and leaves labels below 285 fixed).
 
 -/

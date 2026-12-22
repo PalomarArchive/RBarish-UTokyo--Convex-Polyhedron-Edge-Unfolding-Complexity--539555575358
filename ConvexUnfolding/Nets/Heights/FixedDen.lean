@@ -18,11 +18,11 @@ Module `ConvexUnfolding.Nets.Heights.FixedDen`, namespace
 * `formRun_zero_d`: at `ξ = 0` the perturbation component `d` of every symbolic corner is `0`.
 * Kernel facts on the table (`dh_split`, `oddDh_lt`, `vtab_divOK`): `dh = 2^1096·oddDh` with
   `oddDh < 2^240`, every `h0` numerator is divisible by `2^658`, every `b_i` numerator by `2^746`.
-* **`fixed_heights_den`** (the statement HGT consumes): with
+* **`fixed_heights_den`** (the statement used by the height modules): with
   `fixedDen T := oddDh · T · 2^(2048 + 8·bitLength T)`, every fixed reference height of the
   preliminary-relief history (`relief N T 0`, i.e. `Con.preliminary`) times `fixedDen T` is an
   integer, and **`fixedDen_le`**: `fixedDen T ≤ 2^(9·bitLength T + 2288)`, i.e.
-  `log2 D_T ≤ 9·LT + 2288` (`C_D = 2288`; the script range for the true lcm is `[2284, 2287]`).
+  `log2 D_T ≤ 9·LT + 2288` (`C_D = 2288`).
 * `preliminary_fixed_heights_den`: the same for every fixed facet of `o` with
   `Con.preliminary x = some o` (corner jet values at `0`, which are `Con.refPoint` values).
 
@@ -231,7 +231,7 @@ theorem corner_den (T : Nat) (hT : 1≤T) (eps : Rat) (P : RPt HForm) (v : VRec)
   · exact isInt_mul (isInt_mul (isInt_nat _) (isInt_int _)) (isInt_nat _)
   · exact isInt_mul (isInt_mul (isInt_nat _) (isInt_int _)) (isInt_nat _)
 
-/-! ## The statements for HGT -/
+/-! ## The statements used by the height modules -/
 
 /-- **Common denominator of the fixed reference heights** (preliminary relief `ξ = 0`): every
 reference height of every facet of the actual fixed history, times `fixedDen T`, is an integer. -/

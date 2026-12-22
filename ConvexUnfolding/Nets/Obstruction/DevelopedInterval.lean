@@ -10,7 +10,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 # Apex-only contact in either orientation of a genuine unfolded target fan
 
 A shared spoke identifies consecutive vertices. Pairwise disjointness of
-immediate hinge neighbours forces the same orientation all along the path.
+immediate hinge neighbors forces the same orientation all along the path.
 One global reflection deals with the clockwise convention.
 -/
 

@@ -9,7 +9,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 # Transport of the four vertex-ray comparisons from one physical development
 
-A single nonoverlapping witness of the same labelled cut tree suffices for
+A single nonoverlapping witness of the same labeled cut tree suffices for
 every physical development in the strong endpoint, even when the root
 placements differ or are reflected. Face and corner labels stay in the
 original mesh during the finite comparisons.

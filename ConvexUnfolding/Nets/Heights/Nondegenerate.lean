@@ -16,7 +16,7 @@ namespace `ConvexUnfolding.SectionI.Ext`.
 The footprint points are those of the certified vertex table: label `w < 901` has
 `fpPt w = (x/dx, y/dx)` with `x, y` the integer fields of `Cert.vtab[w]` and `dx = Cert.glob.dx`.
 `FootprintAt P N` says that `P` places the source-free labels `sourceShift N w` there; this is
-the hypothesis `FootprintPoints` that REF owns (`refP (preliminary x)` at non-source labels
+the hypothesis `FootprintPoints` (`refP (preliminary x)` at non-source labels
 is the fixed footprint).
 Kernel checks (`decide +kernel`, Bool checkers on integer literals, two-level table lookups):
 * `tab_ok`: the generated table `fpChunks` (`ConvexUnfolding.Nets.Heights.FootprintData`) equals `Cert.vtab` on the
@@ -27,7 +27,7 @@ Kernel checks (`decide +kernel`, Bool checkers on integer literals, two-level ta
 
 Proved:
 * `layout_det_pos` (M3b): if `FootprintAt P N` and `decode N e = true`, then every one of the
-  1797 layout triangles of `layoutOf P N e` (exactly the triangle tested by X's `x1Of`) has
+  1797 layout triangles of `layoutOf P N e` (exactly the triangle tested by `x1Of`) has
   positive determinant. Upper faces keep their footprint triangle; a lower face is the rim
   reflection of its footprint triangle (`lower_face_layout`), and a reflection reverses the
   sign (`reflect_det`).
@@ -245,7 +245,7 @@ theorem faceOK_at (q : Nat) (hq : q<1797) : faceOK q (extFaces0.getD q (0,0,0))=
   rw [Nat.zero_add] at this
   rw [List.getD_eq_getElem?_getD,List.getElem?_eq_getElem hl]; exact this
 
-/-- The triangle tested by X's `x1Of` for the face `q`. -/
+/-- The triangle tested by `x1Of` for the face `q`. -/
 def layoutTri (P : Nat → Q2) (N : Nat) (e : List Bool) (q : Nat) : List Q2 :=
   (triList (lface (layoutOf P N e) q)).map (lP P N (layoutOf P N e))
 

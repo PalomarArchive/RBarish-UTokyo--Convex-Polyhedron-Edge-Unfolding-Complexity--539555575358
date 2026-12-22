@@ -12,7 +12,7 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.Heights.HeightUnary`,
 namespace `ConvexUnfolding.SectionI.Ext`.
 
-REG needs `H` in unary (the active-guard parameter `ξ = 2^-(2H+12)` has `2H+13` bits, and
+The registered program needs `H` in unary (the active-guard parameter `ξ = 2^-(2H+12)` has `2H+13` bits, and
 `ReliefSelection.Programs.xiW` reads `H` as the input length). `heightUW x` is the word
 `true^(coeffHeight x)`, computed as the registered iteration
 `iterateWith appendStep (constWord true^1413866) id`, where `appendStep w = w ++ true^528`

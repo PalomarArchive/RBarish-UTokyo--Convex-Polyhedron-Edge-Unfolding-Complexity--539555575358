@@ -18,7 +18,7 @@ Module `ConvexUnfolding.Nets.Validation.Transfer`.
 * `orient_scaleZ`: scaling third coordinates by `s` scales every orientation by `s`.
 * `strictTri_transfer`: a reference face with row gap `δ` (`GapTri`) is strictly supporting for
   physical points within `e` of the reference scaled to height `s`, provided `336·e·B² < s·δ`.
-  This is the determinant argument of [FHT] Theorem V (there with `2^12 eps`).
+  This is the determinant argument of Theorem V.
 * `hullCertificate_transfer`: a `GapCertificate` at the reference (gap rows, order, link
   cycles) and the same inequality give a `HullCertificate` for the physical points.
 
@@ -127,7 +127,7 @@ def GapTri (vs : List Q3) (a b c : Nat) (δ : Rat) : Prop :=
   (∀ x, x<vs.length → x≠a → x≠b → x≠c → δ≤ori vs a b c x) ∨
   (∀ x, x<vs.length → x≠a → x≠b → x≠c → ori vs a b c x≤-δ)
 
-/-- **Sign transfer ([FHT] Theorem V, proof).** If the physical points are within `e` per
+/-- **Sign transfer (Theorem V, proof).** If the physical points are within `e` per
 coordinate of the reference points scaled to height `s`, the scaled reference points are bounded
 by `B ≥ e`, and the reference row gap `δ` satisfies `336·e·B² < s·δ`, then each reference face
 with gap `δ` is strictly supporting for the physical points. -/

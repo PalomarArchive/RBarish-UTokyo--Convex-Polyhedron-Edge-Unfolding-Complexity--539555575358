@@ -5,10 +5,10 @@ public import ConvexUnfolding.Nets.Assembly.Common
 /-!
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
-# Weak unfolding: concrete conditional assembly and exact open list
+# Weak unfolding: concrete conditional assembly and its exact hypotheses
 
-Seven explicit hypotheses remain. These conditional theorems are not an unconditional
-classification. The counting conclusion spells out positive multiplicative, one-query
+The theorems have seven explicit hypotheses, which `ConvexUnfolding.Nets.Assembly.Classification`
+supplies. The counting conclusion spells out positive multiplicative, one-query
 hardness for every function in #P, without changing the inherited reduction convention.
 -/
 
@@ -42,7 +42,7 @@ theorem weak_reduction_of_open_hypotheses
     (Fib.ua_of_parts mesh weakExterior geo body_edgeCount body_check hDecoded hH2a hH2b hUa)
     hH2a hH2b (Fib.ub_of_forward mesh weakExterior geo body_check hUb)
 
-/-- The requested convention, still conditional on exactly the seven listed obligations. -/
+/-- The same convention, conditional on exactly the seven listed hypotheses. -/
 theorem weak_classification_of_open_hypotheses
     (hX1 : ∀ x src, BinarySource.parse x = some src → Ext.x1 height x CanB.e0 = true)
     (hX2 : ∀ x src, BinarySource.parse x = some src →
@@ -61,7 +61,7 @@ theorem weak_classification_of_open_hypotheses
   exact MultiplicativePolyReduction.precompose_parsimonious
     (CNSVerifier.Full.cns_sharpPComplete.2 f hf) hred
 
-/-- The inherited binary-metric corollary, with the same explicit open list. -/
+/-- The inherited binary-metric corollary, with the same explicit hypotheses. -/
 theorem weak_binaryMetric_classification_of_open_hypotheses
     (hX1 : ∀ x src, BinarySource.parse x = some src → Ext.x1 height x CanB.e0 = true)
     (hX2 : ∀ x src, BinarySource.parse x = some src →

@@ -24,8 +24,7 @@ input words, unconditionally.
 * `bitLenP`: the registered `int.bit_length` (`bitLenP_value`).
 
 The binary words of `N`, `T`, `H`, `A`, `A0`, `Cv`, `Cp` are inputs. Their registered computation
-from the source word is a matter for other components: `T` and the weights belong to REG, `H` to EXT, and
-`A`, `A0`, `Cp`, `Cv` to CON/REG. `N = 3r` is available from `triplesW` (unary `r`) via `lenP`.
+from the source word is in other modules. `N = 3r` is available from `triplesW` (unary `r`) via `lenP`.
 -/
 
 @[expose] public section
@@ -384,7 +383,7 @@ theorem xiW_represents (h : Word) : Represents (xiW h) (reliefParameter h.length
     unfold reliefParameter reliefExponent power
     push_cast; rfl
 
-/-- `N = 3 |r|` from a unary word (e.g. -/
+/-- `N = 3 |r|` from a unary word. -/
 def threeTimesLen (f : Word → Word) : Word → Word := mulP (cst 3) (lenP f)
 theorem threeTimesLen_value (f : Word → Word) (w : Word) :
     value (threeTimesLen f w)=3*(f w).length := by

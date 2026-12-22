@@ -55,7 +55,7 @@ def fullLabels (n : Nat) : List Labels := splice (fixedLabels n) (SourceRows.lab
 
 theorem reference_head : referenceArray.toList[0]?=some (0,1,2) := by rfl
 
-/-- Finite check over the frozen reference list. This only says the first
+/-- Finite check over the fixed reference list. This only says the first
 root is the unique retained fixed face with that unordered key. -/
 theorem reference_tail_nonroot :
     ∀q, q∈referenceArray.toList.drop 1 → ¬SameFace q (0,1,2) := by

@@ -95,7 +95,7 @@ theorem fixedWitness_sharpP (V : Machine) (c k : Nat) (check : Word → Word →
 /-- Counting Cook--Levin for every function in the actual registered #P class.
 The emitter is genuinely `PolyTime`; exact equality includes all tableau and
 one-hot variables and every accepting machine path. The separate conversion
-from foundation SAT words to CNS-v1 remains an explicit encoding obligation. -/
+from foundation SAT words to CNS-v1 is not part of this theorem. -/
 theorem sharpP_cookLevin {f : Word → Nat} (hf : InSharpP f) :
     ∃ V : Machine, ∃ wc wk rc rk,
       PolyTime (CookLevinEmitter.verifierWord V wc wk rc rk) ∧

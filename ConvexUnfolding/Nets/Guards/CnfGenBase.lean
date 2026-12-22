@@ -7,11 +7,11 @@ public import ConvexUnfolding.Nets.Guards.GuardFormula
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Renaming the frozen CNF to names
+# Renaming the fixed CNF to names
 
 Generated.
-Data: the frozen variable table (comment lines `c v name` of `full_guard_netless.cnf`) as two
-packed tables. Definitions: `ren`, `renClause i` (frozen clause `i` with variables renamed to
+Data: the fixed variable table (comment lines `c v name` of `full_guard_netless.cnf`) as two
+packed tables. Definitions: `ren`, `renClause i` (fixed clause `i` with variables renamed to
 names), the Boolean list equality `beqLL` and its soundness, `pieceOK`.
 -/
 
@@ -30,14 +30,14 @@ def varTbl1 : Nat :=
 /-- Cumulative clause counts of the helpers `3 … 71`. -/
 def zStartData : List Nat := [0, 2167, 3816, 4622, 5281, 7883, 9072, 9731, 10390, 13479, 14215, 14874, 16751, 17557, 18214, 19092, 19823, 22497, 23758, 24417, 25148, 25879, 26462, 26898, 27557, 28068, 28504, 29163, 29674, 30110, 30841, 31424, 31860, 32591, 33174, 33610, 34269, 34780, 35216, 35947, 36530, 36966, 37625, 38136, 38572, 39301, 39882, 40316, 40973, 41482, 41916, 42647, 43230, 43666, 44397, 44980, 45416, 46075, 46586, 47022, 47753, 48336, 48772, 49503, 50086, 50522, 51253, 51836, 52272]
 
-/-- Name of DIMACS variable `v` (`1 ≤ v ≤ 5269`), from the frozen comment table of the `.cnf` file. -/
+/-- Name of DIMACS variable `v` (`1 ≤ v ≤ 5269`), from the fixed comment table of the `.cnf` file. -/
 def varName (v : Nat) : Nat :=
   Nat.mod (Nat.shiftRight (cond (Nat.blt v 2700) varTbl0 varTbl1) (Nat.mul 17 (cond (Nat.blt v 2700) v (Nat.sub v 2700)))) 131072
 
 /-- Rename a DIMACS literal code to a named literal code. -/
 def ren (c : Nat) : Nat := 2 * varName (c / 2) + c % 2
 
-/-- Frozen clause `i`, renamed. -/
+/-- Fixed clause `i`, renamed. -/
 def renClause (i : Nat) : List Nat := (guardCnf i).map ren
 
 /-- Boolean equality of lists of lists of naturals. -/
@@ -67,7 +67,7 @@ theorem beqLL_eq : ∀ (x y : List (List Nat)), beqLL x y = true → x = y
   | [], _ :: _, h => by simp [beqLL] at h
   | _ :: _, [], h => by simp [beqLL] at h
 
-/-- Piece check: frozen clauses `s .. s+n-1`, renamed, are the list `G`. -/
+/-- Piece check: fixed clauses `s .. s+n-1`, renamed, are the list `G`. -/
 def pieceOK (s n : Nat) (G : List (List Nat)) : Bool := beqLL ((List.range' s n).map renClause) G
 
 theorem pieceOK_eq (s n : Nat) (G : List (List Nat)) (h : pieceOK s n G = true) :

@@ -11,7 +11,7 @@ Released under Apache-2.0.
 
 # The concrete body's labels, layout, and guard acyclicity
 
-The inherited `Fib.FwdC.realises_con` and `meshValid_con` are specialized using
+The inherited `Fib.FwdC.realizes_con` and `meshValid_con` are specialized using
 `Val.theoremV` at the concrete `Ext.coeffHeight`. The exact sorted edge-label
 equality and guard acyclicity are exported for downstream consumers.
 
@@ -41,10 +41,10 @@ theorem body_valid : TheoremVSpec data :=
   Val.theoremV Ext.coeffHeight Ext.coeffHeight_pos
 
 /-- The inherited layout theorem, with Theorem V discharged. -/
-theorem realises_layout (x : W) (src : BinarySource.Source)
+theorem realizes_layout (x : W) (src : BinarySource.Source)
     (hx : BinarySource.parse x = some src) :
-    CanB.RealisesLayout (mesh x) (srcN x) (layoutOf x) :=
-  Fib.FwdC.realises_con Ext.coeffHeight body_valid x src hx
+    CanB.RealizesLayout (mesh x) (srcN x) (layoutOf x) :=
+  Fib.FwdC.realizes_con Ext.coeffHeight body_valid x src hx
 
 /-- The inherited mesh-validity theorem, with Theorem V discharged. -/
 theorem mesh_valid (x : W) (src : BinarySource.Source)
@@ -61,12 +61,12 @@ theorem mesh_from_data (x : W) (src : BinarySource.Source)
   rfl
 
 /-- The actual facet labels realize the full reference-face list. -/
-theorem faces_realise (x : W) (src : BinarySource.Source)
+theorem faces_realize (x : W) (src : BinarySource.Source)
     (hx : BinarySource.parse x = some src) :
-    CanB.FacesRealise (BinaryTarget.faceLabels (data x)) (srcN x) := by
+    CanB.FacesRealize (BinaryTarget.faceLabels (data x)) (srcN x) := by
   obtain ⟨hhull, _, _, _⟩ := HullEdgeIncidence.meshFromData_decomposition
     (data x) (mesh x) (mesh_from_data x src hx)
-  exact CanB.facesRealise_of_perm _ _
+  exact CanB.facesRealize_of_perm _ _
     (HullFacetUniqueness.hullFacets_nodup _ _ hhull)
     (CanB.faceLabels_bodyData_perm Ext.coeffHeight x src hx)
 
@@ -78,22 +78,22 @@ theorem edge_labels (x : W) (src : BinarySource.Source)
     rw [srcN_of_parse hx]
     exact ExteriorCount.nSrc_pos x src hx
   exact CanB.edgeLabels_eq (data x) (mesh x) (mesh_from_data x src hx)
-    (srcN x) hN (faces_realise x src hx)
+    (srcN x) hN (faces_realize x src hx)
 
 /-- Every accepted mask on the concrete body has acyclic retained guard hinges. -/
 theorem guard_acyclic (x : W) (src : BinarySource.Source)
     (hx : BinarySource.parse x = some src) (mask : W)
     (hc : MaskAdapter.check (mesh x) mask = true) (j : Nat) :
     H1Cert.GuardAcyclic (srcN x) mask j :=
-  H1Cert.Acyc.guardAcyclic_of_check (realises_layout x src hx) hc j
+  H1Cert.Acyc.guardAcyclic_of_check (realizes_layout x src hx) hc j
 
 end
 end ConvexUnfolding.SectionJ.Labels
 
 #print axioms ConvexUnfolding.SectionJ.Labels.body_valid
-#print axioms ConvexUnfolding.SectionJ.Labels.realises_layout
+#print axioms ConvexUnfolding.SectionJ.Labels.realizes_layout
 #print axioms ConvexUnfolding.SectionJ.Labels.mesh_valid
 #print axioms ConvexUnfolding.SectionJ.Labels.mesh_from_data
-#print axioms ConvexUnfolding.SectionJ.Labels.faces_realise
+#print axioms ConvexUnfolding.SectionJ.Labels.faces_realize
 #print axioms ConvexUnfolding.SectionJ.Labels.edge_labels
 #print axioms ConvexUnfolding.SectionJ.Labels.guard_acyclic

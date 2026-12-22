@@ -118,7 +118,7 @@ theorem vertex_gram (N z : Nat) (hn : 1≤N) (hz : ST.Dom N z) (P : Nat → Q2) 
     Hol.kap P u (ST.lfR N) z (ST.nbAll N z)=
       Hol.lsum (ST.nbAll N z) (fun w => det2 (g (ST.lfR N w z)) (g (ST.lfR N z w))/2) := by
   intro g
-  refine labelled_star_gram P H u (ST.lfR N) z (ST.nbAll N z) (ST.disk_cyc N z hn hz).2
+  refine labeled_star_gram P H u (ST.lfR N) z (ST.nbAll N z) (ST.disk_cyc N z hn hz).2
     (2*N+1+561) (faceLabel N) (triangle N P) (fun q => gradient P H (CanB.FF N q))
     (triangle_corner N P) hnd ?_ hs ?_
   · intro w hw q hq

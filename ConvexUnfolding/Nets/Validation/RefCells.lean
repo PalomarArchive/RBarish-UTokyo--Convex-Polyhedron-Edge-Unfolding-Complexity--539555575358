@@ -11,20 +11,20 @@ Released under Apache-2.0.
 Module `ConvexUnfolding.Nets.Validation.RefCells`.
 
 Setting (all as hypotheses; `ConvexUnfolding.Nets.Validation.RefRows` supplies them for the actual construction):
-`P : Nat → Q3` (the reference vertex map), `out` (F's fixed output, with `FixedSupports out` and the
+`P : Nat → Q3` (the reference vertex map), `out` (the fixed output, with `FixedSupports out` and the
 strict cross support of the source samples `hts`), `hts` a `YOrder (rootY,0)` list of length `n`,
 and a cell list `C` such that every label `< 901+n` is a corner label of a cell of `C`, the points of
 a cell's labels are the corners of its facet at `u = 0`, and every cell is either
 * a **source cell** (`SrcCell`): labels in `SourceRows.labels 2 285 n`, reference corners given by
-  `srcPt`, F's support of the fixed points and the `VertexSupport` of the source vertices; or
+  `srcPt`, the support of the fixed points and the `VertexSupport` of the source vertices; or
 * a **fixed cell** (`FixCell`): a rotation of a non-parent facet `out[k]`, `k ≥ 1`, whose labels are
   the shifted rotated `labels14[k]`, and which carries no source label `285+i`, `i < n`.
 
 **What is proved.**
 * `vertex_class`: every label `v < 901+n` is either a source label with `P v` the sample point
-  `samplePoint hts[v-285]`, or a shifted `labels14` label `j` with `P v` F's `ECornerAt` corner;
+  `samplePoint hts[v-285]`, or a shifted `labels14` label `j` with `P v` `ECornerAt` corner;
 * `cells_inj`: `P` is injective on labels `< 901+n` (source samples: strictly decreasing `y`;
-  fixed/fixed: F's `corner_point_iff_label`; fixed/source: strict cross support, or the three roots);
+  fixed/fixed: `corner_point_iff_label`; fixed/source: strict cross support, or the three roots);
 * `cells_support`: every cell's facet at `u = 0` has `signedSide ≤ 0` at every `P v`, with equality
   exactly at its corners.
 

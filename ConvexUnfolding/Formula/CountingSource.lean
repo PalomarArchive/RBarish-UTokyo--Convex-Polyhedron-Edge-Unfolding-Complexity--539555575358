@@ -121,7 +121,7 @@ theorem scalar_solution_forces_complement (variables : List Nat) (hnd : variable
   have hh := append_eq_parts (by simpa using clauseDigits_length yes no hlen) hcols
   exact variable_complement hh.2
 
-/-- The previous decision-only empty-CNF YES instance has three target subsets. -/
+/-- The YES instance `[1,1,1]` with target one has three target subsets. -/
 theorem old_empty_instance_multiplicity :
     ([(true,false,false),(false,true,false),(false,false,true)].length=3) ∧
     (∀a b c : Bool, choose [1,1,1] [a,b,c]=1 ↔
@@ -133,7 +133,7 @@ theorem old_empty_instance_multiplicity :
     cases a <;> cases b <;> cases c <;> decide
 
 /-- A genuinely unique target subset is available if an empty-instance
-special case is used. The new Python constructor instead forces one dummy bit. -/
+special case is used. The Python constructor instead forces one dummy bit. -/
 theorem unique_empty_instance (a b c : Bool) :
     choose [1,2,6] [a,b,c]=3 ↔ a=true ∧ b=true ∧ c=false := by
   cases a <;> cases b <;> cases c <;> decide

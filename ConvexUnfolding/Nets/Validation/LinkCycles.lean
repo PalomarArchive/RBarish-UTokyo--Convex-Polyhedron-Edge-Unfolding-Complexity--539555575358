@@ -15,7 +15,7 @@ Module `ConvexUnfolding.Nets.Validation.LinkCycles`.
   triples `FL N` of `fullLabels N`, every vertex `a < 901 + N` has a `LinkCycle` in `fs`.
   There are three classes of vertex:
   - Fixed vertices (`3 ≤ a < 285` or `285+N ≤ a ≤ 900+N`): the kernel-checked cycles
-    `fixedCycles` of the frozen reference, pushed through the monotone injective `sourceShift N`
+    `fixedCycles` of the fixed reference, pushed through the monotone injective `sourceShift N`
     (`fixed_link`).
   - Roots `0, 1, 2`: the kernel-checked root path followed by the source chain `285, …, 284+N`
     (for root 2, followed by `285` only) (`root_link`).
@@ -507,7 +507,7 @@ theorem link_cycles (N : Nat) (hN : 1≤N) (fs : List FacetLabel) (hfs : fs.Perm
 
 /-! ## 6. (D) and (C) discharged in the reduction -/
 
-/-- The face labels of the frozen body are a permutation of the sorted triples of `fullLabels N`. -/
+/-- The face labels of the constructed body are a permutation of the sorted triples of `fullLabels N`. -/
 theorem faces_perm (H : Interface.W → Nat) (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) :
     ((Con.physicalBody H x).faces.map Prod.fst).Perm (FL (Interface.srcN x)) := by
@@ -538,7 +538,7 @@ theorem refList_length (H : Interface.W → Nat) (x : Interface.W) (src : Binary
   delta Con.vertexCount
   omega
 
-/-- **Theorem V reduced to (G), (B), (K)** (for every `H`): (D) and (C) are now theorems. -/
+/-- **Theorem V reduced to (G), (B), (K)** (for every `H`): (D) and (C) are theorems. -/
 theorem theoremV_of_gaps (H : Interface.W → Nat)
     (hrows : ∀ x src o, BinarySource.parse x=some src → Con.reference H x=some o →
       ∃ δ B : Rat,

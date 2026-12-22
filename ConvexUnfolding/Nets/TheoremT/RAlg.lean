@@ -15,7 +15,7 @@ For a face with footprint edges `u`, `v` and height differences `e`, `f`, all bo
 `|e|, |f| ≤ P`), with `Smin ≤ |u|²` and `Dmin ≤ det(u, v)`:
 
 * `n1_zOf_le`: `n1 (zOf u v) ≤ 2P²/Smin`;  `n1_cornerZ_le`: `n1 (cornerZ z k) ≤ 1 + n1 z` (so `Zc := ZcC P Smin`);
-* `wf_cinv_le`: if `u_i = w·u_p` (complex product; this is W's `hinge_recurrence`), `n1 u_i, n1 u_p ≤ P` and
+* `wf_cinv_le`: if `u_i = w·u_p` (complex product; this is `hinge_recurrence`), `n1 u_i, n1 u_p ≤ P` and
   `Smin ≤ |u_i|²`, then `|w|² ≠ 0` and `n1 (cinv w) ≤ WiC P Smin = 2P²/Smin`.
 
 Pure algebra; no data, no `decide`.

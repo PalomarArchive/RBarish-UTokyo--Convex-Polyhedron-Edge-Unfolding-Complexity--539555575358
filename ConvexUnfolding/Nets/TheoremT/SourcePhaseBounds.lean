@@ -14,7 +14,7 @@ The actual source sums and moments need not equal their nominal values. This
 module proves the affine identities and interval bounds for the existing
 `Ext.sourcePhases` at arbitrary actual aggregates. It does not identify these
 phases with the field of a full source tree; that is the separate geometric
-port-phase assertion of AMB Lemma 6.9.
+port-phase assertion of Lemma 6.9.
 -/
 
 @[expose] public section

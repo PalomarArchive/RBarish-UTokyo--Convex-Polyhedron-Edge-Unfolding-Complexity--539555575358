@@ -8,7 +8,7 @@ Released under Apache-2.0.
 
 # Concrete canonical view inputs and their bounds
 
-Each canonical part is an injective relabelling of one of the two fixed local
+Each canonical part is an injective relabeling of one of the two fixed local
 components. Its actual sorted face list lies in the physical body and has at
 most 1800 entries. The actual view validity and fixed-output facet bridge
 therefore need no additional combinatorial premises for these components.

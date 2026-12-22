@@ -6,14 +6,15 @@ public import ConvexUnfolding.Nets.Exterior.CrossAssembly
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Algebraic cores of ALL_MASK_BIJECTION Lemmas 6.1–6.2 on X's first-order field
+# Algebraic cores of Lemmas 6.1–6.2 on the first-order field
 
 Module `ConvexUnfolding.Nets.Heights.Transition`, namespace `ConvexUnfolding.SectionI.HGT`.
-All vector operations are X's (`Ext.add2`, `sub2`, `scale2`, `dot2`, `det2`, `J2`).
+The vector operations are those of `ConvexUnfolding.Nets.Exterior.CrossAssembly`
+(`Ext.add2`, `sub2`, `scale2`, `dot2`, `det2`, `J2`).
 
 Proved (no hypotheses beyond those displayed):
 
-* `gradient_dot`: X's `gradient P H f` interpolates the heights on the face: for a
+* `gradient_dot`: `gradient P H f` interpolates the heights on the face: for a
   nondegenerate face (`det ≠ 0`) and any two of its corners `i, j`,
   `g·(P j − P i) = H j − H i` (Python `gradient`).
 * `hinge_compatible`: two nondegenerate faces sharing the corners `a, b` have gradients with the
@@ -22,7 +23,7 @@ Proved (no hypotheses beyond those displayed):
 * `transition_rotation` (**formula (6.1)**): if `(g_f − g_g)·e = 0`, `e = b − a`, then
   `(S_f − S_g)(b) − (S_f − S_g)(a) = (−det(g_f, g_g)/2) · J e`, i.e. the transition
   `T_{f→g}` is a Killing field with rotation `ω(T_{f→g}) = −det(g_f, g_g)/2`.
-* `hinge_update` (**X's `propStep` solves (N1)**): the update computed by X's
+* `hinge_update` (**`propStep` solves (N1)**): the update computed by the
   `propagate_component` step across a hinge `(a, b)` (exactly the `want`/`om2`/`tr2` lines of
   `Ext.propStep`) gives a field on `g` that agrees with the field of `f` at `a`, and, when the
   gradients are compatible and `a ≠ b`, also at `b`, with rotation
@@ -41,8 +42,7 @@ namespace ConvexUnfolding.SectionI.HGT
 
 open ConvexUnfolding.SectionI.Ext (Q2 add2 sub2 scale2 dot2 det2 J2 gradient)
 
-/-! ## 0. Definitional unfoldings of X's vector operations (by `rfl`; no equation lemma of X's
-definitions is generated in this module) -/
+/-! ## 0. Definitional unfoldings of the vector operations (by `rfl`) -/
 
 theorem add2_def (a b : Q2) : add2 a b=(a.1+b.1, a.2+b.2) := rfl
 theorem sub2_def (a b : Q2) : sub2 a b=(a.1-b.1, a.2-b.2) := rfl
@@ -125,10 +125,10 @@ theorem hinge_compatible (P : Nat → Q2) (H : Nat → Rat) (f g : Nat × Nat ×
 
 /-! ## 2. Strains, Killing fields, transitions -/
 
-/-- Python `LightCap.S(f, p) = (g·p/2) g` (X's `capS`, for the gradient `g`). -/
+/-- Python `LightCap.S(f, p) = (g·p/2) g` (`capS`, for the gradient `g`). -/
 def strain (g p : Q2) : Q2 := scale2 (dot2 g p/2) g
 
-/-- The Killing field `p ↦ τ + ω J p` (X's field part of `fieldAt`). -/
+/-- The Killing field `p ↦ τ + ω J p` (the field part of `fieldAt`). -/
 def killing (om : Rat) (tr p : Q2) : Q2 := add2 tr (scale2 om (J2 p))
 
 theorem det_J_identity (u d e : Q2) :
@@ -167,9 +167,9 @@ theorem transition_rotation (gf gg a b : Q2) (hc : dot2 (sub2 gf gg) (sub2 b a)=
   obtain ⟨z1,z2⟩ := strain gf a; obtain ⟨w1,w2⟩ := strain gg a
   simp only [sub2_def,Prod.mk.injEq]; constructor <;> grind
 
-/-! ## 3. X's `propStep` hinge update solves (N1) -/
+/-! ## 3. The `propStep` hinge update solves (N1) -/
 
-/-- **X's hinge update** (the `want`/`om2`/`tr2` lines of `Ext.propStep`, with `capS` written as
+/-- **The hinge update** (the `want`/`om2`/`tr2` lines of `Ext.propStep`, with `capS` written as
 `strain` of the face gradients): the new field on `g` agrees with the field of `f` at `pa`;
 if `(g_f − g_g)·(pb − pa) = 0` and `|pb − pa|² ≠ 0`, it agrees at `pb` too, and its rotation is
 `om − det(g_f, g_g)/2`. -/
@@ -335,19 +335,19 @@ theorem stellar_curvature (g u0 u1 u2 : Q2) (R : Rat) :
   simp only [det2_def,add2_def,scale2_def]
   grind
 
-/-! ## 6. Bridge to X's field (definitional) -/
+/-! ## 6. Bridge to the field (definitional) -/
 
-/-- X's `capS` is the strain of X's layout gradient `capG` (by `rfl`). -/
+/-- `capS` is the strain of the layout gradient `capG` (by `rfl`). -/
 theorem capS_eq_strain (P : Nat → Q2) (Hh : Nat → Rat) (N : Nat) (L : Ext.LayoutState) (q : Nat) (p : Q2) :
     Ext.capS P Hh N L q p=strain (Ext.capG P Hh N L q) p := rfl
 
-/-- X's `fieldAt` is strain plus Killing field (by `rfl`), so `hinge_update` applies verbatim to
-the update lines of X's `propStep` with `gf = capG f`, `gg = capG g`. -/
+/-- `fieldAt` is strain plus Killing field (by `rfl`), so `hinge_update` applies verbatim to
+the update lines of `propStep` with `gf = capG f`, `gg = capG g`. -/
 theorem fieldAt_eq (P : Nat → Q2) (Hh : Nat → Rat) (N : Nat) (L : Ext.LayoutState) (q : Nat)
     (fld : Rat × Q2) (p : Q2) :
     Ext.fieldAt P Hh N L q fld p=add2 (strain (Ext.capG P Hh N L q) p) (killing fld.1 fld.2 p) := rfl
 
-/-- X's layout gradient is X's `gradient` on the layout points and heights (by `rfl`), so
+/-- The layout gradient is `gradient` on the layout points and heights (by `rfl`), so
 `gradient_dot_corners` and `hinge_compatible` apply with `P := lP P N L`, `H := lH Hh N L`. -/
 theorem capG_eq (P : Nat → Q2) (Hh : Nat → Rat) (N : Nat) (L : Ext.LayoutState) (q : Nat) :
     Ext.capG P Hh N L q=gradient (Ext.lP P N L) (Ext.lH Hh N L) (Ext.lface L q) := rfl

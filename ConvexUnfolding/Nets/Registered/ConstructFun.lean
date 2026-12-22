@@ -26,7 +26,7 @@ Proved:
 * **`construct_fun`**: for every valid word, `L`, `xi` and `o = referenceOf Con.relief x L xi`,
   `run [] (fullProg (Con.relief N T xi) g gs) = some nodes` and
   `ListRel (FacetIdx nodes) (fullRegs gs.length) o.facets`, where `g`, `gs` are the actual source
-  gradients of `(srcT x, L, srcWeights x, initialBits)`. No side condition remains (item 3 is used).
+  gradients of `(srcT x, L, srcWeights x, initialBits)`. No side condition is assumed.
 * `circuitsRep_of`: a word whose instruction words are `InstrRep`-related to a program and whose facet
   words are value-related (`FWRep`) to `FacetIdx` register quadruples satisfies `CircuitsRep`.
 -/

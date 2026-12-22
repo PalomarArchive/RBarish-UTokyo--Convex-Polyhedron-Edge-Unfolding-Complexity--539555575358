@@ -6,12 +6,12 @@ public import ConvexUnfolding.Nets.TheoremT.Discharge3
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The binding schedule row `hrow2` is discharged: `corT_con_body4`
+# The critical schedule row `hrow2` is discharged: `corT_con_body4`
 
 Module `ConvexUnfolding.Nets.TheoremT.Row2`, namespace `ConvexUnfolding.SectionI.TheoremT`.
 
 **What is proved.**
-* `g3_16_le`: `g3Const 16 (2^-(4C)) (2^-(6C)) ≤ 2^38 · 2^(22 C)` (W3's G3 constant at the box `P = 16`).
+* `g3_16_le`: `g3Const 16 (2^-(4C)) (2^-(6C)) ≤ 2^38 · 2^(22 C)` (the G3 constant at the box `P = 16`).
 * `K2G_16_le`: for `0 ≤ Bw ≤ 4`, `0 ≤ Rr ≤ 16`, `D + 1 ≤ 2^LF`:
   `K2G 16 Bw Rr D (2^-(4C)) + 1 ≤ 2^35 · 2^(2 LF) · 2^(8 C)`.
 * `row2_K`: `10 · g3O4 16 o · (K2O4 16 Bw Rr D o + 1) ≤ 2^(77 + 30 Cp + 2 LF)` (the hypothesis `hK2` of
@@ -61,7 +61,7 @@ theorem g3_monomials (x y : Rat) (hx : 1 ≤ x) (hxy : x ≤ y) :
 theorem power_38 : power 38=274877906944 := by decide
 theorem power_35 : power 35=34359738368 := by decide
 
-/-- **W3's G3 constant at the box `P = 16`.** -/
+/-- **The G3 constant at the box `P = 16`.** -/
 theorem g3_16_le (C : Nat) :
     PropW.g3Const 16 (1/power (4*C)) (1/power (6*C)) ≤ power 38*(power (6*C)*power (6*C)*power (6*C)*power (4*C)) := by
   have hx := power_one_le (4*C)
@@ -194,7 +194,7 @@ theorem depth_power (D LF : Nat) (h : D<2^LF) : (D : Rat)+1 ≤ power LF := by
   rw [Val.natCast_two_pow, Rat.natCast_add] at h2
   exact h2
 
-/-- **Corollary T for CON's body, binding row discharged.** `corT_con_body3` at the box `P = 16` with
+/-- **Corollary T for the constructed body, critical row discharged.** `corT_con_body3` at the box `P = 16` with
 `hK2` and `hrow2` proved (`row2_K`, `row2_det`). -/
 theorem corT_con_body4 (H : Interface.W → Nat) (x : Interface.W) (src : BinarySource.Source)
     (hx : BinarySource.parse x=some src) (o : SectionD.BinarySourceAssembly.Output) (hr : Con.reference H x=some o)

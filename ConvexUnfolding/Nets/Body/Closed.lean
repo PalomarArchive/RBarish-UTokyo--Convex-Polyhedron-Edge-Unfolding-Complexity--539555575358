@@ -6,14 +6,14 @@ public import ConvexUnfolding.Nets.Body.Stable
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Closed form of the reference points at the fixed labels (prose Lemma 3) and `FootprintPoints`
+# Closed form of the reference points at the fixed labels (Lemma 3) and `FootprintPoints`
 
 Module `ConvexUnfolding.Nets.Body.Closed`, namespace `ConvexUnfolding.SectionI.Con.RefSem`.
 
 With `N = srcN x`, `T = srcT x`, `(t0,t1,t2,ε) = Con.boxPoint N T` and the certified
 vertex table `Cert.vtab` (input-independent literal records, scalings `Cert.glob.dx`, `Cert.glob.dh`):
 
-* **`refPoint_box`** (W3's G2a, the design notes §2, verbatim quantifiers): for every valid
+* **`refPoint_box`** (estimate G2a): for every valid
   word, every `L`, every `0 ≤ xi ≤ 1` and every fixed label `j < 901`, there are a record `r` and a
   profile value `d` with `Cert.vtab[j]? = some r`, `DOk Cert.glob r d` and
   `Con.refPoint o (sourceShift N j) = ⟨(r.pt glob (1/T) t0 t1 t2 ε d).x, ….y, ….z⟩`, i.e. footprint
@@ -84,7 +84,7 @@ theorem refPoint_form (x : W) (src : BinarySource.Source) (hx : BinarySource.par
     rw [hcor i out[i] t j _ hf ht (Or.inr (Or.inr ⟨hc1,rfl⟩)),← hgf]
     rfl
 
-/-- **Lemma 3 in Lean (W3's G2a).** Closed form of every reference point at a fixed label, for every
+/-- **Lemma 3 in Lean (estimate G2a).** Closed form of every reference point at a fixed label, for every
 `L` and every `0 ≤ xi ≤ 1`: an input-independent table record, the box point of the input, and a
 profile value `d` with `0 ≤ d·dD ≤ dm_j`. -/
 theorem refPoint_box (x : W) (src : BinarySource.Source) (hx : BinarySource.parse x=some src)
@@ -183,7 +183,7 @@ theorem unshift_shift (N j : Nat) : unshift N (sourceShift N j)=j := by
 
 theorem vtab_length : vtab.length=901 := by decide +kernel
 
-/-- **FootprintPoints** (HGT M3b): at every non-source label the preliminary reference footprint
+/-- **FootprintPoints** (M3b): at every non-source label the preliminary reference footprint
 is the literal table entry of the unshifted label. -/
 def FootprintPoints : Prop :=
   ∀ x src, BinarySource.parse x=some src → ∀ o, preliminary x=some o →

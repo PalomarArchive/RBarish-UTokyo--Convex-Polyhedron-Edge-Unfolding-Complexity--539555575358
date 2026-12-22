@@ -142,7 +142,7 @@ theorem branch_map {A B : Type} (f : A → B) (xs : List Bool) (e z o : A) :
   | nil => rfl
   | cons b xs => cases b <;> rfl
 
-/-- Compilation preserves the exact fuelled interpreter, not just eventual acceptance. -/
+/-- Compilation preserves the exact fueled interpreter, not just eventual acceptance. -/
 theorem compile_run {k : Nat} {L : Type} (p : Program k L) (e : Encoding L)
     (fuel : Nat) (q : L) (r : Registers k) :
     Complexity.StackMachine.run (compile p e) fuel ⟨e.encode q, r⟩ = run p fuel q r := by

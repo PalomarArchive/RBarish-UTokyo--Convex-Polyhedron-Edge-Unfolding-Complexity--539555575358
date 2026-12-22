@@ -11,7 +11,8 @@ Released under Apache-2.0.
 Coordinates are the flat layout coordinates times `den` (787 bits); template
 coordinates are times `tden`. Two-level tables: chunks of 64.
 
-Data only; the checks are run in `ConvexUnfolding.Nets.PropW.FlatSep`.
+Data only; the checks are run in `ConvexUnfolding.Nets.PropW.FlatSepA` and
+`ConvexUnfolding.Nets.PropW.FlatSepB`.
 -/
 
 @[expose] public section

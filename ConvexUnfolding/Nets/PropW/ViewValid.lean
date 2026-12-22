@@ -11,7 +11,7 @@ Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.PropW.ViewValid`, namespace `ConvexUnfolding.SectionI.PropW.ViewValid`.
 
-EXT's `viewMesh m N ps part` is the open sub-mesh of `m` on the actual faces
+`viewMesh m N ps part` is the open sub-mesh of `m` on the actual faces
 `A = viewFaces N part`, with the body edges between faces of `A` (reindexed into `A`) and the
 mask `isRetained N ps`. Proved here, for any mesh `m` and any vertex map (here `actIdx N`):
 
@@ -25,7 +25,7 @@ mask `isRetained N ps`. Proved here, for any mesh `m` and any vertex map (here `
   `A`, provided distinct body edges join distinct unordered face pairs;
 * **`wvalid_of_bridge`**: `MeshValid` and `RouteValid` (of the inherited BFS `traversal`) of the
   view of one Python part, from: `MeshValid m`; the vertex map `actIdx N` injective into the faces
-  of `m`; distinct edges of `m` join distinct face pairs; every retained pair is realised by a body
+  of `m`; distinct edges of `m` join distinct face pairs; every retained pair is realized by a body
   edge between the images of its faces; Python `tree_parts` succeeded with this part; and the
   per-part forest count `#(pairs inside the part) + 1 = #part`.
 

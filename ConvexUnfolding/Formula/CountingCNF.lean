@@ -13,8 +13,8 @@ so a source assignment has exactly one satisfying extension precisely when
 it satisfies the original formula. The explicit finite-solution bijection is
 composed with the existing balanced indexed-subset bijection.
 
-Unlike the optimization in the earlier Python compiler, this direct compiler
-also processes two- and three-literal clauses. No serialized runtime or
+Unlike the optimized Python compiler, this direct compiler also processes
+two- and three-literal clauses. No serialized runtime or
 geometric counting theorem is asserted here.
 -/
 

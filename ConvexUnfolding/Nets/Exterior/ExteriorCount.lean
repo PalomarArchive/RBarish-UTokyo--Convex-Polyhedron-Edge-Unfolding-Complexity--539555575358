@@ -38,7 +38,7 @@ open ConvexUnfolding.SectionG.LabelGluing ConvexUnfolding.SectionG.SourcePatchCu
 open ConvexUnfolding.SectionH.CountingExterior.ExteriorMesh
   ConvexUnfolding.SectionH.CountingExterior.ExteriorDecode
 
-/-- The labelled mesh of the scheduled body with `N` sources: `2697 + 3N` sorted labels,
+/-- The labeled mesh of the scheduled body with `N` sources: `2697 + 3N` sorted labels,
 2697 exterior labels, 1797 source-free faces, actual incidences and ports. -/
 def layout (N : Nat) : Layout where
   nE := 2697+3*N

@@ -8,8 +8,7 @@ Released under Apache-2.0.
 
 Core Lean only.
 
-The prose (the design notes = AMB, the design notes = FHT with P1 the design notes)
-ends each of the arguments below with an explicit inequality between rationals. This module
+Each of the arguments below ends with an explicit inequality between rationals. This module
 proves those final inequalities, as implications between named quantities (the geometric
 inputs — scores, scalar products, curvatures — are hypotheses), and shows that **none of them
 needs a monotonicity assumption in `H`**: they hold for every compression `L` (hence every
@@ -17,7 +16,7 @@ needs a monotonicity assumption in `H`**: they hold for every compression `L` (h
 
 Write `w = ν/T` (`ν = 2^-600`, `T ≥ 1`, so `0 < w ≤ ν`), `η = w/64`, `δ = 2^-120`.
 
-* `lemma44_root` (AMB Lemma 4.4, roots `X_0`, `X_1`): if
+* `lemma44_root` (Lemma 4.4, roots `X_0`, `X_1`): if
   `q ≤ (ντ + η − S)·eD + M`, `S ≥ ντ + w − 2w/10^6` (owned curvature, load `≥ τT+1`, with the
   `L`-free form of the constructor's assertion (4.1)), `eD > 1/32`, `M ≤ 4δw/10^6`, then `q < −w/64`.
 * `lemma44_x2` (Lemma 4.4, root `X_2`): `q ≤ (η − K)·eD`, `K ≥ w/2`, `eD > 1/16` ⇒ `q < −w/64`.
@@ -27,14 +26,14 @@ Write `w = ν/T` (`ν = 2^-600`, `T ≥ 1`, so `0 < w ≤ ν`), `η = w/64`, `δ
   `κ·y·d > 2^-863·(w/ν)·z`. With `z = 1/(2^L N T)` the right side is `2^(-863-L)/(N T²)`, the
   threshold of case (b), and `δ z/(2·10^6)` is the source spacing bound; the factor `2^-L`
   appears on both sides, so the statement holds for **every** `L` (hence every `H`).
-* `h2_step` (FHT Theorem H2 with P1 C2, repair 1): `q(p) = q(x) + λ·E·Ks`, `q(x) ≤ −μ`,
+* `h2_step` (Theorem H2): `q(p) = q(x) + λ·E·Ks`, `q(x) ≤ −μ`,
   `0 ≤ E < 32`, `Ks ≤ 24F`, `0 ≤ λ ≤ μ/(1536F)` ⇒ `q(p) ≤ −μ/2` (only the upper bound of `Ks = Σ κ` is needed).
-* `selector` (AMB Lemma 6.8): for a coefficient list `c_0..c_n` (`n ≤ 272`) with
+* `selector` (Lemma 6.8): for a coefficient list `c_0..c_n` (`n ≤ 272`) with
   `|c_i| < U`, every nonzero `|c_i| > 1/U`, some `c_i ≠ 0`, and `ξ = 1/(4096 U²)`,
   `|Σ c_i ξ^i| > ξ^272/(2U)`. With `U = 2^H`, `ξ = 2^-(2H+12)` and `ξ^272/(2U) = 2^-J`,
   `J = H + 272(2H+12) + 1`: this is the nonvanishing of every row at the selected reliefs, for
   **every** `H` bounding the coefficient bit lengths — so it holds at `H̄` as soon as `H̄`
-  dominates Python's `H` (HGT's `coeffHeight_dominates`, conditional on `RowLibraryBound`).
+  dominates Python's `H` (`coeffHeight_dominates`, conditional on `RowLibraryBound`).
 
 -/
 
@@ -69,7 +68,7 @@ theorem neg_mul_lt {c e t : Rat} (hc : c < 0) (he : t < e) : c*e < c*t := by
   have h : 0 < (-c)*(e-t) := Rat.mul_pos (by grind) (by grind)
   grind
 
-/-! ## AMB Lemma 4.4, 4.5 (H2'(a1), H2'(a2)) -/
+/-! ## Lemma 4.4, 4.5 (H2'(a1), H2'(a2)) -/
 
 theorem lemma44_root (w nuτ S eD M q : Rat) (hw : 0 < w)
     (hS : nuτ + w - 2*w/1000000 ≤ S) (heD : 1/32 < eD) (hM : M ≤ 4*delta*w/1000000)
@@ -95,7 +94,7 @@ theorem lemma45 (w c eD M q : Rat) (hw : 0 < w) (hwν : w ≤ nu)
   have h2 : delta*w ≤ (1/1000)*w := Rat.mul_le_mul_of_nonneg_right hd (by grind)
   grind
 
-/-! ## AMB Lemma 4.8 (H2'(b)), for every compression `L` -/
+/-! ## Lemma 4.8 (H2'(b)), for every compression `L` -/
 
 /-- With `z = 1/(2^L N T)` and `w = ν/T`: `κ > w/2`, `y > δ/2`, `d > δ z/(2·10^6)` give
 `κ y d > 2^-863 · w/ν · z`, i.e. `κ y d > 2^(-863-L)/(N T^2)` (since `w z/ν = 1/(2^L N T^2)`).
@@ -119,7 +118,7 @@ theorem lemma48 (w z κ y d : Rat) (hw : 0 < w) (hz : 0 < z)
   rw [e1]; rw [e2] at h2
   grind
 
-/-! ## FHT Theorem H2, the step `x ↦ p = x + λ e` (P1 C2, repair 1) -/
+/-! ## Theorem H2, the step `x ↦ p = x + λ e` -/
 
 theorem h2_step (μ F E Ks lam qx qp : Rat) (_hμ : 0 < μ) (hF : 1 ≤ F) (hE0 : 0 ≤ E) (hE : E < 32)
     (hK1 : Ks ≤ 24*F) (hl0 : 0 ≤ lam) (hl : lam*(1536*F) ≤ μ)
@@ -138,7 +137,7 @@ theorem h2_step (μ F E Ks lam qx qp : Rat) (_hμ : 0 < μ) (hF : 1 ≤ F) (hE0 
   have : lam*(E*Ks) = lam*E*Ks := by grind
   grind
 
-/-! ## AMB Lemma 6.8: the selector, for every `H` bounding the coefficients -/
+/-! ## Lemma 6.8: the selector, for every `H` bounding the coefficients -/
 
 /-- Horner evaluation `Σ c_i ξ^i`. -/
 def evalP (ξ : Rat) : List Rat → Rat
@@ -250,7 +249,7 @@ theorem selector_core (U : Rat) (hU : 1 ≤ U) (ξ : Rat) (hξ : ξ = 1/(4096*U*
       · left; grind
       · right; grind
 
-/-- **AMB Lemma 6.8 (selector), every `H`.** With `U = 2^H` and `ξ = 2^-(2H+12)`, a row with at
+/-- **Lemma 6.8 (selector), every `H`.** With `U = 2^H` and `ξ = 2^-(2H+12)`, a row with at
 most 273 coefficients (degree `≤ 272`), all of absolute value `< U`, nonzero ones of absolute
 value `> 1/U`, not all zero, has value of absolute value `> ξ^272/(2U) = 2^-J`. -/
 theorem selector (U : Rat) (hU : 1 ≤ U) (cs : List Rat) (hlen : cs.length ≤ 273)

@@ -84,7 +84,7 @@ theorem D1_table_model_field (d : Rat) (hd : d≠0) (κ : Rat) (F : Nat) (parent
   rw [D1val_table_scale d hd,Dval_scale,hzero,Rat.mul_zero,Rat.mul_zero,Rat.add_zero] at hh
   exact hh
 
-/-- A nominal contact row evaluates the actual physical tree field once its global field binding is proved. -/
+/-- A nominal contact row evaluates the actual physical tree field, given its global field binding. -/
 theorem actual_nominal_contact_row (d : Rat) (hd : d≠0) (κ : Rat) (F : Nat) (parent : Nat → Nat)
     (left right : Nat → Fin 3) (Lay : Nat → Triangle Rat) (Hgt : Nat → Fin 3 → Rat)
     (U W : Nat → Fin 3 → Point Rat)

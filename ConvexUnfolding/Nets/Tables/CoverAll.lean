@@ -9,7 +9,7 @@ Released under Apache-2.0.
 # Register coverage for the concrete constructor
 
 One actual fixed-history witness supplies the keyed stores, terminal paired
-cells and reference splice. Backwards expression coverage and compiler
+cells and reference splice. Backward expression coverage and compiler
 subterm coverage cover the complete macro/history/source instruction stream.
 Uniqueness of the represented program then discharges `RegCoverAll` for every
 height function. No fixed history or final body is expanded by computation.

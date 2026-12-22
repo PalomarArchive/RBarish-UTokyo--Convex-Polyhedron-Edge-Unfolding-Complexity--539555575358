@@ -10,8 +10,8 @@ Released under Apache-2.0.
 # `H2aSpec` and `H2bSpec` from per-root geometric data
 
 Definitions (hypothesis bundles, all `Prop`; nothing is assumed about them):
-* `H1Root N mask c y`: the H1 consequences in the form proposed by H1C (the design notes
-  §3): no stop vertex among the descendants, a stop vertex reachable, and `y ∉ Desc` (acyclicity);
+* `H1Root N mask c y`: the consequences of Theorem H1: no stop vertex among the descendants, a stop
+  vertex reachable, and `y ∉ Desc` (acyclicity);
 * `RootGeom N mask c y m`: the geometric parameters of `RM.root_reject_mask` (development,
   `MaskUnfolding`, Theorem T as `CorTF m.faces.length`, the descendant list, the disk data, the two
   cut faces, side reserves, the score and curvature bounds);
@@ -45,7 +45,7 @@ open ConvexUnfolding.SectionI.Fib.L43 ConvexUnfolding.SectionI.Fib.MC
 open ConvexUnfolding.SectionI.Interface
 open ConvexUnfolding.CountingSimplePadding Complexity
 
-/-- H1 consequences at root `c` with parent `y` (H1C's proposed form). -/
+/-- H1 consequences at root `c` with parent `y`. -/
 def H1Root (N : Nat) (mask : List Bool) (c y : Nat) : Prop :=
   (∀ w, Desc (Kmask N mask) c y w → stopB w = false) ∧
   (∃ r, stopB r = true ∧ Reach (Kmask N mask) c r) ∧ ¬ Desc (Kmask N mask) c y y
@@ -165,7 +165,7 @@ theorem combinatorics_of_check (mesh : W → MaskAdapter.Mesh) (geo : W → W �
   · rw [← hs, en]; exact h3
   · simpa only [layoutOf, ExteriorCount.layout, Kext] using hd0
 
-/-- **`H2aSpec` from per-root data** (FHT Theorem H2 case (a) at `X_0`, `X_1`, `X_2`). -/
+/-- **`H2aSpec` from per-root data** (Theorem H2 case (a) at `X_0`, `X_1`, `X_2`). -/
 theorem h2a_of_rootData (mesh : W → MaskAdapter.Mesh) (geo : W → W → Bool)
     (hCheck : CheckSpec mesh geo) (hDec : DecodedSpec mesh)
     (hD0 : ∀ x src, BinarySource.parse x = some src → ∀ m : W, m.length = (mesh x).edges.length →
@@ -207,7 +207,7 @@ theorem h2a_of_rootData (mesh : W → MaskAdapter.Mesh) (geo : W → W → Bool)
   · intro x src hp m hm o ho i hi h2
     exact key x src hp m hm o ho 2 (Or.inr (Or.inr rfl)) (fun hck => hD2 x src hp m hm hck o ho i hi h2)
 
-/-- **`H2bSpec` from cut data** (FHT Theorem H2 case (b), AMB Lemma 4.8). -/
+/-- **`H2bSpec` from cut data** (Theorem H2 case (b), Lemma 4.8). -/
 theorem h2b_of_cutData (mesh : W → MaskAdapter.Mesh)
     (hDb : ∀ x src, BinarySource.parse x = some src → ∀ m : W, m.length = (mesh x).edges.length →
       MaskAdapter.check (mesh x) m = true →

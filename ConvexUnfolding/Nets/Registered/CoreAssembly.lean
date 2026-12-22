@@ -12,12 +12,12 @@ Module `ConvexUnfolding.Nets.Registered.CoreAssembly`.
 
 `coreWOf` assembles the core program from its pieces, every piece an explicit argument:
 
-* REG pieces (items (a), (b) and the evaluator; specs here): `ntW` (binary `N = srcN x`,
+* source data and evaluators (specifications here): `ntW` (binary `N = srcN x`,
   `T = srcT x`, spec `NTSpec`), `constructW` (circuit-body word of `Con.reference H x`, spec
   `ConstructSpec`), `labelsW` (registered `fullLabels`, spec `LabelsSpec`), `pointsValW`
   (evaluation of register triples at the squeeze, spec `PointsValSpec`), `recordsValW`
   (sorted-label face records at the squeeze, spec `RecordsValSpec`);
-* REG2 pieces: `certW`, `cpcvW`,
+* certificate, schedule, lookup and sort: `certW`, `cpcvW`,
   `sqW` (squeeze power), `vertW`, `sortW`;
 * the clamp constants `cB dB` for the unary squeeze power, with hypothesis `KBound`.
 
@@ -25,8 +25,8 @@ Proved:
 * `lenW_value : value (lenW w) = w.length` (registered unary-to-binary), `lenW_polyTime`;
 * `coreWOf_polyTime`: `PolyTime` of all pieces ⇒ `PolyTime (coreWOf …)` (all inputs);
 * **`coreWOf_spec`**: the piece specifications and `KBound` ⇒ `CoreSpec (coreWOf …) H`, i.e. on
-  every valid word the core output represents CON's frozen `Con.physicalBody H x`. The proof
-  uses only CON's `construct_spec` and `physicalBody_spec`.
+  every valid word the core output represents `Con.physicalBody H x`. The proof
+  uses only `construct_spec` and `physicalBody_spec`.
 
 -/
 
@@ -79,7 +79,7 @@ theorem lenW_polyTime : PolyTime lenW :=
   iterateWith_polyTime _ _ _ (iterateWord_polyTime_of_additive _ succW_polyTime 2 succW_length)
     (constWord_polyTime []) polyTime_id
 
-/-! ## Specifications of the REG pieces -/
+/-! ## Specifications of the source-data programs and evaluators -/
 
 /-- `ntW x = pairWords N T` with `N = srcN x`, `T = srcT x` on valid words (item (a)). -/
 def NTSpec (ntW : W → W) : Prop :=
@@ -105,15 +105,15 @@ def physAt (s : Rat) (e : E3) : RationalArea.Q3 :=
   ⟨SectionC.PointwiseEvaluation.value (s*s) e.x,SectionC.PointwiseEvaluation.value (s*s) e.y,
     s*SectionC.PointwiseEvaluation.value (s*s) e.z⟩
 
-/-- Evaluation of point words (register triples) at the squeeze (REG evaluator). -/
+/-- Evaluation of point words (register triples) at the squeeze. -/
 def PointsValSpec (pointsValW : W → W) : Prop :=
   ∀cw nodes fs sw (s : Rat) (pws : List W) (es : List E3), CircuitsRep cw nodes fs → Represents sw s →
     ListRel (PointRep nodes) pws es →
       ∃vws, pointsValW (pairWords cw (pairWords sw (encodeList pws)))=encodeList vws ∧
         ListRel RepresentsPoint vws (es.map (physAt s))
 
-/-- Face records `(sortLabel q, 2·area)` at the squeeze, in facet order (REG evaluator with
-REG2's `sortLabelW`). -/
+/-- Face records `(sortLabel q, 2·area)` at the squeeze, in facet order (with
+`sortLabelW`). -/
 def RecordsValSpec (recordsValW : W → W) : Prop :=
   ∀cw nodes fs sw (s : Rat) (lws : List W) (qs : List SectionC.HistoryPlan.Labels),
     CircuitsRep cw nodes fs → Represents sw s → ListRel LabelRep lws qs →
@@ -226,7 +226,7 @@ theorem coreWOf_spec (P : CorePieces) (cB dB : Nat) (H : W → Nat) (hs : P.AllS
   obtain ⟨hnt,hcon,hlab,hpts,hrec,hcert,hcpcv,hsq,hvert,hsort⟩ := hs
   intro x src hx
   obtain ⟨o,ho⟩ := reference_some H hx
-  -- CON facts about o
+  -- Constructor facts about o
   obtain ⟨p,hp,_,hn,_,_,_,_,hflen,_,hcheck,_,hdom,hstore,_⟩ :=
     Con.construct_spec x src hx (SectionB.FiniteSchedule.compressionBits (H x))
       (1/SectionC.DyadicBounds.power (SectionB.FiniteSchedule.reliefExponent (H x)))

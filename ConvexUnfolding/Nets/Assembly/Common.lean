@@ -14,7 +14,7 @@ Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 # Concrete assembly parameters
 
 The inherited constructor, targets, source count and complexity framework are unchanged.
-These are concrete specializations of inherited theorems. The additive programs use
+These are concrete specializations of inherited theorems. The programs use
 the proved quadratic annotation budget. Their meanings follow unconditionally
 from the actual register-coverage theorem. The geometric hardness obligations
 remain explicit. This module does not establish either global classification.

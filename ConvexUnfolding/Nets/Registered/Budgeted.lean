@@ -11,7 +11,7 @@ Released under Apache-2.0.
 
 Module `ConvexUnfolding.Nets.Registered.Budgeted`.
 
-The design notes risk 3: an iteration whose state carries growing exact rationals (an SSA circuit
+An iteration whose state carries growing exact rationals (an SSA circuit
 evaluator at `u = 4^-k`, a keyed history, …) has no all-input size bound in general, so
 `iterateWord_polyTime` cannot be applied to the raw step. This module separates the two
 concerns: the step is run under an explicit **budget word** `B`; a round whose result would be

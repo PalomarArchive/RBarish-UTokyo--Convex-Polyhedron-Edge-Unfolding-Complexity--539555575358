@@ -7,20 +7,20 @@ public import ConvexUnfolding.Nets.Body.RegisterBounds
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# From CON's `ratBits` bounds to REG's `ratSize` budgets
+# From `ratBits` bounds to `ratSize` budgets
 
 Module `ConvexUnfolding.Nets.Registered.FitConv`.
 
 Proved:
 * `natBits_length : (natBits n).length = bitLength n`;
 * `ratSize_le : ratSize q ≤ 2 * Con.ratBits q`;
-* `regBound_nodesFit`: if every register expression of `nodes` satisfies CON's `RegBound B u` (as a
+* `regBound_nodesFit`: if every register expression of `nodes` satisfies `RegBound B u` (as a
   whole expression), then `NodesFit (budget word of length ≥ 2B) nodes u`.
 
 This is the conversion part of the `EvalFitG`/`EvalFitC` discharge. The identification of the
 registers of `constructW`'s program with subexpressions of the final facet expressions (and a bound for
-the macro-prefix registers that are not under any final facet) is **not** proved here; see
-the design notes.
+the macro-prefix registers that are not under any final facet) is in
+`ConvexUnfolding.Nets.Tables.CoverAll`.
 -/
 
 @[expose] public section

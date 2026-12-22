@@ -7,11 +7,11 @@ public import ConvexUnfolding.Nets.Fibers.SourcePlacementFacts
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# The source part of the score at a root (AMB Lemma 4.4, sources)
+# The source part of the score at a root (Lemma 4.4, sources)
 
 Proved (every `N`, every compression `L`):
 
-* **Star reindexing** (`curv_src_lsum`, `kap_source`). For a source `z = 285 + i`, `i < N`, the scan `DirectedSourceCorners.curvature (fullLabels N) z grad` is `some` of FIB's gradient
+* **Star reindexing** (`curv_src_lsum`, `kap_source`). For a source `z = 285 + i`, `i < N`, the scan `DirectedSourceCorners.curvature (fullLabels N) z grad` is `some` of the gradient
   form `Σ_{w ∈ srcNb N i} det(g_{lf w z}, g_{lf z w})/2`, for any face map `lf` that sends every
   directed edge at `z` of an incident face `f` to the face index `fid f`, and any `g` with
   `g (fid f) = grad f`. The star is `Cyclic`. With `Hol.kap_gradient` (its hypotheses `hsq`, `hdec`,
@@ -48,7 +48,7 @@ open ConvexUnfolding.SectionD.FullSourceNeighborhood (full_stars_incident)
 /-- The predecessor of source `i` on the chain: `X_2 = 2` for `i = 0`, else `285 + i − 1`. -/
 def srcPrev (i : Nat) : Nat := if i = 0 then 2 else 284 + i
 
-/-- Counterclockwise neighbour list of the source `285 + i` (interior or terminal). -/
+/-- Counterclockwise neighbor list of the source `285 + i` (interior or terminal). -/
 def srcNb (N i : Nat) : List Nat :=
   if i + 1 < N then [srcPrev i, 0, 286 + i, 1] else [srcPrev i, 0, 1]
 
@@ -78,8 +78,8 @@ theorem incident_src (N i : Nat) (hi : i < N) :
 theorem srcPrev_bounds (i : Nat) : 2 ≤ srcPrev i ∧ srcPrev i < 285 + i := by
   unfold srcPrev; split <;> omega
 
-/-- **Star reindexing.** The scanned curvature of a source is FIB's gradient form, and the
-neighbour list `srcNb N i` is a closed star. -/
+/-- **Star reindexing.** The scanned curvature of a source is the gradient form, and the
+neighbor list `srcNb N i` is a closed star. -/
 theorem curv_src_lsum (N i : Nat) (hi : i < N) (lf : Nat → Nat → Nat) (fid : Labels → Nat)
     (g : Nat → Point Rat) (grad : Labels → Gradient)
     (hlf : ∀ f ∈ incident (fullLabels N) (285 + i), ∀ a b, directedEdge a b f = true →
@@ -359,7 +359,7 @@ theorem lsum_le_one (l : List Nat) (hl : l.Nodup) (b : Nat) (hb : b ∈ l) (f : 
 
 /-! ## 4. The source part of the score -/
 
-/-- `O = (1/2, O_y)`, the circumcentre (as `G4.O`). -/
+/-- `O = (1/2, O_y)`, the circumcenter (as `G4.O`). -/
 theorem O_eq : G4.O = (1/2, centerY) := rfl
 
 /-- The source term in coordinates: for `p_z = (1/2, y)`, `e·(p_c − p_z) = −(e·(O − p_c) + e_y (y − O_y))`. -/

@@ -11,7 +11,7 @@ Released under Apache-2.0.
 **Proved** (`x1Of_relabel`, no hypotheses): for all reference data and every `N`,
 `Ext.x1Of P Hh nu O N e = Ext.x1Of (P ∘ sh N) (Hh ∘ sh N) nu O 0 e`,
 where `sh N = FixedGuardConstruction.sourceShift N` (labels `≥ 285` move by `N`). The layout of
-`N` is the relabelled layout of `0` (`layoutOf_relabel`), the hinges are relabelled
+`N` is the relabeled layout of `0` (`layoutOf_relabel`), the hinges are relabeled
 (`selectedHinges_relabel`), and every rational quantity (layout points, gradients, the propagated
 field, the source phases, the values, the triangles) is unchanged.
 -/
@@ -416,7 +416,7 @@ theorem x1Core_relabel (N : Nat) (sOK : Bool) (sel : List (Nat × Nat × (Nat ×
   simp only [Function.comp]
   rw [idxOf_map_inj (sh N) (sh_inj N),idxOf_map_inj (sh N) (sh_inj N)]
 
-/-- **Relabelling**: X1 with `N` sources is X1 at `N = 0` on the shifted reference data. -/
+/-- **Relabeling**: X1 with `N` sources is X1 at `N = 0` on the shifted reference data. -/
 theorem x1Of_relabel (P : Nat → Q2) (Hh : Nat → Rat) (nu : Rat) (O : Q2) (N : Nat) (e : List Bool) :
     x1Of P Hh nu O N e=x1Of (fun v => P (sh N v)) (fun v => Hh (sh N v)) nu O 0 e := by
   rw [x1Of_core,x1Of_core,layoutOf_relabel P N e,selectedHinges_relabel,structOK_eq N e,inBR_eq N e]

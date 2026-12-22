@@ -6,7 +6,7 @@ public import ConvexUnfolding.Nets.Tables.FieldDomainRun
 Copyright (c) 2026 Robert D. Barish.
 Released under Apache-2.0.
 
-# Exact presence projection of EXT's actual propagation
+# Exact presence projection of the actual propagation
 
 Mapping Option.isSome over the unchanged rational propagation produces exactly
 the proved Boolean traversal. The rational payload is never evaluated. This

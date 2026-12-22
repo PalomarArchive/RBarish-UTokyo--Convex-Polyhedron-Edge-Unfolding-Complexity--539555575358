@@ -8,9 +8,9 @@ public import ConvexUnfolding.Polyhedron.RationalCircuitIdentities
 Copyright (c) 2026 Robert D. Barish. Released under Apache-2.0.
 
 The actual `D,X,T,z,Z,slope` formulas are evaluated in exact rational first jets.
-This is an algebraic result. The input normal/area jet identities must still be
-derived from the parent geometric circuit in the global construction, and the
-real differentiability/domain interpretation is not supplied by this module.
+This is an algebraic result. The input normal/area jet identities are hypotheses,
+and the real differentiability/domain interpretation is not supplied by this
+module.
 -/
 
 @[expose] public section

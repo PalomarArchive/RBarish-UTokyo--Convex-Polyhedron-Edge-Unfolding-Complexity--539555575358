@@ -40,7 +40,7 @@ theorem forward_route (x : W) (src : BinarySource.Source) (hx : BinarySource.par
       (layoutOf x).extPos (layoutOf x).srcPos (layoutOf x).posLabel :=
     ExteriorMesh.label_partition (srcN x)
   have hcheck := (CanB.checkRoute_iff_fullTree (mesh x) (srcN x) (layoutOf x)
-    (mesh_valid x src hx) hL (realises_layout x src hx) _
+    (mesh_valid x src hx) hL (realizes_layout x src hx) _
     (FwdC.fwd_length Ext.coeffHeight x e σ β)).mpr hft
   exact (checkRoute_correct _ _ _).mp hcheck
 
